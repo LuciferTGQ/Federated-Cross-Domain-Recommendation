@@ -11,6 +11,7 @@ from models.pricdr.pricdr_model import PriCDR
 from models.p2fcdr.p2fcdr_model import P2FCDR
 from models.ppdm.ppdm_model import PPDM
 from utils import train_utils
+from peer_transfer import peer_loss
 from losses import HingeLoss, JSDLoss, Discriminator
 
 
@@ -181,7 +182,7 @@ class ModelTrainer(Trainer):
                 users, items, neg_users=neg_users, neg_items=neg_items)
 
             weights = None if self.transfer_weights is None else self.transfer_weights[users]
-            hi_loss = self.hi_loss_fn(u_e, u_g, v_e, neg_v_e, neg_u_e, round, weights)
+            hi_loss = self.hi_loss_fn(u_e, u_g, v_e, neg_v_e, neg_u_e, round, weights, users)
 
             hi_loss.backward()
             self.hi_optimizer.step()
@@ -311,7 +312,7 @@ class ModelTrainer(Trainer):
             score = score + (user * item).sum(-1, keepdim=True) / (user.size(-1) ** 0.5)
         return score
 
-    def hi_loss_fn(self, u_e, u_g, v_e, neg_v_e, neg_u_e, round, weights):
+    def hi_loss_fn(self, u_e, u_g, v_e, neg_v_e, neg_u_e, round, weights, users):
         pos_score = self.rating_score(u_e, v_e)  # (batch_size, )
         neg_score = self.rating_score(u_e, neg_v_e)
 
@@ -319,6 +320,14 @@ class ModelTrainer(Trainer):
             - F.logsigmoid(-neg_score).mean(dim=1).mean()
 
         if self.args.transfer != "off" and u_g is not None and round > self.args.wait_round:
+            if self.args.transfer in ("peer", "aligned", "placebo"):
+                kt, stats = peer_loss(users, self.model.hi_model.U_e, u_e,
+                                      self.peer_matrix, loss, self.args.lam,
+                                      self.args.transfer != "peer")
+                with torch.no_grad():
+                    self.peer_stats.index_add_(0, self.activity_group[users],
+                                               torch.cat([stats, torch.ones_like(stats[:, :1])], dim=1))
+                return loss + self.args.lam * kt
             def mi_sp_and_glob(self, u_e, u_g, neg_u_e):
                 pos_score = self.discri(u_e, u_g)
                 neg_score = self.discri(neg_u_e, u_g)

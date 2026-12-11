@@ -7,6 +7,7 @@ import logging
 import numpy as np
 import torch
 from dataloader import RecDataloader
+from peer_transfer import peer_weights
 from utils.io_utils import ensure_dir
 from sklearn.cluster import SpectralClustering
 
@@ -58,6 +59,12 @@ class Client:
         elif ("GNN" in args.method) or ("PPDM" in args.method):
             self.all_adj = all_adj
 
+        if args.transfer in ("peer", "aligned", "placebo"):
+            counts = np.bincount(train_dataset.user_ids, minlength=self.num_users)
+            groups = np.empty(self.num_users, dtype=int)
+            for group, ids in enumerate(np.array_split(np.argsort(counts, kind="stable"), 3)):
+                groups[ids] = group
+            self.trainer.activity_group = torch.as_tensor(groups, device=self.device, dtype=torch.long)
         if args.transfer == "sparse":
             # Only local, unpadded training events define activity. Normalize across
             # training events so the average multiplier is one before tail padding.
@@ -92,6 +99,10 @@ class Client:
             global_params: Global model parameters used in `FedProx` method.
         """
         self.trainer.model.train()
+        use_peers = args.transfer in ("peer", "aligned", "placebo") and self.U_g[0] is not None
+        if use_peers:
+            self.trainer.peer_matrix = peer_weights(self.U_g[0])
+            self.trainer.peer_stats = torch.zeros((3, 7), device=self.device)
         if "PPDM" in args.method:
             if (self.U_mu[0] is not None) and (self.U_sigma[0] is not None):
                 similarity_matrix = \
@@ -147,6 +158,9 @@ class Client:
             gc.collect()
         logging.info("Epoch {}/{} - client {} -  Training Loss: {:.3f}".format(
             round, args.num_round, self.c_id, loss / step))
+        if use_peers:
+            logging.info("PeerStats %d %s %s", round, self.domain, self.trainer.peer_stats.tolist())
+            self.trainer.peer_matrix = None
         return self.n_samples_train
 
     @torch.no_grad()
