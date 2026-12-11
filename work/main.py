@@ -98,6 +98,8 @@ def arg_parse():
                         "best")
 
     parser.add_argument("--interaction", action="store_true")
+    parser.add_argument("--matched", action="store_true",
+                        help="Use only within-branch dot products at inference")
     parser.add_argument("--transfer", choices=["fixed", "sparse", "off"], default="fixed")
     parser.add_argument("--validation_only", action="store_true")
     parser.add_argument("--replay_prep", action="store_true")

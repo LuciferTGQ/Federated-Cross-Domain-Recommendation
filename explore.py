@@ -13,7 +13,7 @@ from prepare import DOMAINS, digest
 root = Path(__file__).resolve().parent
 private = root / "private"
 parser = argparse.ArgumentParser()
-parser.add_argument("head", choices=["linear", "interaction"])
+parser.add_argument("head", choices=["linear", "interaction", "matched"])
 parser.add_argument("transfer", choices=["fixed", "off", "sparse"])
 parser.add_argument("--seed", type=int, default=42, help="Training seed. FKCB samples and graph fixed to seed 42.")
 parser.add_argument("--resume", type=Path, help="Previous exploration run directory")
@@ -46,8 +46,10 @@ cmd = [sys.executable, "-u", str(root / "work/main.py"), "--method", "FedHCDR",
        "--load_prep", "--validation_only"]
 if args.seed == 42:
     cmd.append("--replay_prep")
-if args.head == "interaction":
+if args.head in ("interaction", "matched"):
     cmd.append("--interaction")
+if args.head == "matched":
+    cmd.append("--matched")
 cmd.extend(DOMAINS)
 meta = dict(**identity, argv=cmd, source=args.resume.name if args.resume else None,
             start=time.time(), status="running")

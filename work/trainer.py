@@ -571,7 +571,16 @@ class ModelTrainer(Trainer):
                 ("P2FCDR" in self.method):
             result = self.discri(mlp_vector, mf_vector)
         else:
-            result = self.rating_score(u, v) if self.method == "FedHCDR" else self.discri(u, v)
+            result = self.discri(u, v)
+            if self.method == "FedHCDR" and self.args.interaction:
+                if self.args.matched:
+                    # Each rating loss trains only within-branch pairs. Count the
+                    # original linear terms and bias once, just as in the control.
+                    affinity = (u_e[:, None] * v_e).sum(-1, keepdim=True)
+                    affinity += (u_s[:, None] * v_s).sum(-1, keepdim=True)
+                    result = result + affinity / (u.size(-1) ** 0.5)
+                else:
+                    result = self.rating_score(u, v)
 
         # (batch_size, num_test_neg + 1)
         result = result.view(result.size()[0],
