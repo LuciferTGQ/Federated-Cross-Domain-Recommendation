@@ -41,12 +41,13 @@ def encode(weights, i, n, m, path, archived):
 
 
 @torch.no_grad()
-def ablate(path, weights, domain, i, archived):
+def ablate(path, weights, domain, i, archived, save_ranks=None):
     n, m = [int((path / f"num_{x}.txt").read_text()) for x in ("users", "items")]
     train = np.loadtxt(path / "train_data.txt", dtype=int)
     counts = np.bincount(train[:, 0], minlength=n)
     pop = np.bincount(train[:, 1], minlength=m)
     users, items = read_domain(path, "valid")
+    assert len(users) == n and len(set(users)) == n
     ue, ve, us, vs, head = encode(weights, i, n, m, path, archived)
     linear = (ve + vs) @ head.fc.weight[0, 128:]
     result = {"median_train": float(np.median(counts)), "one_event_items": float((pop == 1).mean()),
@@ -62,6 +63,9 @@ def ablate(path, weights, domain, i, archived):
         low = (us[ids, None] * vs[cand]).sum(-1) / 128**0.5
         components = dict(linear=base, plus_hi=base+high, plus_lo=base+low,
                           matched=base+high+low, dot_only=high+low)
+        alt = (ids + 1) % n
+        components["shifted"] = base + ((ue[alt, None] * ve[cand]).sum(-1)
+                                       + (us[alt, None] * vs[cand]).sum(-1)) / 128**.5
         spread.append(torch.stack([x.std(1) for x in (base, high, low)], dim=1))
         for name, value in components.items():
             # Midrank handles ties; compare all interventions on identical negatives.
@@ -72,6 +76,9 @@ def ablate(path, weights, domain, i, archived):
     groups = np.array_split(np.argsort(counts[users], kind="stable"), 3)
     for k, values in ranks.items():
         result[k] = dict(metrics=metrics(values), activity_mrr=[metrics(np.array(values)[g])[0] for g in groups])
+    if save_ranks is not None:
+        save_ranks.mkdir(exist_ok=True, parents=True)
+        np.savez_compressed(save_ranks / domain, **{k: np.array(v)[np.argsort(users)] for k, v in ranks.items()})
     return result
 
 
@@ -134,7 +141,8 @@ if __name__ == "__main__":
     results = {}
     for idx, domain in enumerate(DOMAINS):
         path = Path("private/data") / (domain+"_FKCB")
-        result = ablate(path, weights, domain, idx, args.archived)
+        result = ablate(path, weights, domain, idx, args.archived,
+                        Path("private/stage2/ranks") / args.source.name)
         if checkpoint is not None:
             result["gradient"] = grad_check(path, checkpoint, idx)
         results[domain] = result
