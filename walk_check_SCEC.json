@@ -1,0 +1,34 @@
+[
+  {
+    "domain": "Cell_SCEC",
+    "entries": 1024,
+    "max_abs": 1.862645149230957e-09,
+    "mean_abs": 5.152064972563375e-12,
+    "finite": true,
+    "agrees": true
+  },
+  {
+    "domain": "Clothing_SCEC",
+    "entries": 1024,
+    "max_abs": 2.3283064365386963e-10,
+    "mean_abs": 4.1789778560362423e-13,
+    "finite": true,
+    "agrees": true
+  },
+  {
+    "domain": "Elec_SCEC",
+    "entries": 1024,
+    "max_abs": 6.402842700481415e-10,
+    "mean_abs": 2.6065987476092678e-12,
+    "finite": true,
+    "agrees": true
+  },
+  {
+    "domain": "Sports_SCEC",
+    "entries": 1024,
+    "max_abs": 9.313225746154785e-10,
+    "mean_abs": 3.2919418059551564e-12,
+    "finite": true,
+    "agrees": true
+  }
+]

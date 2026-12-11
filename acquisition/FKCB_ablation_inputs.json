@@ -1,0 +1,18 @@
+{
+  "Beauty_FKCB/prep_data/HL_HF_graph_data.pkl": "b49457b78848342689eafeffc6c9aae84c13ba80735f3a637cd38e3afac88cef",
+  "Beauty_FKCB/prep_data/HL_HF_test_data.pkl": "6fdf8c7294bc0c3c28c8edda330ce52ae40fe8e3b679a34b1b7c1d8dd6b3eb51",
+  "Beauty_FKCB/prep_data/HL_HF_train_data.pkl": "a0c0797feb86dca2ebd1e94d55bcad9f5c2264881ff3690715fbdd31819718fa",
+  "Beauty_FKCB/prep_data/HL_HF_valid_data.pkl": "9444c6da547a54f8e94df413f7121fcb334e22c8ff2ddcb37340161c5309500c",
+  "Clothing_FKCB/prep_data/HL_HF_graph_data.pkl": "0ff1b71a3f8de4bad16f2611d8573b83fa566988adffc67aaad15e5ac38315f9",
+  "Clothing_FKCB/prep_data/HL_HF_test_data.pkl": "963ea20b07b2ce7e4b9694bfca74a9f1ee18f17d8d2cbcdc0bb8e4ac5d51d73f",
+  "Clothing_FKCB/prep_data/HL_HF_train_data.pkl": "de478902dc8fa8d1eb6d3fb4f11a668c8b630e2cea44cbd71c4d54a7b68003ff",
+  "Clothing_FKCB/prep_data/HL_HF_valid_data.pkl": "b53c400dc78375e2f18e1d85cf46686bac968b713d9088b14c029c4d402d78ad",
+  "Food_FKCB/prep_data/HL_HF_graph_data.pkl": "26f7aadf212b6649d6a9b0b0f51b3033308b73ca57531d901bc1653160724631",
+  "Food_FKCB/prep_data/HL_HF_test_data.pkl": "41cbff40089911d836f93f95213a8cfcaee0a4ea3b22082c5ae861bff7234eb8",
+  "Food_FKCB/prep_data/HL_HF_train_data.pkl": "03253951d613f8bc3e716fccac4b37b842d08626c85a5d5dd6d29f5ac1bd9aaa",
+  "Food_FKCB/prep_data/HL_HF_valid_data.pkl": "d2f4739c57fa5aba80618c76fa8f048abe31d7c132e2f635c112bdce6fec5da3",
+  "Kitchen_FKCB/prep_data/HL_HF_graph_data.pkl": "8bdfcef114bae052267867eabdb9b36a37bc531239f7560a325e6a6f4aef480f",
+  "Kitchen_FKCB/prep_data/HL_HF_test_data.pkl": "d7895d01c3023e6af9e711d1610478a80b5a056bc0249b70eaa7873417c5784b",
+  "Kitchen_FKCB/prep_data/HL_HF_train_data.pkl": "eb55abd8e45f932a10b8cfa2db84dedb2a10671a61ae61a1eb080a18d457d2c3",
+  "Kitchen_FKCB/prep_data/HL_HF_valid_data.pkl": "a59b9e298d27572fffc8424e7d1aa802ebb7652829b5c3c0e1a47b33a0e6bc22"
+}

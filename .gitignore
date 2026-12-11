@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.pkl
+*.pt*
+*.log
+*.np[zy]
+*.zip
+.venv*/
+data/
+runs/
+checkpoint/
+log/
+official/
+smoke/
+paper.txt
+private/

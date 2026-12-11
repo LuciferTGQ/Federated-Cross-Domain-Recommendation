@@ -1,0 +1,34 @@
+[
+  {
+    "domain": "Beauty_FKCB",
+    "entries": 242944,
+    "max_abs": 7.450580596923828e-09,
+    "mean_abs": 4.379361456807729e-12,
+    "finite": true,
+    "agrees": true
+  },
+  {
+    "domain": "Clothing_FKCB",
+    "entries": 242944,
+    "max_abs": 7.450580596923828e-09,
+    "mean_abs": 1.999735012997439e-12,
+    "finite": true,
+    "agrees": true
+  },
+  {
+    "domain": "Food_FKCB",
+    "entries": 242944,
+    "max_abs": 7.450580596923828e-09,
+    "mean_abs": 4.79009496998084e-12,
+    "finite": true,
+    "agrees": true
+  },
+  {
+    "domain": "Kitchen_FKCB",
+    "entries": 242944,
+    "max_abs": 3.725290298461914e-09,
+    "mean_abs": 1.9741294102898488e-12,
+    "finite": true,
+    "agrees": true
+  }
+]

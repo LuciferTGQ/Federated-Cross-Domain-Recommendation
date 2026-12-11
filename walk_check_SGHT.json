@@ -1,0 +1,34 @@
+[
+  {
+    "domain": "Garden_SGHT",
+    "entries": 1024,
+    "max_abs": 9.313225746154785e-10,
+    "mean_abs": 2.716419537224235e-12,
+    "finite": true,
+    "agrees": true
+  },
+  {
+    "domain": "Home_SGHT",
+    "entries": 1024,
+    "max_abs": 9.313225746154785e-10,
+    "mean_abs": 1.3162671907290813e-12,
+    "finite": true,
+    "agrees": true
+  },
+  {
+    "domain": "Sports_SGHT",
+    "entries": 1024,
+    "max_abs": 1.862645149230957e-09,
+    "mean_abs": 5.66073099853015e-12,
+    "finite": true,
+    "agrees": true
+  },
+  {
+    "domain": "Toys_SGHT",
+    "entries": 1024,
+    "max_abs": 3.725290298461914e-09,
+    "mean_abs": 7.69265727507129e-12,
+    "finite": true,
+    "agrees": true
+  }
+]

@@ -1,0 +1,206 @@
+--- a/client.py
++++ b/client.py
+@@ -60,9 +60,9 @@
+         self.train_dataloader = RecDataloader(
+             train_dataset, batch_size=args.batch_size, shuffle=True)
+         self.valid_dataloader = RecDataloader(
+-            valid_dataset, batch_size=args.batch_size, shuffle=False)
++            valid_dataset, batch_size=min(32, args.batch_size), shuffle=False)
+         self.test_dataloader = RecDataloader(
+-            test_dataset, batch_size=args.batch_size, shuffle=False)
++            test_dataset, batch_size=min(32, args.batch_size), shuffle=False)
+ 
+         # Compute the number of samples for each client
+         self.n_samples_train = len(train_dataset)
+@@ -140,6 +140,7 @@
+             round, args.num_round, self.c_id, loss / step))
+         return self.n_samples_train
+ 
++    @torch.no_grad()
+     def evaluation(self, mode="valid"):
+         """Evaluates one client with its own valid/test data for one epoch.
+ 
+@@ -302,8 +303,14 @@
+                                               for domain in self.args.domains]),
+                                      self.method + "_" + self.model_id,
+                                      "client%d.pt" % self.c_id)
++        # Archive the scorer actually used by upstream's end-of-training test.
++        scorer = ckpt_filename + ".test-scorer"
++        if self.args.do_eval:
++            self.trainer.discri.load_state_dict(torch.load(scorer, weights_only=True))
++        else:
++            torch.save(self.trainer.discri.state_dict(), scorer)
+         try:
+-            checkpoint = torch.load(ckpt_filename)
++            checkpoint = torch.load(ckpt_filename, weights_only=True)
+         except IOError:
+             print("[ Fail: Cannot load model from {}. ]".format(ckpt_filename))
+             exit(1)
+--- a/dataset.py
++++ b/dataset.py
+@@ -113,7 +113,7 @@
+                     neg_samples.append(neg_sample)
+                 neg_user = self.random_neg(
+                     0, self.num_users, excl=[user_id])
+-                temp.append(neg_samples)
++                temp.append(np.asarray(neg_samples, dtype=np.int32))
+                 temp.append(neg_user)
+                 prep_data.append(temp)
+             else:
+@@ -126,7 +126,7 @@
+                     neg_sample = self.random_neg(
+                         0, self.num_items, excl=self.user_items[user_id])
+                     neg_samples.append(neg_sample)
+-                temp.append(neg_samples)
++                temp.append(np.asarray(neg_samples, dtype=np.int32))
+                 prep_data.append(temp)
+         return prep_data
+ 
+@@ -143,7 +143,7 @@
+                     neg_sample = self.random_neg(
+                         0, self.num_items, excl=self.user_items[user_id])
+                     neg_samples.append(neg_sample)
+-                temp.append(neg_samples)
++                temp.append(np.asarray(neg_samples, dtype=np.int32))
+                 prep_data.append(temp)
+             else:
+                 temp = []
+@@ -155,7 +155,7 @@
+                     neg_sample = self.random_neg(
+                         0, self.num_items, excl=self.user_items[user_id])
+                     neg_samples.append(neg_sample)
+-                temp.append(neg_samples)
++                temp.append(np.asarray(neg_samples, dtype=np.int32))
+                 prep_data.append(temp)
+         return prep_data
+ 
+--- a/fl.py
++++ b/fl.py
+@@ -1,5 +1,7 @@
+ # -*- coding: utf-8 -*-
+ import logging
++import os
++from round_state import restore, write_state
+ from tqdm import tqdm
+ from utils.train_utils import EarlyStopping, LRDecay
+ 
+@@ -52,7 +54,12 @@
+         lr_decay = LRDecay(args.lr, args.decay_epoch,
+                            args.optimizer, args.lr_decay,
+                            patience=args.ld_patience, verbose=True)
+-        for round in range(1, args.num_round + 1):
++        use_state = args.method == "FedHCDR" and args.frac == 1 and args.eval_interval == 1
++        start_round = 1
++        if use_state and os.environ.get("FEDHCDR_RESUME") == "1":
++            start_round = restore(clients, server, early_stopping, lr_decay, args)
++            logging.info("Resuming from round %s", start_round)
++        for round in range(start_round, args.num_round + 1):
+             random_cids = server.choose_clients(n_clients, args.frac)
+ 
+             # Train with these clients
+@@ -101,5 +108,7 @@
+                 # Learning rate decay. Here only compare the current results
+                 # with the latest results
+                 lr_decay(round, avg_eval_log, clients)
++                if use_state and (round == 1 or round % 3 == 0):
++                    write_state(round, clients, server, early_stopping, lr_decay, args)
+ 
+         load_and_eval_model(n_clients, clients, args)
+--- a/local_graph.py
++++ b/local_graph.py
+@@ -189,6 +189,12 @@
+             M = H.multiply(m_power(D_v, -1)).multiply(P)\
+                 .dot(H.transpose()).multiply(m_power(D_u, -1)).transpose()\
+                 - tilde_D_u.multiply(m_power(D_u, -1)).transpose()
++            if (self.args.cuda and M.shape[0] >= 4000
++                    and os.environ.get("FEDHCDR_WALK", "gpu") == "gpu"):
++                from walk_features import walk_features
++                features = walk_features(M, n_rw, "cuda:" + self.args.gpu)
++                print("Dense FP32 random-walk diagonals:", self.domain, tuple(features.shape))
++                return A, features
+             SE = [torch.from_numpy(M.diagonal()).float()]
+             M_power = M
+             for _ in range(n_rw - 1):
+--- a/main.py
++++ b/main.py
+@@ -190,7 +190,8 @@
+     init_clients_weight(clients)
+ 
+     # Save the config of input arguments
+-    save_config(args)
++    if not args.do_eval:
++        save_config(args)
+ 
+     if "Fed" in args.method:
+         server = Server(args, clients[0].get_params_shared())
+--- /dev/null
++++ b/round_state.py
+@@ -0,0 +1,45 @@
++"""Round-boundary checkpoints for full-participation FedHCDR."""
++import os
++import random
++from pathlib import Path
++import numpy as np
++import torch
++
++def path_for(args):
++    return Path(args.checkpoint_dir)/"round-state.pt"
++
++def write_state(r,clients,server,early,decay,args):
++    states=[]
++    for c in clients:
++        t=c.trainer
++        states.append((t.model.state_dict(),t.discri.state_dict(),t.hi_optimizer.state_dict(),
++                       t.lo_optimizer.state_dict(),t.step))
++    payload=dict(round=r,clients=states,global_params=server.global_params,global_reps=server.global_reps,
++                 early=vars(early),decay=vars(decay),python=random.getstate(),numpy=np.random.get_state(),
++                 torch=torch.get_rng_state(),cuda=torch.cuda.get_rng_state_all() if args.cuda else None)
++    path=path_for(args)
++    tmp=path.with_suffix(".tmp")
++    torch.save(payload,tmp)
++    os.replace(tmp,path)
++
++def restore(clients,server,early,decay,args):
++    # Only load a trusted local training artifact. No external pickle is needed.
++    state=torch.load(path_for(args),weights_only=False)
++    for c,(model,scorer,hi,lo,step) in zip(clients,state["clients"],strict=True):
++        t=c.trainer
++        t.model.load_state_dict(model)
++        t.discri.load_state_dict(scorer)
++        t.hi_optimizer.load_state_dict(hi)
++        t.lo_optimizer.load_state_dict(lo)
++        t.step=step
++    server.global_params=state["global_params"]
++    server.global_reps=state["global_reps"]
++    vars(early).update(state["early"])
++    vars(decay).update(state["decay"])
++    random.setstate(state["python"])
++    np.random.set_state(state["numpy"])
++    torch.set_rng_state(state["torch"])
++    if args.cuda:
++        torch.cuda.set_rng_state_all(state["cuda"])
++    return state["round"]+1
++
+--- /dev/null
++++ b/walk_features.py
+@@ -0,0 +1,20 @@
++"""Dense FP32 implementation of the same M^k recurrence for large user graphs."""
++import numpy as np
++import torch
++
++@torch.no_grad()
++def walk_features(matrix, steps, device):
++    # Keep full FP32 multiplication on Ampere/Ada; preserve training settings.
++    previous = torch.backends.cuda.matmul.allow_tf32
++    try:
++        torch.backends.cuda.matmul.allow_tf32 = False
++        transition = torch.from_numpy(np.ascontiguousarray(matrix.toarray())).to(device)
++        power = transition
++        diagonals = [power.diagonal().clone()]
++        for _ in range(1, steps):
++            power = power @ transition
++            diagonals.append(power.diagonal().clone())
++        return torch.stack(diagonals, dim=1).cpu().float()
++    finally:
++        torch.backends.cuda.matmul.allow_tf32 = previous
++
