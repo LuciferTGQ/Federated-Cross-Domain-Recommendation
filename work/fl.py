@@ -60,23 +60,24 @@ def run_fl(clients, server, args):
         if use_state and os.environ.get("FEDHCDR_RESUME") == "1":
             start_round = restore(clients, server, early_stopping, lr_decay, args)
             logging.info("Resuming from round %s", start_round)
+        federated = "Fed" in args.method and args.transfer != "local"
         for round in range(start_round, args.num_round + 1):
             random_cids = server.choose_clients(n_clients, args.frac)
 
             # Train with these clients
             for c_id in tqdm(random_cids, ascii=True):
-                if "Fed" in args.method:
+                if federated:
                     # Restore global parameters to client's model
                     clients[c_id].set_global_params(server.get_global_params())
                     if args.method in ["FedHCDR", "FedPriCDR", "FedP2FCDR",
                                        "FedPPDM"]:
-                        clients[c_id].set_global_reps(server.get_global_reps())
+                        clients[c_id].set_global_reps(server.get_global_reps(c_id))
 
                 # Train one client
                 clients[c_id].train_epoch(
-                    round, args, global_params=server.global_params)
+                    round, args, global_params=server.global_params if federated else None)
 
-            if "Fed" in args.method:
+            if federated:
                 server.aggregate_params(clients, random_cids)
                 if args.method in ["FedHCDR", "FedPriCDR", "FedP2FCDR",
                                    "FedPPDM"]:
@@ -85,7 +86,7 @@ def run_fl(clients, server, args):
             if round % args.eval_interval == 0:
                 eval_logs = {}
                 for c_id in tqdm(range(n_clients), ascii=True):
-                    if "Fed" in args.method:
+                    if federated:
                         clients[c_id].set_global_params(
                             server.get_global_params())
                     if c_id in random_cids:

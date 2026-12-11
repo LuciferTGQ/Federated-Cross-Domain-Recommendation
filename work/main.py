@@ -100,7 +100,7 @@ def arg_parse():
     parser.add_argument("--interaction", action="store_true")
     parser.add_argument("--matched", action="store_true",
                         help="Use only within-branch dot products at inference")
-    parser.add_argument("--transfer", choices=["fixed", "sparse", "off"], default="fixed")
+    parser.add_argument("--transfer", choices=["fixed", "sparse", "off", "shift", "external", "local"], default="fixed")
     parser.add_argument("--validation_only", action="store_true")
     parser.add_argument("--save_last_scorer", action="store_true")
     parser.add_argument("--replay_prep", action="store_true")

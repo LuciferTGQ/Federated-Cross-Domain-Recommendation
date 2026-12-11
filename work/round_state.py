@@ -14,7 +14,7 @@ def write_state(r,clients,server,early,decay,args):
         t=c.trainer
         states.append((t.model.state_dict(),t.discri.state_dict(),t.hi_optimizer.state_dict(),
                        t.lo_optimizer.state_dict(),t.step))
-    payload=dict(round=r,clients=states,global_params=server.global_params,global_reps=server.global_reps,
+    payload=dict(round=r,external=server.external,clients=states,global_params=server.global_params,global_reps=server.global_reps,
                  early=vars(early),decay=vars(decay),python=random.getstate(),numpy=np.random.get_state(),
                  torch=torch.get_rng_state(),cuda=torch.cuda.get_rng_state_all() if args.cuda else None)
     path=path_for(args)
@@ -34,6 +34,7 @@ def restore(clients,server,early,decay,args):
         t.step=step
     server.global_params=state["global_params"]
     server.global_reps=state["global_reps"]
+    server.external=state.get("external")
     vars(early).update(state["early"])
     vars(decay).update(state["decay"])
     random.setstate(state["python"])

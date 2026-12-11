@@ -6,6 +6,7 @@ import numpy as np
 class Server(object):
     def __init__(self, args, init_global_params=None):
         self.args = args
+        self.external = None
         self.global_params = init_global_params
         if args.method == "FedHCDR":
             self.global_reps = [None]
@@ -68,6 +69,15 @@ class Server(object):
                     client_reps_sum += clients[c_id].train_weight * \
                         current_client_reps
             self.global_reps[branch_idx] = client_reps_sum
+        if self.args.method == "FedHCDR" and self.args.transfer == "external":
+            # Subtract the actual upload before any client takes another step.
+            # This experiment uses all clients, with weights summing to one.
+            if len(random_cids) != len(clients) or len(clients) < 2:
+                raise ValueError("External teachers need full participation and multiple domains")
+            self.external = [
+                (self.global_reps[0] - c.train_weight * c.get_reps_shared()[0])
+                / (1 - c.train_weight) for c in clients
+            ]
 
     def choose_clients(self, n_clients, ratio=1.0):
         """Randomly chooses some clients.
@@ -80,7 +90,12 @@ class Server(object):
         """
         return self.global_params
 
-    def get_global_reps(self):
+    def get_global_reps(self, c_id=None):
         """Returns a reference to the parameters of the global model.
         """
+        if self.external is not None:
+            return [self.external[c_id]]
+        if (self.args.method == "FedHCDR" and self.args.transfer == "shift"
+                and self.global_reps[0] is not None):
+            return [self.global_reps[0].roll(1, dims=0)]
         return self.global_reps
