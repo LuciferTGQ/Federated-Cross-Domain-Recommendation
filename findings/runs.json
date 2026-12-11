@@ -1,0 +1,67 @@
+[
+  {
+    "head": "interaction",
+    "transfer": "fixed",
+    "seed": 42,
+    "revision": "63e0f48a7faf89f4d0faef88bccb056a0465a051",
+    "inputs": "3bdf7f7b5b04db982fbf8ad988b106bb6973ce62bfa99e9f797a648b5bf2c34b",
+    "status": "complete",
+    "exit_code": 0,
+    "source": null,
+    "seconds": 415.99898982048035,
+    "run": "interaction-fixed-42-20261211-154930",
+    "command": "python explore.py interaction fixed --seed 42"
+  },
+  {
+    "head": "linear",
+    "transfer": "off",
+    "seed": 42,
+    "revision": "63e0f48a7faf89f4d0faef88bccb056a0465a051",
+    "inputs": "3bdf7f7b5b04db982fbf8ad988b106bb6973ce62bfa99e9f797a648b5bf2c34b",
+    "status": "complete",
+    "exit_code": 0,
+    "source": null,
+    "seconds": 448.7609543800354,
+    "run": "linear-off-42-20261211-155630",
+    "command": "python explore.py linear off --seed 42"
+  },
+  {
+    "head": "linear",
+    "transfer": "sparse",
+    "seed": 42,
+    "revision": "63e0f48a7faf89f4d0faef88bccb056a0465a051",
+    "inputs": "3bdf7f7b5b04db982fbf8ad988b106bb6973ce62bfa99e9f797a648b5bf2c34b",
+    "status": "complete",
+    "exit_code": 0,
+    "source": null,
+    "seconds": 455.8088872432709,
+    "run": "linear-sparse-42-20261211-154146",
+    "command": "python explore.py linear sparse --seed 42"
+  },
+  {
+    "head": "matched",
+    "transfer": "fixed",
+    "seed": 42,
+    "revision": "3b6003795e01f8cb962cd47d2a7ecefc2d1c89c1",
+    "inputs": "3bdf7f7b5b04db982fbf8ad988b106bb6973ce62bfa99e9f797a648b5bf2c34b",
+    "status": "complete",
+    "exit_code": 0,
+    "source": null,
+    "seconds": 1083.022866487503,
+    "run": "matched-fixed-42-20261211-160405",
+    "command": "python explore.py matched fixed --seed 42"
+  },
+  {
+    "head": "matched",
+    "transfer": "off",
+    "seed": 42,
+    "revision": "3b6003795e01f8cb962cd47d2a7ecefc2d1c89c1",
+    "inputs": "3bdf7f7b5b04db982fbf8ad988b106bb6973ce62bfa99e9f797a648b5bf2c34b",
+    "status": "complete",
+    "exit_code": 0,
+    "source": null,
+    "seconds": 776.4496619701385,
+    "run": "matched-off-42-20261211-162213",
+    "command": "python explore.py matched off --seed 42"
+  }
+]

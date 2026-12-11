@@ -1,0 +1,24 @@
+[
+  {
+    "source": "matched-fixed-42-20261211-160405",
+    "status": "complete",
+    "revision": "e07329ce2d4befbd27ee717dddc7df314392a1e2",
+    "seconds": 110.36121201515198,
+    "verified_rounds": [
+      31,
+      32,
+      33
+    ],
+    "inputs": "3bdf7f7b5b04db982fbf8ad988b106bb6973ce62bfa99e9f797a648b5bf2c34b"
+  },
+  {
+    "source": "matched-off-42-20261211-162213",
+    "status": "complete",
+    "revision": "e07329ce2d4befbd27ee717dddc7df314392a1e2",
+    "seconds": 46.15899467468262,
+    "verified_rounds": [
+      25
+    ],
+    "inputs": "3bdf7f7b5b04db982fbf8ad988b106bb6973ce62bfa99e9f797a648b5bf2c34b"
+  }
+]
