@@ -58,6 +58,14 @@ class Client:
         elif ("GNN" in args.method) or ("PPDM" in args.method):
             self.all_adj = all_adj
 
+        if args.transfer == "sparse":
+            # Only local, unpadded training events define activity. Normalize across
+            # training events so the average multiplier is one before tail padding.
+            counts = np.bincount(train_dataset.user_ids, minlength=self.num_users)
+            factors = 1 / np.sqrt(np.maximum(counts, 1))
+            factors /= np.average(factors, weights=counts)
+            self.trainer.transfer_weights = torch.as_tensor(
+                factors, dtype=torch.float32, device=self.device)
         self.train_dataloader = RecDataloader(
             train_dataset, batch_size=args.batch_size, shuffle=True)
         self.valid_dataloader = RecDataloader(
@@ -293,9 +301,11 @@ class Client:
         params = self.trainer.model.state_dict()
         try:
             torch.save(params, ckpt_filename)
+            if self.args.validation_only:
+                torch.save(self.trainer.discri.state_dict(), ckpt_filename + ".valid-scorer")
             print("Model saved to {}".format(ckpt_filename))
         except IOError:
-            print("[ Warning: Saving failed... continuing anyway. ]")
+            raise
 
     def load_params(self):
         ckpt_filename = os.path.join(self.checkpoint_dir,

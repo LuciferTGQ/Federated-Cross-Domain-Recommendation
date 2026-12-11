@@ -112,4 +112,5 @@ def run_fl(clients, server, args):
                 if use_state and (round == 1 or round % 3 == 0):
                     write_state(round, clients, server, early_stopping, lr_decay, args)
 
-        load_and_eval_model(n_clients, clients, args)
+        if not args.validation_only:
+            load_and_eval_model(n_clients, clients, args)

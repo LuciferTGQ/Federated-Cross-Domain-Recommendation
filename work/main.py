@@ -97,6 +97,10 @@ def arg_parse():
                         "perturbation for FedHCDR method (ours). 0.05 is the "
                         "best")
 
+    parser.add_argument("--interaction", action="store_true")
+    parser.add_argument("--transfer", choices=["fixed", "sparse", "off"], default="fixed")
+    parser.add_argument("--validation_only", action="store_true")
+    parser.add_argument("--replay_prep", action="store_true")
     args = parser.parse_args()
     assert (args.method in ["FedHCDR", "FedHF", "LocalHF",
                             "FedDHCF", "LocalDHCF", "FedMF",
@@ -163,6 +167,11 @@ def main():
     elif ("GNN" in args.method) or ("PPDM" in args.method):
         all_adjs = load_graph_dataset(args, train_datasets)
 
+    if args.replay_prep:
+        # Trusted local seed-42 cache, checked by explore.py before launching training.
+        np_state, torch_state = torch.load("post-prep.pt", weights_only=False)
+        np.random.set_state(np_state)
+        torch.set_rng_state(torch_state)
     n_clients = len(args.domains)
     if args.method == "FedHCDR":
         clients = [Client(ModelTrainer, c_id, args,

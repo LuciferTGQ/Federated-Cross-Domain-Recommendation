@@ -102,6 +102,7 @@ class ModelTrainer(Trainer):
             self.optimizer = train_utils.get_optimizer(
                 args.optimizer, self.params, args.lr)
 
+        self.transfer_weights = None
         self.step = 0
 
     def train_batch(self, users, interactions, round, args,
@@ -179,7 +180,8 @@ class ModelTrainer(Trainer):
             u_e, neg_u_e, v_e, neg_v_e = self.model.forward_hi(
                 users, items, neg_users=neg_users, neg_items=neg_items)
 
-            hi_loss = self.hi_loss_fn(u_e, u_g, v_e, neg_v_e, neg_u_e, round)
+            weights = None if self.transfer_weights is None else self.transfer_weights[users]
+            hi_loss = self.hi_loss_fn(u_e, u_g, v_e, neg_v_e, neg_u_e, round, weights)
 
             hi_loss.backward()
             self.hi_optimizer.step()
@@ -301,15 +303,22 @@ class ModelTrainer(Trainer):
         self.step += 1
         return loss.item()
 
-    def hi_loss_fn(self, u_e, u_g, v_e, neg_v_e,
-                   neg_u_e, round):
-        pos_score = self.discri(u_e, v_e)  # (batch_size, )
-        neg_score = self.discri(u_e, neg_v_e)
+    def rating_score(self, user, item):
+        score = self.discri(user, item)
+        if self.args.interaction:
+            if item.ndim > user.ndim:
+                user = user.unsqueeze(1)
+            score = score + (user * item).sum(-1, keepdim=True) / (user.size(-1) ** 0.5)
+        return score
+
+    def hi_loss_fn(self, u_e, u_g, v_e, neg_v_e, neg_u_e, round, weights):
+        pos_score = self.rating_score(u_e, v_e)  # (batch_size, )
+        neg_score = self.rating_score(u_e, neg_v_e)
 
         loss = -F.logsigmoid(pos_score).mean() \
             - F.logsigmoid(-neg_score).mean(dim=1).mean()
 
-        if (u_g is not None) and round > self.args.wait_round:
+        if self.args.transfer != "off" and u_g is not None and round > self.args.wait_round:
             def mi_sp_and_glob(self, u_e, u_g, neg_u_e):
                 pos_score = self.discri(u_e, u_g)
                 neg_score = self.discri(neg_u_e, u_g)
@@ -323,6 +332,8 @@ class ModelTrainer(Trainer):
                 # kt_mi_loss = self.jsd_criterion(pos_score, neg_score)
                 kt_mi_loss = self.hinge_criterion(pos_score, neg_score)
 
+                if weights is not None:
+                    kt_mi_loss = kt_mi_loss * weights[:, None]
                 kt_mi_loss = kt_mi_loss.mean()
 
                 return kt_mi_loss
@@ -332,8 +343,8 @@ class ModelTrainer(Trainer):
 
     def lo_loss_fn(self, u_s, aug_u_s, u_e, v_s, neg_v_s,
                    neg_u_s, z_s, aug_z_s, round):
-        pos_score = self.discri(u_s, v_s)  # (batch_size, )
-        neg_score = self.discri(u_s, neg_v_s)
+        pos_score = self.rating_score(u_s, v_s)  # (batch_size, )
+        neg_score = self.rating_score(u_s, neg_v_s)
 
         rating_loss = -F.logsigmoid(pos_score).mean() \
             - F.logsigmoid(-neg_score).mean(dim=1).mean()
@@ -560,7 +571,7 @@ class ModelTrainer(Trainer):
                 ("P2FCDR" in self.method):
             result = self.discri(mlp_vector, mf_vector)
         else:
-            result = self.discri(u, v)
+            result = self.rating_score(u, v) if self.method == "FedHCDR" else self.discri(u, v)
 
         # (batch_size, num_test_neg + 1)
         result = result.view(result.size()[0],
