@@ -1,4 +1,4 @@
-"""Isolate FKCB inputs, recover NumPy state consumed by the seed-42 sampler once."""
+"""Isolate scenario inputs, recover NumPy state consumed by the seed-42 sampler once."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -16,19 +16,25 @@ from dataset import RecDataset
 DOMAINS = ("Food", "Kitchen", "Clothing", "Beauty")
 
 
+SCENES = {"FKCB": DOMAINS, "SCEC": ("Sports", "Clothing", "Elec", "Cell")}
+
+
 def digest(path):
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def prepare(source):
-    dest = Path("private/data")
+def prepare(source, scene="FKCB"):
+    base = Path("private") if scene == "FKCB" else Path("private") / scene
+    dest = base / "data"
+    if (base / "inputs.json").exists():
+        raise FileExistsError("Prepared inputs already exist")
     np.random.seed(42)
     torch.manual_seed(42)
     files = {}
     expected = {(d, f): h for d, f, _, _, h in json.loads(Path("data_manifest.json").read_text())}
-    for domain in DOMAINS:
-        name = domain + "_FKCB"
+    for domain in SCENES[scene]:
+        name = domain + "_" + scene
         for path in sorted((source / name).rglob("*")):
             if path.suffix != ".txt" and not path.name.startswith("HL_HF_"):
                 continue
@@ -54,13 +60,15 @@ def prepare(source):
         assert torch.equal(uu.to_dense().masked_fill(~mask, 0), perturbed.to_dense())
         print("Sampler and graph mask match", name, flush=True)
     assert len(files) == 36
-    torch.save((np.random.get_state(), torch.get_rng_state()), "private/post-prep.pt")
-    files["post-prep.pt"] = digest(Path("private/post-prep.pt"))
-    Path("private/inputs.json").write_text(json.dumps(files, indent=2))
+    torch.save((np.random.get_state(), torch.get_rng_state()), base / "post-prep.pt")
+    files["post-prep.pt"] = digest(Path(base / "post-prep.pt"))
+    (base / "inputs.json").write_text(json.dumps(files, indent=2))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("source", type=Path, help="Local seed42 work/data directory")
-    prepare(parser.parse_args().source)
+    parser.add_argument("--scene", choices=SCENES, default="FKCB")
+    args = parser.parse_args()
+    prepare(args.source, args.scene)
 

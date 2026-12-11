@@ -1,4 +1,4 @@
-"""Run an FKCB factorial control in a fresh directory. Select by validation only."""
+"""Run a federated control in a fresh directory. Select by validation only."""
 import argparse
 import json
 import os
@@ -8,16 +8,20 @@ import subprocess
 import sys
 import time
 
-from prepare import DOMAINS, digest
+from prepare import SCENES, digest
 
 root = Path(__file__).resolve().parent
 private = root / "private"
 parser = argparse.ArgumentParser()
 parser.add_argument("head", choices=["linear", "interaction", "matched"])
 parser.add_argument("transfer", choices=["fixed", "off", "sparse", "shift", "external", "local", "peer", "aligned", "placebo"])
-parser.add_argument("--seed", type=int, default=42, help="Training seed. FKCB samples and graph fixed to seed 42.")
+parser.add_argument("--seed", type=int, default=42, help="Training seed. Scenario samples and graph fixed to seed 42.")
 parser.add_argument("--resume", type=Path, help="Previous exploration run directory")
+parser.add_argument("--scene", choices=SCENES, default="FKCB")
 args = parser.parse_args()
+if args.scene != "FKCB":
+    private = private / args.scene
+lam, gamma = {"FKCB": ("2", "2"), "SCEC": ("3", "1")}[args.scene]
 inputs = json.loads((private / "inputs.json").read_text())
 for name, expected in inputs.items():
     folder = private if name == "post-prep.pt" else private / "data"
@@ -26,12 +30,14 @@ for name, expected in inputs.items():
 revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
 subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "work", "explore.py", "prepare.py"], check=True)
 key = f"{args.head}-{args.transfer}-{args.seed}"
-out = private / "stage2" / "runs" / (key + "-" + time.strftime("%Y%m%d-%H%M%S"))
-identity = dict(head=args.head, transfer=args.transfer, seed=args.seed,
+if args.scene != "FKCB":
+    key = args.scene + "-" + key
+out = root / "private" / "stage2" / "runs" / (key + "-" + time.strftime("%Y%m%d-%H%M%S"))
+identity = dict(scene=args.scene, head=args.head, transfer=args.transfer, seed=args.seed,
                 inputs=digest(private / "inputs.json"), revision=revision)
 if args.resume:
     source = json.loads((args.resume / "run.json").read_text())
-    if any(source[k] != v for k, v in identity.items()):
+    if any(source.get(k, "FKCB" if k == "scene" else None) != v for k, v in identity.items()):
         parser.error("Resume requires identical source, inputs and settings")
     if not (args.resume / "weights/round-state.pt").exists():
         parser.error("Missing round checkpoint")
@@ -40,7 +46,7 @@ if args.resume:
     shutil.copytree(args.resume / "weights", out / "weights")
 cmd = [sys.executable, "-u", str(root / "work/main.py"), "--method", "FedHCDR",
        "--seed", str(args.seed), "--num_round", "60", "--local_epoch", "3", "--batch_size", "1024",
-       "--eval_interval", "1", "--frac", "1", "--lr", "0.001", "--lam", "2", "--gamma", "2",
+       "--eval_interval", "1", "--frac", "1", "--lr", "0.001", "--lam", lam, "--gamma", gamma,
        "--transfer", args.transfer, "--model_id", f"seed{args.seed}",
        "--checkpoint_dir", str(out / "weights"), "--log_dir", str(out / "log"),
        "--load_prep", "--validation_only"]
@@ -50,7 +56,7 @@ if args.head in ("interaction", "matched"):
     cmd.append("--interaction")
 if args.head == "matched":
     cmd.append("--matched")
-cmd.extend(DOMAINS)
+cmd.extend(SCENES[args.scene])
 meta = dict(**identity, argv=cmd, source=args.resume.name if args.resume else None,
             start=time.time(), status="running")
 record = out / "run.json"

@@ -21,7 +21,8 @@ def validation(folder):
         metrics = {"Avg": values}
         for line in lines[3:7]:
             metrics[line.split()[0]] = [float(v) for v in re.findall(r"0\.\d+", line)]
-        assert set(metrics) == set(DOMAINS) and all(len(v) == 3 for v in metrics.values())
+        allowed = (set(DOMAINS), {"Avg", "Sports", "Clothing", "Elec", "Cell"})
+        assert set(metrics) in allowed and all(len(v) == 3 for v in metrics.values())
         curve.append(dict(epoch=int(epoch), improved="Validation score increased" in block,
                           metrics={d: [round(x * 100, 2) for x in vals] for d, vals in metrics.items()}))
     return curve
