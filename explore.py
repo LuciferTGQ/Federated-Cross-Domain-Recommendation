@@ -26,7 +26,7 @@ for name, expected in inputs.items():
 revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
 subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "work", "explore.py", "prepare.py"], check=True)
 key = f"{args.head}-{args.transfer}-{args.seed}"
-out = private / "runs" / (key + "-" + time.strftime("%Y%m%d-%H%M%S"))
+out = private / "stage2" / "runs" / (key + "-" + time.strftime("%Y%m%d-%H%M%S"))
 identity = dict(head=args.head, transfer=args.transfer, seed=args.seed,
                 inputs=digest(private / "inputs.json"), revision=revision)
 if args.resume:
