@@ -102,6 +102,7 @@ def arg_parse():
                         help="Use only within-branch dot products at inference")
     parser.add_argument("--transfer", choices=["fixed", "sparse", "off"], default="fixed")
     parser.add_argument("--validation_only", action="store_true")
+    parser.add_argument("--save_last_scorer", action="store_true")
     parser.add_argument("--replay_prep", action="store_true")
     args = parser.parse_args()
     assert (args.method in ["FedHCDR", "FedHF", "LocalHF",

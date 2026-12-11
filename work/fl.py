@@ -112,5 +112,12 @@ def run_fl(clients, server, args):
                 if use_state and (round == 1 or round % 3 == 0):
                     write_state(round, clients, server, early_stopping, lr_decay, args)
 
+        if args.save_last_scorer:
+            # Test replay uses the terminal discriminator and best main model.
+            import torch
+            for client in clients:
+                path = os.path.join(args.checkpoint_dir, "domain_FKCB",
+                                    f"{args.method}_{args.model_id}", f"client{client.c_id}.pt.test-scorer")
+                torch.save(client.trainer.discri.state_dict(), path)
         if not args.validation_only:
             load_and_eval_model(n_clients, clients, args)
