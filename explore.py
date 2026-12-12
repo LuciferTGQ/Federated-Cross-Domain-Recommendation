@@ -14,10 +14,11 @@ root = Path(__file__).resolve().parent
 private = root / "private"
 parser = argparse.ArgumentParser()
 parser.add_argument("head", choices=["linear", "interaction", "matched"])
-parser.add_argument("transfer", choices=["fixed", "off", "sparse", "shift", "external", "local", "peer", "peershift", "aligned", "signgate", "placebo"])
+parser.add_argument("transfer", choices=["fixed", "off", "sparse", "shift", "external", "local", "peer", "ownpeer", "rand17", "rand73", "peershift", "aligned", "signgate", "placebo"])
 parser.add_argument("--seed", type=int, default=42, help="Training seed. Scenario samples and graph fixed to seed 42.")
 parser.add_argument("--resume", type=Path, help="Previous exploration run directory")
 parser.add_argument("--scene", choices=SCENES, default="FKCB")
+parser.add_argument("--rounds",type=int,default=60)
 args = parser.parse_args()
 if args.scene != "FKCB":
     private = private / args.scene
@@ -32,8 +33,8 @@ subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "work", "explore.py", "p
 key = f"{args.head}-{args.transfer}-{args.seed}"
 if args.scene != "FKCB":
     key = args.scene + "-" + key
-out = root / "private" / "stage2" / "runs" / (key + "-" + time.strftime("%Y%m%d-%H%M%S"))
-identity = dict(scene=args.scene, head=args.head, transfer=args.transfer, seed=args.seed,
+out = root / "private" / "stage3" / "runs" / (key + "-" + time.strftime("%Y%m%d-%H%M%S"))
+identity = dict(rounds=args.rounds, scene=args.scene, head=args.head, transfer=args.transfer, seed=args.seed,
                 inputs=digest(private / "inputs.json"), revision=revision)
 if args.resume:
     source = json.loads((args.resume / "run.json").read_text())
@@ -45,11 +46,13 @@ out.mkdir(parents=True)
 if args.resume:
     shutil.copytree(args.resume / "weights", out / "weights")
 cmd = [sys.executable, "-u", str(root / "work/main.py"), "--method", "FedHCDR",
-       "--seed", str(args.seed), "--num_round", "60", "--local_epoch", "3", "--batch_size", "1024",
+       "--seed", str(args.seed), "--num_round", str(args.rounds), "--local_epoch", "3", "--batch_size", "1024",
        "--eval_interval", "1", "--frac", "1", "--lr", "0.001", "--lam", lam, "--gamma", gamma,
        "--transfer", args.transfer, "--model_id", f"seed{args.seed}",
        "--checkpoint_dir", str(out / "weights"), "--log_dir", str(out / "log"),
        "--load_prep", "--validation_only"]
+if args.rounds != 60:
+    cmd.extend(["--es_patience",str(args.rounds+1)])
 if args.seed == 42:
     cmd.append("--replay_prep")
 if args.head in ("interaction", "matched"):

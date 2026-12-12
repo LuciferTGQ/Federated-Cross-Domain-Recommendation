@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import math
+import torch
 import numpy as np
 
 
@@ -7,6 +8,7 @@ class Server(object):
     def __init__(self, args, init_global_params=None):
         self.args = args
         self.external = None
+        self.permutation = None
         self.global_params = init_global_params
         if args.method == "FedHCDR":
             self.global_reps = [None]
@@ -69,11 +71,14 @@ class Server(object):
                     client_reps_sum += clients[c_id].train_weight * \
                         current_client_reps
             self.global_reps[branch_idx] = client_reps_sum
-        if self.args.method == "FedHCDR" and self.args.transfer in ("external", "peer", "peershift", "aligned", "signgate", "placebo"):
+        if self.args.method == "FedHCDR" and self.args.transfer in ("external", "peer", "ownpeer", "rand17", "rand73", "peershift", "aligned", "signgate", "placebo"):
             # Subtract the actual upload before any client takes another step.
             # This experiment uses all clients, with weights summing to one.
             if len(random_cids) != len(clients) or len(clients) < 2:
                 raise ValueError("External teachers need full participation and multiple domains")
+            if self.args.transfer == "ownpeer":
+                self.external = [c.get_reps_shared()[0] for c in clients]
+                return
             self.external = [
                 (self.global_reps[0] - c.train_weight * c.get_reps_shared()[0])
                 / (1 - c.train_weight) for c in clients
@@ -95,6 +100,15 @@ class Server(object):
         """
         if self.external is not None:
             teacher = self.external[c_id]
+            if self.args.transfer in ("rand17", "rand73"):
+                if self.permutation is None:
+                    rng = np.random.default_rng(int(self.args.transfer[4:]))
+                    ids = np.arange(len(teacher))
+                    perm = rng.permutation(ids)
+                    while np.any(perm == ids):
+                        perm = rng.permutation(ids)
+                    self.permutation = torch.as_tensor(perm, device=teacher.device)
+                return [teacher.index_select(0, self.permutation)]
             return [teacher.roll(1, dims=0) if self.args.transfer in ("placebo", "peershift") else teacher]
         if (self.args.method == "FedHCDR" and self.args.transfer == "shift"
                 and self.global_reps[0] is not None):
