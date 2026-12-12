@@ -1,0 +1,309 @@
+{
+  "training": [
+    {
+      "revision": "e917fce0e4ec7e0f47472ca9ac4a3ed10b5ebc6a",
+      "inputs": "3bdf7f7b5b04db982fbf8ad988b106bb6973ce62bfa99e9f797a648b5bf2c34b",
+      "status": "complete",
+      "exit_code": 0,
+      "source": null,
+      "seconds": 682.1228199005127,
+      "run": "linear-fixed-2026-20261212-010515",
+      "key": "FKCB-linear-fixed-2026",
+      "command": "python explore.py linear fixed --seed 2026 --scene FKCB"
+    },
+    {
+      "revision": "5dea52816b95b09a6c77811ab2d087117e306941",
+      "inputs": "3bdf7f7b5b04db982fbf8ad988b106bb6973ce62bfa99e9f797a648b5bf2c34b",
+      "status": "complete",
+      "exit_code": 0,
+      "source": null,
+      "seconds": 461.9497580528259,
+      "run": "matched-aligned-42-20261212-143109",
+      "key": "FKCB-matched-aligned-42",
+      "command": "python explore.py matched aligned --seed 42 --scene FKCB"
+    },
+    {
+      "revision": "8c86b19171cb93911f80cc221694207f8834445d",
+      "inputs": "3bdf7f7b5b04db982fbf8ad988b106bb6973ce62bfa99e9f797a648b5bf2c34b",
+      "status": "interrupted",
+      "exit_code": null,
+      "source": null,
+      "seconds": null,
+      "run": "matched-external-42-20261212-014522",
+      "key": "FKCB-matched-external-42",
+      "command": "python explore.py matched external --seed 42 --scene FKCB"
+    },
+    {
+      "revision": "8c86b19171cb93911f80cc221694207f8834445d",
+      "inputs": "3bdf7f7b5b04db982fbf8ad988b106bb6973ce62bfa99e9f797a648b5bf2c34b",
+      "status": "complete",
+      "exit_code": 0,
+      "source": "matched-external-42-20261212-014522",
+      "seconds": 977.729888677597,
+      "run": "matched-external-42-20261212-141448",
+      "key": "FKCB-matched-external-42",
+      "command": "python explore.py matched external --seed 42 --scene FKCB --resume private/stage2/runs/matched-external-42-20261212-014522"
+    },
+    {
+      "revision": "ddfd55b882ab129e40bd9ebf3e9944934b469994",
+      "inputs": "3bdf7f7b5b04db982fbf8ad988b106bb6973ce62bfa99e9f797a648b5bf2c34b",
+      "status": "complete",
+      "exit_code": 0,
+      "source": null,
+      "seconds": 660.4232778549194,
+      "run": "matched-fixed-2026-20261212-011643",
+      "key": "FKCB-matched-fixed-2026",
+      "command": "python explore.py matched fixed --seed 2026 --scene FKCB"
+    },
+    {
+      "revision": "4edaf8706c1fd3820b49c820cefb2ad4beb3638d",
+      "inputs": "3bdf7f7b5b04db982fbf8ad988b106bb6973ce62bfa99e9f797a648b5bf2c34b",
+      "status": "complete",
+      "exit_code": 0,
+      "source": null,
+      "seconds": 535.3831946849823,
+      "run": "matched-off-2026-20261212-180949",
+      "key": "FKCB-matched-off-2026",
+      "command": "python explore.py matched off --seed 2026 --scene FKCB"
+    },
+    {
+      "revision": "4edaf8706c1fd3820b49c820cefb2ad4beb3638d",
+      "inputs": "3bdf7f7b5b04db982fbf8ad988b106bb6973ce62bfa99e9f797a648b5bf2c34b",
+      "status": "complete",
+      "exit_code": 0,
+      "source": null,
+      "seconds": 964.5925776958466,
+      "run": "matched-peer-2026-20261212-175338",
+      "key": "FKCB-matched-peer-2026",
+      "command": "python explore.py matched peer --seed 2026 --scene FKCB"
+    },
+    {
+      "revision": "5dea52816b95b09a6c77811ab2d087117e306941",
+      "inputs": "3bdf7f7b5b04db982fbf8ad988b106bb6973ce62bfa99e9f797a648b5bf2c34b",
+      "status": "complete",
+      "exit_code": 0,
+      "source": null,
+      "seconds": 1123.5339932441711,
+      "run": "matched-peer-42-20261212-143855",
+      "key": "FKCB-matched-peer-42",
+      "command": "python explore.py matched peer --seed 42 --scene FKCB"
+    },
+    {
+      "revision": "4edaf8706c1fd3820b49c820cefb2ad4beb3638d",
+      "inputs": "3bdf7f7b5b04db982fbf8ad988b106bb6973ce62bfa99e9f797a648b5bf2c34b",
+      "status": "complete",
+      "exit_code": 0,
+      "source": null,
+      "seconds": 1295.706797838211,
+      "run": "matched-peershift-42-20261212-181852",
+      "key": "FKCB-matched-peershift-42",
+      "command": "python explore.py matched peershift --seed 42 --scene FKCB"
+    },
+    {
+      "revision": "8c86b19171cb93911f80cc221694207f8834445d",
+      "inputs": "3bdf7f7b5b04db982fbf8ad988b106bb6973ce62bfa99e9f797a648b5bf2c34b",
+      "status": "complete",
+      "exit_code": 0,
+      "source": null,
+      "seconds": 1049.724292755127,
+      "run": "matched-shift-42-20261212-012748",
+      "key": "FKCB-matched-shift-42",
+      "command": "python explore.py matched shift --seed 42 --scene FKCB"
+    },
+    {
+      "revision": "4edaf8706c1fd3820b49c820cefb2ad4beb3638d",
+      "inputs": "3bdf7f7b5b04db982fbf8ad988b106bb6973ce62bfa99e9f797a648b5bf2c34b",
+      "status": "complete",
+      "exit_code": 0,
+      "source": null,
+      "seconds": 905.8965532779694,
+      "run": "matched-signgate-42-20261212-173825",
+      "key": "FKCB-matched-signgate-42",
+      "command": "python explore.py matched signgate --seed 42 --scene FKCB"
+    },
+    {
+      "revision": "4edaf8706c1fd3820b49c820cefb2ad4beb3638d",
+      "inputs": "5b91b8d5833ad399d923c4d876f43e8ff1225da76a304bca5c8b83e99ee4602b",
+      "status": "complete",
+      "exit_code": 0,
+      "source": null,
+      "seconds": 9435.697217702866,
+      "run": "SCEC-matched-fixed-42-20261212-145743",
+      "key": "SCEC-matched-fixed-42",
+      "command": "python explore.py matched fixed --seed 42 --scene SCEC"
+    }
+  ],
+  "evaluation": [
+    {
+      "revision": "8c86b19171cb93911f80cc221694207f8834445d",
+      "source": "linear-fixed-2026-20261212-010515",
+      "inputs": "3bdf7f7b5b04db982fbf8ad988b106bb6973ce62bfa99e9f797a648b5bf2c34b",
+      "status": "complete",
+      "hashes": {
+        "client0.pt": "72e68ed7cd4bdba8c3f050141c4896d0ff6974543331f161da5e4c7aea4f7da5",
+        "client0.pt.valid-scorer": "4955d0fcdb5331524b00b78b45002b0d5d4f901acb36d18090694311fe30933f",
+        "client1.pt": "f686f3ab1db791644c5fa4fa9f520e287ea2302d20faebaff7120ae52fa2a512",
+        "client1.pt.valid-scorer": "b94344b590995ed4a24b85736320c3d4cfd064783bb1752c34c9cb6a81621d9d",
+        "client2.pt": "487cc12b3cbd60268bd93a6fe5cc1ab4c1a4367bb442c9cffa7fb483d2366cf6",
+        "client2.pt.valid-scorer": "68a5d87740109b1a8600fbb678b3061e07c0c0696c0e4c83e319eac64a4140c4",
+        "client3.pt": "a70ac4c54e73028106eca70df4f2b8a0865160c6b105c6982537c8dea20cf8eb",
+        "client3.pt.valid-scorer": "0cfe36ed3853acbe030923a885ce9545ae4b07efab28b52bb08c1ab8b2da4fe4"
+      },
+      "seconds": 17.286026000976562,
+      "key": "FKCB-linear-fixed-2026",
+      "command": "python evaluate_stage2.py private/stage2/runs/linear-fixed-2026-20261212-010515"
+    },
+    {
+      "revision": "4edaf8706c1fd3820b49c820cefb2ad4beb3638d",
+      "source": "matched-aligned-42-20261212-143109",
+      "inputs": "3bdf7f7b5b04db982fbf8ad988b106bb6973ce62bfa99e9f797a648b5bf2c34b",
+      "status": "complete",
+      "hashes": {
+        "client0.pt": "64889ef9e002e5861d2a4a4cfeb0a180298c0fb71cb4f43bdbb5ef61e80d067c",
+        "client0.pt.valid-scorer": "0b4324540bfb3652a227b1856c5896f6e5d006eaab7f8744f71fad61c79d7cd7",
+        "client1.pt": "b62903ebb3b60b7c957d0f533aab6af14d8e2b15f2385d3ec02985e983edd082",
+        "client1.pt.valid-scorer": "df5aa20c8de2d75548fafb2aa4cabf18c38b0ae6ac4fdc34c3242117cfa7dbcd",
+        "client2.pt": "516b0304a0aa181762785bf486da5cccf5bcc4c3a348cc532f42047e0995f73c",
+        "client2.pt.valid-scorer": "6875b9d1d713d84c3eaa1642922e73661fea10ce212e14550775d5b021e0ebd6",
+        "client3.pt": "7d67895cdd63a32a1974d572c4df2db51fbbeb51ac7077684190ae203b44cee0",
+        "client3.pt.valid-scorer": "6c96ec39b693492b01e1540c6e7c1cb559a50b895239a6bb28908a3d59e19e85"
+      },
+      "seconds": 21.222321271896362,
+      "key": "FKCB-matched-aligned-42",
+      "command": "python evaluate_stage2.py private/stage2/runs/matched-aligned-42-20261212-143109"
+    },
+    {
+      "revision": "8c86b19171cb93911f80cc221694207f8834445d",
+      "source": "matched-fixed-2026-20261212-011643",
+      "inputs": "3bdf7f7b5b04db982fbf8ad988b106bb6973ce62bfa99e9f797a648b5bf2c34b",
+      "status": "complete",
+      "hashes": {
+        "client0.pt": "b4c88da5c0690f12cb3144908d35d777b2d494ef0e0e6db51482994144d0288e",
+        "client0.pt.valid-scorer": "06c06a907ac6b196330d6be68d85983619ba3a1ed1311d086b0c18a85375b78f",
+        "client1.pt": "130ef11f4880f2d6ba8bb6c175dcc1cd056fe6d1cf3ffca5cc259ffe7a5c34d4",
+        "client1.pt.valid-scorer": "e91c27757470e38b14b2a9f62e4e39b05c226b87d5ea2b4e1e2ad6e7d2883ce4",
+        "client2.pt": "0d3e08bbfc35e75891df6cf3c122076dde63a09e2dcd07f6cd0b88245822ba9c",
+        "client2.pt.valid-scorer": "0e20fab3f085fdd45ccb5b1fdfe22c624e79310f82a991ea42033de50f145806",
+        "client3.pt": "5c2cc3f5bd8c7f080f552bd6661d041e27f2a871138196d45b53049b2e9934e7",
+        "client3.pt.valid-scorer": "97cade23dd5643d8740d211b2a5ce439f0b794c55c75f1f36eb46276053b0acc"
+      },
+      "seconds": 18.01932144165039,
+      "key": "FKCB-matched-fixed-2026",
+      "command": "python evaluate_stage2.py private/stage2/runs/matched-fixed-2026-20261212-011643"
+    },
+    {
+      "revision": "8c86b19171cb93911f80cc221694207f8834445d",
+      "source": "matched-fixed-42-20261211-160405",
+      "inputs": "3bdf7f7b5b04db982fbf8ad988b106bb6973ce62bfa99e9f797a648b5bf2c34b",
+      "status": "complete",
+      "hashes": {
+        "client0.pt": "fdb5d7b37eb2a846193265d241aa7fabf07fd3b1dc077fc570c8a0944bfa6ca7",
+        "client0.pt.valid-scorer": "b51d86cf5ec23a09b86179b4184cab52bfa1b55eaa44060072ec1c33385b1aea",
+        "client1.pt": "d70c68418580cea5ad8e6c12eebcf5eec9e1522a7fe5532dcaeda6cdc66dd21b",
+        "client1.pt.valid-scorer": "4947c3e33b1b9669187cd787567b25c18d009a155d6f0544ab4e11cde16ce114",
+        "client2.pt": "6b3adaa5c8814fb026d16ba0de6da627db00d94842bed27b28e36a87a4d93a2e",
+        "client2.pt.valid-scorer": "52ba7cf83366b7032fc3515e313d95a9cf1da8b992a09dd09b3ad079be7159ba",
+        "client3.pt": "170785cb0d9298aeb81793c684ebc9b1d7e81a11ab55379ea1625ad18946350c",
+        "client3.pt.valid-scorer": "af7dc852ac2dd5d535164cb3c0a600d2ba3573e82e7985a8d170f20767c154e8"
+      },
+      "seconds": 17.63246464729309,
+      "key": "FKCB-matched-fixed-42",
+      "command": "python evaluate_stage2.py private/runs/matched-fixed-42-20261211-160405"
+    },
+    {
+      "revision": "4edaf8706c1fd3820b49c820cefb2ad4beb3638d",
+      "source": "matched-off-2026-20261212-180949",
+      "inputs": "3bdf7f7b5b04db982fbf8ad988b106bb6973ce62bfa99e9f797a648b5bf2c34b",
+      "status": "complete",
+      "hashes": {
+        "client0.pt": "b8b7604c76a11b5321ab802aba37fc8ea566defc43c511755a18591106b6ef27",
+        "client0.pt.valid-scorer": "0ef93f8abb15a59a93f344a4f634c5018115be2435a3259db0838460ccdee859",
+        "client1.pt": "1a1601ef6abd1ed0641dfd2452c3d0f8ff3c9df49d656fd649a7b70038f807f8",
+        "client1.pt.valid-scorer": "e402bdb6e9b1a1b512ab990c53c38feb4b28ffaa19c377a99883a066a111aa21",
+        "client2.pt": "2739c9d903a35d2616e507a0de7a721813a392f6b4e7c603e35e75eb687a515f",
+        "client2.pt.valid-scorer": "7f341f10bbe0c81e4b2fb7fb58bfab5568aaebf097177c41082c672e9031a41e",
+        "client3.pt": "2d8f3d83a7e7ecb4ae8e19fc4d2a4fb26c2d1e5dc2f05c137ef8c1d6a75f8d2d",
+        "client3.pt.valid-scorer": "9538959025d657a6f5aba13b1ea827cb832ded426ababf93537b6606d36e5ea1"
+      },
+      "seconds": 21.132152557373047,
+      "key": "FKCB-matched-off-2026",
+      "command": "python evaluate_stage2.py private/stage2/runs/matched-off-2026-20261212-180949"
+    },
+    {
+      "revision": "8c86b19171cb93911f80cc221694207f8834445d",
+      "source": "matched-off-42-20261211-162213",
+      "inputs": "3bdf7f7b5b04db982fbf8ad988b106bb6973ce62bfa99e9f797a648b5bf2c34b",
+      "status": "complete",
+      "hashes": {
+        "client0.pt": "f1d1b136b00bbd3e77cc4757671653dba53057bbef824ec3274da0ab600299ee",
+        "client0.pt.valid-scorer": "283d0d9632f538fdbc225c9f14c610244dc92da41746e2a99fc3d3f684f6a28a",
+        "client1.pt": "a1b7532999227c5427278f9941f0d508b7eed7a25a586affc5c1c06609df93f5",
+        "client1.pt.valid-scorer": "8c926e0eca1b5cb74be9c6f6b352a1eb509600c2ef6214f3158079dbc29b8a34",
+        "client2.pt": "95df2d7665158eec6dbbd6d4ed46fc7a6f7624cce2a69ffedc80ea25c7568a40",
+        "client2.pt.valid-scorer": "85b8fdcb846ee3a86154b9b4499ce3f40ef9d0732f57a6506d6440399a2f1715",
+        "client3.pt": "14b09d1fb0c20c5922e0e6e7d3569a9a607c5ce1b3dba2189a1a102881c1b5f9",
+        "client3.pt.valid-scorer": "037aa2c884d1267e04bb861f9abee5a3d3494fce3079c04620cd09e4b7f55ab8"
+      },
+      "seconds": 19.227997064590454,
+      "key": "FKCB-matched-off-42",
+      "command": "python evaluate_stage2.py private/runs/matched-off-42-20261211-162213"
+    },
+    {
+      "revision": "4edaf8706c1fd3820b49c820cefb2ad4beb3638d",
+      "source": "matched-peer-2026-20261212-175338",
+      "inputs": "3bdf7f7b5b04db982fbf8ad988b106bb6973ce62bfa99e9f797a648b5bf2c34b",
+      "status": "complete",
+      "hashes": {
+        "client0.pt": "bfd5065bfb51ebe525cce2287af0bfd32831a02cdf43907e36369b9a7fb1343b",
+        "client0.pt.valid-scorer": "4021ce44db11027432222b1bb64c2e6eead9632ce9e25e1789942d501ff8c313",
+        "client1.pt": "e6b645ce5bd0ab02a348b1b8be64dabc3903e37c611d5a2f8f122d43e0cf2415",
+        "client1.pt.valid-scorer": "5101442d301c1c9b8e7d67e5763dc762086c8852db86c61aeaa61303116e5e27",
+        "client2.pt": "1a065824e50273ad972236d84fa4eb3f3e1adedf1b7a6082cb6fff03586fd52c",
+        "client2.pt.valid-scorer": "744aadc08a230c3187b68315055d43393ee444dbc8e309595ccf7482487ad22e",
+        "client3.pt": "5c6127e3217c8db8b065fc1e6ac580d09deb7b9d8d78122d8f12ecdf50a96f41",
+        "client3.pt.valid-scorer": "9663e82f97b448febf1d54c80ef9b26998edb86159a3e7c5022374bc86c0b6f6"
+      },
+      "seconds": 21.459022521972656,
+      "key": "FKCB-matched-peer-2026",
+      "command": "python evaluate_stage2.py private/stage2/runs/matched-peer-2026-20261212-175338"
+    },
+    {
+      "revision": "4edaf8706c1fd3820b49c820cefb2ad4beb3638d",
+      "source": "matched-peer-42-20261212-143855",
+      "inputs": "3bdf7f7b5b04db982fbf8ad988b106bb6973ce62bfa99e9f797a648b5bf2c34b",
+      "status": "complete",
+      "hashes": {
+        "client0.pt": "b4a017aba7d6887051d1772cba39a2bf59a95cc8474461ccdc9ba23698b7fbf7",
+        "client0.pt.valid-scorer": "745902e5761326dd85a8d32539bb7bb40b219a93704837fb6b6424aaf8bc122f",
+        "client1.pt": "4b93f89d64901b7d089bf0ec70504e8325e71c2990ea9a9b4f6308a1c50be80b",
+        "client1.pt.valid-scorer": "3f385dd4d0922ead6bb3604fcab47194f4ff9067f1743dac890aa45283c9545a",
+        "client2.pt": "63459a8bfe8f368238a43b00b233fcc190e0168bf22c111d05a95c8a9a393014",
+        "client2.pt.valid-scorer": "e8988ed39f997a314c8a9204653a4f4b2aae803bab17ebcc8d619bce7550dc6f",
+        "client3.pt": "2392ef0a6ebb3168da0ebe8638a6fcc8f4c1d47c1c7a44b2c85a776a37f0cd3d",
+        "client3.pt.valid-scorer": "fcbd7c88a4be44ea4fb4d9e3f9a9efab0b167633dd8ddfdd60e50803fd2ad97e"
+      },
+      "seconds": 17.870298147201538,
+      "key": "FKCB-matched-peer-42",
+      "command": "python evaluate_stage2.py private/stage2/runs/matched-peer-42-20261212-143855"
+    },
+    {
+      "revision": "4edaf8706c1fd3820b49c820cefb2ad4beb3638d",
+      "source": "SCEC-matched-fixed-42-20261212-145743",
+      "inputs": "5b91b8d5833ad399d923c4d876f43e8ff1225da76a304bca5c8b83e99ee4602b",
+      "status": "complete",
+      "hashes": {
+        "client0.pt": "2af68687ffcabb14b7e0a9e39658620eff3d563c96dd976b86682af2e2cb27d8",
+        "client0.pt.valid-scorer": "1e9e772bc9e6973059f312ee2081cb1f2de6600ab3e514c7aefc07f347a96be7",
+        "client1.pt": "c875662f904d242c0a381771d6db43a0052110f8b8e51631a1e6b2b5ccf1641c",
+        "client1.pt.valid-scorer": "0198da47844259ed7cd0cfc613ece492feb13a864a82b1416d8d7b86e7ff03d3",
+        "client2.pt": "084f292bf6828061a719e93fefad68e1de302ab641811b729916a6b9b8992a22",
+        "client2.pt.valid-scorer": "3027341925d3879af8455a6d5f6be84fd971f5d016e59ecb794833a40ae3df1a",
+        "client3.pt": "f5f95b45bd79970effb1d6b95f98f6f58054c7584f26d700634d68e2f3c46398",
+        "client3.pt.valid-scorer": "0af9e0e8d7dab94acbde3f6e1873560e1a31c3ae173ecd4a8e17bbb3c1b9d50a"
+      },
+      "seconds": 24.87415051460266,
+      "key": "SCEC-matched-fixed-42",
+      "command": "python evaluate_stage2.py private/stage2/runs/SCEC-matched-fixed-42-20261212-145743"
+    }
+  ]
+}
