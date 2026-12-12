@@ -1,0 +1,34 @@
+{
+  "round": 30,
+  "source": "matched-external-42-20261212-141448",
+  "domains": {
+    "Food": {
+      "choose_external": 0.48524762908324554,
+      "local_mrr": 5.649425119602776,
+      "external_mrr": 5.2021080220055,
+      "selected_mrr": 6.134207389998188,
+      "rank_correlation": 0.09987064024885602
+    },
+    "Kitchen": {
+      "choose_external": 0.43940990516332984,
+      "local_mrr": 2.550085131976161,
+      "external_mrr": 2.3874968275116415,
+      "selected_mrr": 2.5310068746262138,
+      "rank_correlation": 0.08915431673046144
+    },
+    "Clothing": {
+      "choose_external": 0.4536354056902002,
+      "local_mrr": 1.9047854898376408,
+      "external_mrr": 1.8703293702119699,
+      "selected_mrr": 1.9547475229828755,
+      "rank_correlation": 0.000676897597022652
+    },
+    "Beauty": {
+      "choose_external": 0.5152792413066386,
+      "local_mrr": 3.8481828383857,
+      "external_mrr": 3.1850550738756667,
+      "selected_mrr": 3.93968041845362,
+      "rank_correlation": 0.11223628235288405
+    }
+  }
+}

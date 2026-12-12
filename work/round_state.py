@@ -17,6 +17,8 @@ def write_state(r,clients,server,early,decay,args):
     payload=dict(round=r,external=server.external,clients=states,global_params=server.global_params,global_reps=server.global_reps,
                  early=vars(early),decay=vars(decay),python=random.getstate(),numpy=np.random.get_state(),
                  torch=torch.get_rng_state(),cuda=torch.cuda.get_rng_state_all() if args.cuda else None)
+    if args.transfer in ("choose","choiceroll"):
+        payload["local_uploads"]=[c.U_s[0].detach() for c in clients]
     path=path_for(args)
     tmp=path.with_suffix(".tmp")
     torch.save(payload,tmp)
@@ -32,6 +34,9 @@ def restore(clients,server,early,decay,args):
         t.hi_optimizer.load_state_dict(hi)
         t.lo_optimizer.load_state_dict(lo)
         t.step=step
+    if args.transfer in ("choose","choiceroll"):
+        for c,upload in zip(clients,state["local_uploads"],strict=True):
+            c.U_s[0]=upload
     server.global_params=state["global_params"]
     server.global_reps=state["global_reps"]
     server.external=state.get("external")

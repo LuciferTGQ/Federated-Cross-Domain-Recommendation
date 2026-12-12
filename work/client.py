@@ -8,6 +8,7 @@ import numpy as np
 import torch
 from dataloader import RecDataloader
 from peer_transfer import peer_weights
+from source_choice import SourceChoice
 from utils.io_utils import ensure_dir
 from sklearn.cluster import SpectralClustering
 
@@ -59,12 +60,14 @@ class Client:
         elif ("GNN" in args.method) or ("PPDM" in args.method):
             self.all_adj = all_adj
 
-        if args.transfer in ("peer", "ownpeer", "rand17", "rand73", "peershift", "aligned", "signgate", "placebo"):
+        if args.transfer in ("peer", "choose", "choiceroll", "ownpeer", "rand17", "rand73", "peershift", "aligned", "signgate", "placebo"):
             counts = np.bincount(train_dataset.user_ids, minlength=self.num_users)
             groups = np.empty(self.num_users, dtype=int)
             for group, ids in enumerate(np.array_split(np.argsort(counts, kind="stable"), 3)):
                 groups[ids] = group
             self.trainer.activity_group = torch.as_tensor(groups, device=self.device, dtype=torch.long)
+        if args.transfer in ("choose", "choiceroll"):
+            self.source_choice = SourceChoice(train_dataset.user_items, self.num_users)
         if args.transfer == "sparse":
             # Only local, unpadded training events define activity. Normalize across
             # training events so the average multiplier is one before tail padding.
@@ -99,9 +102,14 @@ class Client:
             global_params: Global model parameters used in `FedProx` method.
         """
         self.trainer.model.train()
-        use_peers = args.transfer in ("peer", "ownpeer", "rand17", "rand73", "peershift", "aligned", "signgate", "placebo") and self.U_g[0] is not None
+        use_peers = args.transfer in ("peer", "choose", "choiceroll", "ownpeer", "rand17", "rand73", "peershift", "aligned", "signgate", "placebo") and self.U_g[0] is not None
         if use_peers:
             self.trainer.peer_matrix = peer_weights(self.U_g[0])
+            if args.transfer in ("choose", "choiceroll"):
+                own = peer_weights(self.U_s[0].detach())
+                self.trainer.peer_matrix, fraction = self.source_choice.select(
+                    own, self.trainer.peer_matrix, args.transfer == "choiceroll")
+                logging.info("SourceChoice %d %s %.6f", round, self.domain, fraction)
             self.trainer.peer_stats = torch.zeros((3, 7), device=self.device)
         if "PPDM" in args.method:
             if (self.U_mu[0] is not None) and (self.U_sigma[0] is not None):
