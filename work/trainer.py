@@ -320,7 +320,7 @@ class ModelTrainer(Trainer):
             - F.logsigmoid(-neg_score).mean(dim=1).mean()
 
         if self.args.transfer != "off" and u_g is not None and round > self.args.wait_round:
-            if self.args.transfer in ("peer", "aligned", "signgate", "placebo"):
+            if self.args.transfer in ("peer", "peershift", "aligned", "signgate", "placebo"):
                 kt, stats = peer_loss(users, self.model.hi_model.U_e, u_e,
                                       self.peer_matrix, loss, self.args.lam,
                                       self.args.transfer)

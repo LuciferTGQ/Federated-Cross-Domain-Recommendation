@@ -26,7 +26,7 @@ def peer_loss(users, local_table, user, weights, rating, lam, mode):
         quality = F.cosine_similarity(rec, aux, dim=1, eps=1e-12)
         demand = (rec.norm(dim=1) / aux.norm(dim=1).clamp_min(1e-12)).clamp(max=1)
         gate = demand * quality.clamp_min(0)
-        if mode == "peer":
+        if mode in ("peer", "peershift"):
             multiplier = torch.ones_like(gate)
         elif mode == "signgate":
             multiplier = (quality > 0).float() * demand

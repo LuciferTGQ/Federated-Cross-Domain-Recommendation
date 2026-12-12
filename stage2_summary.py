@@ -104,7 +104,7 @@ def summarize(archive):
         refs = ["linear-fixed"] if head == "matched" and transfer == "fixed" else []
         if transfer != "fixed":
             refs += ["matched-fixed", "matched-off"]
-        if transfer in ("aligned", "signgate", "placebo", "peer"):
+        if transfer in ("aligned", "signgate", "placebo", "peershift", "peer"):
             refs += ["matched-external", "matched-peer", "matched-aligned"]
         for ref in sorted(set(refs)):
             other = f"{scene}-{ref}-{seed}"

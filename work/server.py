@@ -69,7 +69,7 @@ class Server(object):
                     client_reps_sum += clients[c_id].train_weight * \
                         current_client_reps
             self.global_reps[branch_idx] = client_reps_sum
-        if self.args.method == "FedHCDR" and self.args.transfer in ("external", "peer", "aligned", "signgate", "placebo"):
+        if self.args.method == "FedHCDR" and self.args.transfer in ("external", "peer", "peershift", "aligned", "signgate", "placebo"):
             # Subtract the actual upload before any client takes another step.
             # This experiment uses all clients, with weights summing to one.
             if len(random_cids) != len(clients) or len(clients) < 2:
@@ -95,7 +95,7 @@ class Server(object):
         """
         if self.external is not None:
             teacher = self.external[c_id]
-            return [teacher.roll(1, dims=0) if self.args.transfer == "placebo" else teacher]
+            return [teacher.roll(1, dims=0) if self.args.transfer in ("placebo", "peershift") else teacher]
         if (self.args.method == "FedHCDR" and self.args.transfer == "shift"
                 and self.global_reps[0] is not None):
             return [self.global_reps[0].roll(1, dims=0)]
