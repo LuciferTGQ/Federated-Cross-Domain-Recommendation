@@ -99,11 +99,14 @@ def compare():
     result={}
     for scene in SCENES:
         for seed in (42,2026):
-            a=f"{scene}-peer-{seed}"
-            for method in ("ownpeer","rand17","rand73","off","fixed","peershift"):
-                b=f"{scene}-{method}-{seed}"
-                if all((archive/"results"/(k+".json")).exists() for k in (a,b)):
-                    result[a+" vs "+b]={split:paired(a,b,scene,split,scene=="SCEC") for split in ("valid","test")}
+            contrasts = {"peer": ("ownpeer","rand17","rand73","off","fixed","peershift"),
+                         "choose": ("ownpeer","peer","choiceroll","fixed")}
+            for method, controls in contrasts.items():
+                a=f"{scene}-{method}-{seed}"
+                for other in controls:
+                    b=f"{scene}-{other}-{seed}"
+                    if all((archive/"results"/(k+".json")).exists() for k in (a,b)):
+                        result[a+" vs "+b]={split:paired(a,b,scene,split,scene=="SCEC") for split in ("valid","test")}
     dump(archive/"paired.json",result)
 
 if __name__=="__main__":
