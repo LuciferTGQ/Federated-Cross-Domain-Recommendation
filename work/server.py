@@ -69,7 +69,7 @@ class Server(object):
                     client_reps_sum += clients[c_id].train_weight * \
                         current_client_reps
             self.global_reps[branch_idx] = client_reps_sum
-        if self.args.method == "FedHCDR" and self.args.transfer in ("external", "peer", "aligned", "placebo"):
+        if self.args.method == "FedHCDR" and self.args.transfer in ("external", "peer", "aligned", "signgate", "placebo"):
             # Subtract the actual upload before any client takes another step.
             # This experiment uses all clients, with weights summing to one.
             if len(random_cids) != len(clients) or len(clients) < 2:

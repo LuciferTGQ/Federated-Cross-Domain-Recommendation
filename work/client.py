@@ -59,7 +59,7 @@ class Client:
         elif ("GNN" in args.method) or ("PPDM" in args.method):
             self.all_adj = all_adj
 
-        if args.transfer in ("peer", "aligned", "placebo"):
+        if args.transfer in ("peer", "aligned", "signgate", "placebo"):
             counts = np.bincount(train_dataset.user_ids, minlength=self.num_users)
             groups = np.empty(self.num_users, dtype=int)
             for group, ids in enumerate(np.array_split(np.argsort(counts, kind="stable"), 3)):
@@ -99,7 +99,7 @@ class Client:
             global_params: Global model parameters used in `FedProx` method.
         """
         self.trainer.model.train()
-        use_peers = args.transfer in ("peer", "aligned", "placebo") and self.U_g[0] is not None
+        use_peers = args.transfer in ("peer", "aligned", "signgate", "placebo") and self.U_g[0] is not None
         if use_peers:
             self.trainer.peer_matrix = peer_weights(self.U_g[0])
             self.trainer.peer_stats = torch.zeros((3, 7), device=self.device)

@@ -14,7 +14,7 @@ root = Path(__file__).resolve().parent
 private = root / "private"
 parser = argparse.ArgumentParser()
 parser.add_argument("head", choices=["linear", "interaction", "matched"])
-parser.add_argument("transfer", choices=["fixed", "off", "sparse", "shift", "external", "local", "peer", "aligned", "placebo"])
+parser.add_argument("transfer", choices=["fixed", "off", "sparse", "shift", "external", "local", "peer", "aligned", "signgate", "placebo"])
 parser.add_argument("--seed", type=int, default=42, help="Training seed. Scenario samples and graph fixed to seed 42.")
 parser.add_argument("--resume", type=Path, help="Previous exploration run directory")
 parser.add_argument("--scene", choices=SCENES, default="FKCB")

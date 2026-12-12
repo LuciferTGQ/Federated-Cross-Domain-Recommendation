@@ -14,7 +14,7 @@ def peer_weights(teacher):
     return weights.fill_diagonal_(0)
 
 
-def peer_loss(users, local_table, user, weights, rating, lam, adaptive):
+def peer_loss(users, local_table, user, weights, rating, lam, mode):
     with torch.no_grad():
         target = F.normalize(weights[users] @ F.normalize(local_table, dim=1), dim=1)
     align = F.cosine_similarity(user, target, dim=1)
@@ -26,7 +26,12 @@ def peer_loss(users, local_table, user, weights, rating, lam, adaptive):
         quality = F.cosine_similarity(rec, aux, dim=1, eps=1e-12)
         demand = (rec.norm(dim=1) / aux.norm(dim=1).clamp_min(1e-12)).clamp(max=1)
         gate = demand * quality.clamp_min(0)
-        multiplier = gate if adaptive else torch.ones_like(gate)
+        if mode == "peer":
+            multiplier = torch.ones_like(gate)
+        elif mode == "signgate":
+            multiplier = (quality > 0).float() * demand
+        else:
+            multiplier = gate
         stats = torch.stack([quality, (quality < 0).float(), demand, multiplier,
                              rec.norm(dim=1), aux.norm(dim=1)], dim=1)
     return ((1 - align) * multiplier).mean(), stats
