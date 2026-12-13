@@ -33,7 +33,7 @@ subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "work", "explore.py", "p
 key = f"{args.head}-{args.transfer}-{args.seed}"
 if args.scene != "FKCB":
     key = args.scene + "-" + key
-out = root / "private" / "stage3" / "runs" / (key + "-" + time.strftime("%Y%m%d-%H%M%S"))
+out = root / "private" / "stage4" / "runs" / (key + "-" + time.strftime("%Y%m%d-%H%M%S"))
 identity = dict(rounds=args.rounds, scene=args.scene, head=args.head, transfer=args.transfer, seed=args.seed,
                 inputs=digest(private / "inputs.json"), revision=revision)
 if args.resume:
