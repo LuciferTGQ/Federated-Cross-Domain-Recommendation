@@ -16,7 +16,7 @@ from dataset import RecDataset
 DOMAINS = ("Food", "Kitchen", "Clothing", "Beauty")
 
 
-SCENES = {"FKCB": DOMAINS, "SCEC": ("Sports", "Clothing", "Elec", "Cell")}
+SCENES = {"FKCB": DOMAINS, "SCEC": ("Sports", "Clothing", "Elec", "Cell"), "SGHT": ("Sports", "Garden", "Home", "Toys")}
 
 
 def digest(path):
