@@ -8,6 +8,13 @@ class ItemOffset:
         s=self.state
         self.pop_logit=((s["count"]+1)*s["m"]/(s["count"].sum()+s["m"])).log()
 
+    @classmethod
+    def from_state(cls,state):
+        obj=cls.__new__(cls)
+        obj.state=state
+        obj.pop_logit=((state["count"]+1)*state["m"]/(state["count"].sum()+state["m"])).log()
+        return obj
+
     @torch.no_grad()
     def smooth(self,users,items):
         s=self.state
