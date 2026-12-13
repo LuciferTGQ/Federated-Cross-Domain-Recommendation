@@ -103,6 +103,7 @@ class ModelTrainer(Trainer):
             self.optimizer = train_utils.get_optimizer(
                 args.optimizer, self.params, args.lr)
 
+        self.evidence = None
         self.transfer_weights = None
         self.step = 0
 
@@ -181,8 +182,11 @@ class ModelTrainer(Trainer):
             u_e, neg_u_e, v_e, neg_v_e = self.model.forward_hi(
                 users, items, neg_users=neg_users, neg_items=neg_items)
 
+            offsets = None
+            if self.evidence is not None:
+                offsets=(self.evidence(users, items).unsqueeze(-1),self.evidence(users, neg_items).unsqueeze(-1))
             weights = None if self.transfer_weights is None else self.transfer_weights[users]
-            hi_loss = self.hi_loss_fn(u_e, u_g, v_e, neg_v_e, neg_u_e, round, weights, users)
+            hi_loss = self.hi_loss_fn(u_e, u_g, v_e, neg_v_e, neg_u_e, round, weights, users, offsets)
 
             hi_loss.backward()
             self.hi_optimizer.step()
@@ -191,7 +195,7 @@ class ModelTrainer(Trainer):
                 forward_lo(users, items, neg_users=neg_users,
                            neg_items=neg_items)
             lo_loss = self.lo_loss_fn(u_s, aug_u_s, u_e, v_s, neg_v_s,
-                                      neg_u_s, z_s, aug_z_s, round)
+                                      neg_u_s, z_s, aug_z_s, round, offsets)
 
             lo_loss.backward()
             self.lo_optimizer.step()
@@ -312,9 +316,12 @@ class ModelTrainer(Trainer):
             score = score + (user * item).sum(-1, keepdim=True) / (user.size(-1) ** 0.5)
         return score
 
-    def hi_loss_fn(self, u_e, u_g, v_e, neg_v_e, neg_u_e, round, weights, users):
+    def hi_loss_fn(self, u_e, u_g, v_e, neg_v_e, neg_u_e, round, weights, users, offsets):
         pos_score = self.rating_score(u_e, v_e)  # (batch_size, )
         neg_score = self.rating_score(u_e, neg_v_e)
+        if offsets is not None:
+            pos_score=pos_score+offsets[0]
+            neg_score=neg_score+offsets[1]
 
         loss = -F.logsigmoid(pos_score).mean() \
             - F.logsigmoid(-neg_score).mean(dim=1).mean()
@@ -351,9 +358,12 @@ class ModelTrainer(Trainer):
         return loss
 
     def lo_loss_fn(self, u_s, aug_u_s, u_e, v_s, neg_v_s,
-                   neg_u_s, z_s, aug_z_s, round):
+                   neg_u_s, z_s, aug_z_s, round, offsets):
         pos_score = self.rating_score(u_s, v_s)  # (batch_size, )
         neg_score = self.rating_score(u_s, neg_v_s)
+        if offsets is not None:
+            pos_score=pos_score+offsets[0]
+            neg_score=neg_score+offsets[1]
 
         rating_loss = -F.logsigmoid(pos_score).mean() \
             - F.logsigmoid(-neg_score).mean(dim=1).mean()
@@ -592,6 +602,8 @@ class ModelTrainer(Trainer):
                     result = self.rating_score(u, v)
 
         # (batch_size, num_test_neg + 1)
+        if self.method=="FedHCDR" and self.evidence is not None:
+            result=result+self.evidence(users,all_items).unsqueeze(-1)
         result = result.view(result.size()[0],
                              result.size()[1])
 

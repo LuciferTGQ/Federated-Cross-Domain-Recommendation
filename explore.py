@@ -19,6 +19,7 @@ parser.add_argument("--seed", type=int, default=42, help="Training seed. Scenari
 parser.add_argument("--resume", type=Path, help="Previous exploration run directory")
 parser.add_argument("--scene", choices=SCENES, default="FKCB")
 parser.add_argument("--rounds",type=int,default=60)
+parser.add_argument("--residual",action="store_true")
 args = parser.parse_args()
 if args.scene != "FKCB":
     private = private / args.scene
@@ -31,11 +32,17 @@ for name, expected in inputs.items():
 revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
 subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "work", "explore.py", "prepare.py"], check=True)
 key = f"{args.head}-{args.transfer}-{args.seed}"
+if args.residual:
+    key="residual-"+key
 if args.scene != "FKCB":
     key = args.scene + "-" + key
 out = root / "private" / "stage4" / "runs" / (key + "-" + time.strftime("%Y%m%d-%H%M%S"))
 identity = dict(rounds=args.rounds, scene=args.scene, head=args.head, transfer=args.transfer, seed=args.seed,
                 inputs=digest(private / "inputs.json"), revision=revision)
+if args.residual:
+    identity["residual"]=True
+    evidence_dir=root/"private/stage4/target-models"/args.scene
+    identity["evidence_sha"]={d:digest(evidence_dir/(d+"-offset.pt")) for d in SCENES[args.scene]}
 if args.resume:
     source = json.loads((args.resume / "run.json").read_text())
     if any(source.get(k, "FKCB" if k == "scene" else None) != v for k, v in identity.items()):
@@ -51,6 +58,8 @@ cmd = [sys.executable, "-u", str(root / "work/main.py"), "--method", "FedHCDR",
        "--transfer", args.transfer, "--model_id", f"seed{args.seed}",
        "--checkpoint_dir", str(out / "weights"), "--log_dir", str(out / "log"),
        "--load_prep", "--validation_only"]
+if args.residual:
+    cmd.extend(["--evidence_dir",str(evidence_dir)])
 if args.rounds != 60:
     cmd.extend(["--es_patience",str(args.rounds+1)])
 if args.seed == 42:
