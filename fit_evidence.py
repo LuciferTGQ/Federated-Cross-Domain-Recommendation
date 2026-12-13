@@ -8,7 +8,7 @@ import numpy as np
 import torch
 from threadpoolctl import threadpool_limits
 
-from item_evidence import ItemEvidence,source_view,train_matrix
+from item_evidence import JointEvidence,ItemEvidence,source_view,train_matrix
 from mechanism import encode,metrics,read_domain,tensor
 from prepare import SCENES
 
@@ -24,11 +24,13 @@ def run(folder,scene,split,archived=False):
     meta=json.loads((folder/"run.json").read_text())
     domains=SCENES[scene]
     name=folder.name
-    dest=Path("stage4/results")/name/(split+".json")
+    dest=Path("stage4/comparison")/name/(split+".json")
     private=Path("private/stage4/heads")/name
     if dest.exists(): raise FileExistsError(dest)
     private.mkdir(parents=True,exist_ok=True)
     base=Path("private/data") if scene=="FKCB" else Path("private")/scene/"data"
+    if scene=="SGHT":
+        base=folder.resolve().parents[1]/"work"/"data"
     weights,=(folder/"weights"/("domain_"+scene)).glob("FedHCDR_seed*")
     store=private/"views.npz"
     if split=="valid" and not store.exists():
@@ -58,6 +60,17 @@ def run(folder,scene,split,archived=False):
             with file.open("xb") as f:pickle.dump(heads,f,protocol=5)
         else:
             with file.open("rb") as f:heads=pickle.load(f)
+        extra=private/(d+"-joint.pkl")
+        if split=="valid" and not extra.exists():
+            ids=[k for k in domains if k!=d]
+            h=lambda family: [heads[family][k] for k in ids]
+            joint=JointEvidence(x,h("svd"))
+            variants={"joint":joint,"joint_perm":JointEvidence(x,h("shuffle"),joint.prior),
+                      "joint_local":JointEvidence(x,[heads["svd"][d]]),
+                      "joint_encoder":JointEvidence(x,h("encoder"))}
+            with extra.open("xb") as f:pickle.dump(variants,f,protocol=5)
+        else:
+            with extra.open("rb") as f:variants=pickle.load(f)
         users,items=read_domain(path,split)
         ranks={}
         allseen=[]
@@ -80,6 +93,15 @@ def run(folder,scene,split,archived=False):
                     scores[family+"_local"]=neural+local
                     scores[family+"_both"]=neural+local+ext
                     scores[family+"_standalone"]=prior+local+ext
+            for k,v in variants.items():
+                evidence=v.score(ids,cand,seen)
+                scores[k]=neural+evidence
+                if k in ("joint_local","joint_perm","joint_encoder"):
+                    scores["anchored_"+k]=.5*(neural+prior)+evidence
+                if k=="joint":
+                    scores["prior_joint"]=prior+evidence
+                    scores["anchored"]=.5*(neural+prior)+evidence
+                    scores["anchor_only"]=.5*(neural+prior)
             for method,pred in scores.items():
                 diff=pred[:,1:]-pred[:,:1]
                 ranks.setdefault(method,[]).extend(1+(diff>0).sum(1)+.5*(diff==0).sum(1))

@@ -55,3 +55,31 @@ class ItemEvidence:
         mean_norm=(self.sq[items]-observed*(2*dot-norm))/den**2
         return mean_dot-.5*mean_norm
 
+
+class JointEvidence:
+    """Empirical Bayes Gaussian class means with a full source covariance and block prior."""
+    def __init__(self,x,heads,prior_override=None):
+        from sklearn.covariance import oas
+        raw=np.concatenate([h.z for h in heads],axis=1).astype(np.float64)
+        variances=np.concatenate([np.full(h.z.shape[1],max(1e-6,h.norm.mean()/h.z.shape[1]/h.kappa)) for h in heads])
+        if prior_override is not None:
+            variances=prior_override
+        self.prior=variances
+        cov,_=oas(raw,assume_centered=True)
+        scale=np.sqrt(variances)
+        values,u=np.linalg.eigh(cov/scale[:,None]/scale[None,:])
+        self.penalty=np.maximum(values,1e-5).astype(np.float32)
+        self.z=np.ascontiguousarray(((raw/scale) @ u/np.sqrt(self.penalty)).astype(np.float32))
+        self.count=x.sum(0).A1
+        self.sums=x.T@self.z
+        self.beta=self.sums/(self.count[:,None]+self.penalty)
+        self.bias=-.5*(self.beta**2).sum(1)
+
+    def score(self,users,items,observed):
+        f=self.z[users]
+        out=np.einsum("bd,bkd->bk",f,self.beta[items])+self.bias[items]
+        a,b=np.where(observed)
+        ids=items[a,b]
+        beta=(self.sums[ids]-f[a])/(self.count[ids,None]-1+self.penalty)
+        out[a,b]=(f[a]*beta).sum(1)-.5*(beta**2).sum(1)
+        return out
