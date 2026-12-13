@@ -62,7 +62,7 @@ class Client:
             self.all_adj = all_adj
 
         if args.evidence_dir:
-            self.trainer.evidence=ItemOffset(os.path.join(args.evidence_dir, self.domain+"-offset.pt"), self.device)
+            self.trainer.evidence=ItemOffset(os.path.join(args.evidence_dir, self.domain+"-smooth-offset.pt"), self.device)
         if args.transfer in ("peer", "choose", "choiceroll", "ownpeer", "rand17", "rand73", "peershift", "aligned", "signgate", "placebo"):
             counts = np.bincount(train_dataset.user_ids, minlength=self.num_users)
             groups = np.empty(self.num_users, dtype=int)

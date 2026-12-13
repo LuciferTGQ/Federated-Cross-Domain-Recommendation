@@ -21,8 +21,10 @@ from summarize import validation
 @torch.no_grad()
 def run(folder,scene,split,archived):
     clock=time.perf_counter()
+    meta=json.loads((folder/"run.json").read_text())
+    paired=(not archived and meta.get("head","matched")=="matched")
     domains=SCENES[scene]
-    dest=Path("stage4/likelihood")/folder.name/(split+".json")
+    dest=Path("stage4/confirm")/folder.name/(split+".json")
     if dest.exists():raise FileExistsError(dest)
     root=Path("private/stage4")
     loc=root/"target-models"/scene;loc.mkdir(exist_ok=True,parents=True)
@@ -51,7 +53,7 @@ def run(folder,scene,split,archived):
         linear=(ve+vs)@head.fc.weight[0,128:];counts=x.sum(0).A1
         scale_file=ranks_dir/(d+"-scale.npz")
         if split=="valid":
-            tau,z,mass=catalogue_scale(ue,ve,us,vs,linear,counts,archived)
+            tau,z,mass=catalogue_scale(ue,ve,us,vs,linear,counts,not paired)
             np.savez(scale_file,tau=tau,z=z,mass=mass)
         else:
             with np.load(scale_file) as arr:tau,z,mass=[arr[k] for k in ("tau","z","mass")]
@@ -62,7 +64,7 @@ def run(folder,scene,split,archived):
         for start in range(0,n,32):
             ids=users[start:start+32];cand=items[start:start+32]
             c=tensor(cand);u=tensor(ids);net=linear[c]
-            if not archived:net=net+((ue[u,None]*ve[c]).sum(-1)+(us[u,None]*vs[c]).sum(-1))/128**.5
+            if paired:net=net+((ue[u,None]*ve[c]).sum(-1)+(us[u,None]*vs[c]).sum(-1))/128**.5
             obs=entries(x,np.broadcast_to(ids[:,None],cand.shape),cand)
             flags.extend(obs[:,0].astype(bool))
             raw=raw_scores(model,ids,cand,obs,net.numpy(),np.log1p(counts[cand]))
@@ -75,7 +77,9 @@ def run(folder,scene,split,archived):
                         simple=net.numpy()+evidence,smooth=blend+ext_s,graph=blend+ext_g,
                         external=blend+evidence,local=blend+local_s+local_g,shuffle=blend+perm_s+perm_g,
                         standalone=prior+evidence,scaled_neural=log_nn+evidence,
-                        residual_serving=net.numpy()+prior+evidence,
+                        residual_serving=net.numpy()+prior+ext_s,
+                        smooth_null=blend+perm_s,pop_smooth=prior+ext_s,neural_smooth=net.numpy()+ext_s,
+                        scale_smooth=log_nn+ext_s,
                         local_smooth=blend+local_s,local_graph=blend+local_g)
             for k,v in scores.items():
                 diff=v[:,1:]-v[:,:1]
@@ -85,7 +89,7 @@ def run(folder,scene,split,archived):
         result[d]={k:{g:metrics(np.asarray(v)[f]) if np.any(f) else None for g,f in (
                     ("all",np.ones(n,bool)),("novel",~flags),("repeat",flags))} for k,v in rank.items()}
     avg={k:{g:np.mean([result[d][k][g] for d in domains],axis=0).tolist() for g in ("all","novel")} for k in rank}
-    meta=json.loads((folder/"run.json").read_text());curve=validation(folder) if scene!="SGHT" else []
+    curve=validation(folder) if scene!="SGHT" else []
     selected=[r for r in curve if r["improved"]][-1] if curve else None
     if split=="valid" and not archived and selected:
         key="residual_serving" if meta.get("residual") else "neural"

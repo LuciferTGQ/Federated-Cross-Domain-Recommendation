@@ -42,7 +42,7 @@ identity = dict(rounds=args.rounds, scene=args.scene, head=args.head, transfer=a
 if args.residual:
     identity["residual"]=True
     evidence_dir=root/"private/stage4/target-models"/args.scene
-    identity["evidence_sha"]={d:digest(evidence_dir/(d+"-offset.pt")) for d in SCENES[args.scene]}
+    identity["evidence_sha"]={d:digest(evidence_dir/(d+"-smooth-offset.pt")) for d in SCENES[args.scene]}
 if args.resume:
     source = json.loads((args.resume / "run.json").read_text())
     if any(source.get(k, "FKCB" if k == "scene" else None) != v for k, v in identity.items()):
