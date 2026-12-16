@@ -2,6 +2,10 @@
 
 本仓库记录基于隐式反馈的联邦跨域推荐实验。上游为 [orion-orion/FedHCDR](https://github.com/orion-orion/FedHCDR/tree/abe657b1da2a400384834c885601271587925159)，采用 [Apache 2.0](work/LICENSE)。原论文为 [Zhang 等，ECML PKDD 2024](https://arxiv.org/abs/2403.02630)。
 
+## 当前研究分支
+
+[阶段研究报告](阶段研究报告.md)包含 FedGCDR 适配、选型与跨域贡献检验。另见[逐域实验](study/实验对照.md)、[文献分析](study/文献与研究边界.md)及[运行方法](study/运行与复核.md)。原版数据、用户级结果和模型权重均未上传。
+
 ## 复现版本
 
 - [实验汇总](实验汇总.md) 与 [运行索引](runs.csv) 对应本地归档的运行 ID。结果用百分数表示，正式实验与冒烟、续训和独立复测按 action、mode 识别。权重和日志路径相对本地复现根目录。

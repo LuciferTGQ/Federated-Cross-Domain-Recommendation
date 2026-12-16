@@ -1,0 +1,42 @@
+{
+  "run": "linear-fixed-2026-20261212-010515",
+  "inputs": {
+    "Food": "db6fb6dcea528b20e4650052eab1d3d5fb75d1a5d9d2cf8b5597b19cc65a8ef4",
+    "Kitchen": "1b04c9244247a8152a0a28522f2b21881ee0e82dfac2bb8343fd9b550b376e65",
+    "Clothing": "3755a0f53fa568b9cba8f5f9b7edc5f0754bb00e90c07469ac06146aa0980e5f",
+    "Beauty": "add461d9f55a1c68431a38d4aa7635ec5881eb49e15ada885c86149f6d088dee"
+  },
+  "weights": {
+    "Food": [
+      "72e68ed7cd4bdba8c3f050141c4896d0ff6974543331f161da5e4c7aea4f7da5",
+      "4955d0fcdb5331524b00b78b45002b0d5d4f901acb36d18090694311fe30933f"
+    ],
+    "Kitchen": [
+      "f686f3ab1db791644c5fa4fa9f520e287ea2302d20faebaff7120ae52fa2a512",
+      "b94344b590995ed4a24b85736320c3d4cfd064783bb1752c34c9cb6a81621d9d"
+    ],
+    "Clothing": [
+      "487cc12b3cbd60268bd93a6fe5cc1ab4c1a4367bb442c9cffa7fb483d2366cf6",
+      "68a5d87740109b1a8600fbb678b3061e07c0c0696c0e4c83e319eac64a4140c4"
+    ],
+    "Beauty": [
+      "a70ac4c54e73028106eca70df4f2b8a0865160c6b105c6982537c8dea20cf8eb",
+      "0cfe36ed3853acbe030923a885ce9545ae4b07efab28b52bb08c1ab8b2da4fe4"
+    ]
+  },
+  "seed": 2026,
+  "selected_round": 15,
+  "Clothing": {
+    "all": [
+      3.4957073278057536,
+      6.42781875658588,
+      3.7135744891182383
+    ],
+    "novel": [
+      3.4957073278057536,
+      6.42781875658588,
+      3.7135744891182383
+    ],
+    "repeat": null
+  }
+}

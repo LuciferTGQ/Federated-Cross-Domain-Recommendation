@@ -19,9 +19,9 @@ from summarize import validation
 
 
 @torch.no_grad()
-def run(folder,scene,split,archived):
+def run(folder,scene,split,archived,data_root=None):
     clock=time.perf_counter()
-    meta=json.loads((folder/"run.json").read_text())
+    meta=json.loads((folder/"run.json").read_text(encoding="utf8"))
     paired=(not archived and meta.get("head","matched")=="matched")
     domains=SCENES[scene]
     dest=Path("stage4/confirm")/folder.name/(split+".json")
@@ -31,6 +31,7 @@ def run(folder,scene,split,archived):
     ranks_dir=root/"final-ranks"/folder.name;ranks_dir.mkdir(exist_ok=True,parents=True)
     base=Path("private/data") if scene=="FKCB" else Path("private")/scene/"data"
     if scene=="SGHT":base=folder.resolve().parents[1]/"work"/"data"
+    if data_root is not None: base=data_root
     finger={d:digest(base/(d+"_"+scene)/"train_data.txt") for d in domains}
     manifest=loc/"train-sha256.json"
     if manifest.exists():assert json.loads(manifest.read_text())==finger
@@ -110,4 +111,3 @@ if __name__=="__main__":
     args=cli.parse_args();torch.set_num_threads(2)
     with threadpool_limits(2):
         for p in args.runs:run(p,args.scene,args.split,args.archived)
-

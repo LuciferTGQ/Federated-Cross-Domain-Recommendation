@@ -1,0 +1,6 @@
+{
+  "users": 16,
+  "stage": "upstream single batch validation only",
+  "domain_attention_change": 0.0,
+  "evaluation_finite": true
+}
