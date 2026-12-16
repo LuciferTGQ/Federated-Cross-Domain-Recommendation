@@ -5,17 +5,18 @@ from pathlib import Path
 root = Path(__file__).resolve().parent
 methods = ['smoke','LocalMF','FedMF','FedHCDR','LocalGNN','FedGNN','LocalHCDR']
 
-def run(label):
+def run(label, domains=('Book','Movie','Music')):
+    scenario = ''.join(d[0] for d in domains)
     smoke = label=='smoke'
     method = 'FedHCDR' if smoke or label=='LocalHCDR' else label
-    tag = f'BMM-{label}-42-'+time.strftime('%Y%m%d-%H%M%S')
+    tag = f'{scenario}-{label}-42-'+time.strftime('%Y%m%d-%H%M%S')
     out = root/'runs'/tag
     out.mkdir(parents=True)
     cmd=[sys.executable,'-u','main.py','--load_prep','--method',method,'--seed','42',
          '--num_round','2' if smoke else '60','--local_epoch','1' if smoke else '3',
          '--batch_size','1024','--eval_interval','1','--frac','1','--lr','0.001',
          '--lam','2','--gamma','2','--model_id','seed42','--checkpoint_dir',str(out/'weights'),
-         '--log_dir',str(out/'log'),'Book','Movie','Music']
+         '--log_dir',str(out/'log'),*domains]
     info=dict(status='running',label=label,start=time.time(),argv=cmd)
     meta=out/'run.json'
     meta.write_text(json.dumps(info,indent=2))

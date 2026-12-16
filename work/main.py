@@ -157,7 +157,7 @@ def main():
 
     if args.method == "FedHCDR":
         # BMM: do not let first-time CPU edge masking change model initialization.
-        with torch.random.fork_rng(devices=[], enabled=args.domains == ["Book", "Movie", "Music"]):
+        with torch.random.fork_rng(devices=[], enabled=args.domains in (["Book", "Movie", "Music"], ["Electronics", "Appliances", "Computers"])):
             UU_adjs, VV_adjs, Ms, perturb_UU_adjs = load_graph_dataset(
                 args, train_datasets)
     elif ("HF" in args.method) or ("DHCF" in args.method):

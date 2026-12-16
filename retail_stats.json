@@ -1,0 +1,73 @@
+{
+  "seed": 42,
+  "eligible": 3567,
+  "domains": {
+    "Electronics": {
+      "items": 2760,
+      "positives": 33799,
+      "density": 0.0061260702815175705,
+      "min_train_item": 1,
+      "min_train_user": 3,
+      "min_unobserved": 2549,
+      "hashes": {
+        "num_items.txt": "1b48ce643da6ec61bcb8418b9d73eacaf8c49b133ea62b5e1dbb9358f85d8156",
+        "num_users.txt": "c2e513fa48926c2d29ed940779a3eadc8eb15e4b1fda445ae5dd04169a693429",
+        "other.npy": "cf19c4c3b7194954cd8acb1336458d31078643c1236177f5f217a337dad0ae72",
+        "test_data.txt": "dab93433c7fc62bf3729908aa43332e0c1caf4bf5ae962a589f165864999bf0c",
+        "test_neg.npy": "a31480e02e8bade6fd968bbbe27bf839c4d9cee2a61f3a31be843c746914e755",
+        "train_data.txt": "7a34d7538bb6ee874ba9b330d5894dee98ad6c250ef1b503ba996838bdde8ef7",
+        "train_neg.npy": "2d35f287a2a7d57373906b076c242a3c7ce87c0f4e76e5143428911a47d9e0e2",
+        "valid_data.txt": "c0dc68fed099a50b427d608c6ec20e2b6237fdee884728f424762ea5c4f5585d",
+        "valid_neg.npy": "fc147e5b805a20be0c4567b0da7834bca115c77460e218f1bac74334d5f8458c"
+      },
+      "train": 29801,
+      "valid": 1999,
+      "test": 1999
+    },
+    "Appliances": {
+      "items": 3338,
+      "positives": 25617,
+      "density": 0.003839097499618593,
+      "min_train_item": 1,
+      "min_train_user": 3,
+      "min_unobserved": 3204,
+      "hashes": {
+        "num_items.txt": "4af996e1125fc4015cdd7e8809ce59790d7702e75a512cfb038f4df4d920138e",
+        "num_users.txt": "c2e513fa48926c2d29ed940779a3eadc8eb15e4b1fda445ae5dd04169a693429",
+        "other.npy": "6dfedc2065a31aa2c7895f058a905ec2c8cc8451b585264e76f7506a66906b80",
+        "test_data.txt": "e0a7546132e6b8470471cc9137b1b9517eebe514feec2b8e4ec8d27cf8f27992",
+        "test_neg.npy": "2fe0955c29f99f33024f1a05563fa3f1d899138e4d35b34a969f7331314707ec",
+        "train_data.txt": "00c645eb6d8086e84009ea9c81c5d30e03ea08846246ef6508370529aa6130e2",
+        "train_neg.npy": "708adea4538652e454d485930723bc8f2bb3f43c7cac60970f28c4e11cb645bf",
+        "valid_data.txt": "a0192794b46d5ac4ca9c5c9ea0f930ba88f844df3813fcbd12120b6c127a1897",
+        "valid_neg.npy": "1e46bd52c2445f1301cdd625607a64806914a4c6a7053286ec6e9022a5a56feb"
+      },
+      "train": 21619,
+      "valid": 1999,
+      "test": 1999
+    },
+    "Computers": {
+      "items": 2752,
+      "positives": 26833,
+      "density": 0.004877620496294659,
+      "min_train_item": 1,
+      "min_train_user": 3,
+      "min_unobserved": 2588,
+      "hashes": {
+        "num_items.txt": "e3d97f5925b1208ae789f34f407236f9aa17d43e6b0af1b818e4a19b68de2307",
+        "num_users.txt": "c2e513fa48926c2d29ed940779a3eadc8eb15e4b1fda445ae5dd04169a693429",
+        "other.npy": "c470c05b2d58853c01e54902c7b96604bb6e5155efa40a34effcce89b32f8057",
+        "test_data.txt": "05a528e89bb84518a6a16f378eefcad0456d2a49cb802f022f0a1f58dfed04cd",
+        "test_neg.npy": "f308be4a1df0ceaf6709a6bb8e11adbee3455fbb0ec4c696c54c74d37ade2886",
+        "train_data.txt": "b97e6ee0365fee235862292de622f382f0fcf108b6ae9b97411c8a1e16712639",
+        "train_neg.npy": "f34214b3bb6cadf4431dfe5ca2b1a6c790ad28f5b35cb1b4e40649fbb46a68b8",
+        "valid_data.txt": "9f645b317f72516e89dd51d35d33599ff9a98e52498649f9d17be0a250a2838e",
+        "valid_neg.npy": "c33ba3571958c545186ca5e76f9cd4fd9137e2e4af122ab22bae754d7c04322a"
+      },
+      "train": 22835,
+      "valid": 1999,
+      "test": 1999
+    }
+  },
+  "users": 1999
+}

@@ -44,15 +44,19 @@ def main():
                             rng.choice(row,min(len(row),32),replace=False)))
                             for u,row in zip(ids,groups(x),strict=True)])
     ids = core(pos,ids,10,3)
+    write_splits(ids,pos,known,rng,stats,DOM,'BMM',out,P)
+    Path('douban_stats.json').write_text(json.dumps(stats,indent=2))
+
+def write_splits(ids,pos,known,rng,stats,domains,scenario,out,private):
     n = len(ids)
     print('final',n,[len(np.unique(x[:,1])) for x in pos.values()])
     stats['users'] = n
-    np.save(P/'user_map.npy',ids)
-    for j,d in enumerate(DOM):
+    np.save(private/'user_map.npy',ids)
+    for j,d in enumerate(domains):
         x = pos[d]
         items,ix = np.unique(x[:,1],return_inverse=True)
         m = len(items)
-        np.save(P/(d+'_items.npy'),items)
+        np.save(private/(d+'_items.npy'),items)
         x[:,1] = ix.ravel()
         obs = known[d]
         obs = obs[np.isin(obs[:,0],ids)&np.isin(obs[:,1],items)]
@@ -70,7 +74,7 @@ def main():
             splits['valid'][u] = [v]
             splits['test'][u] = [t]
             splits['train'][u] = row[(row!=v)&(row!=t)]
-        folder = out/(d+'_BMM')
+        folder = out/(d+'_'+scenario)
         folder.mkdir(parents=True,exist_ok=False)
         for name,c in [('users',n),('items',m)]:
             (folder/f'num_{name}.txt').write_text(str(c)+'\n')
@@ -96,6 +100,6 @@ def main():
         for f in sorted(folder.iterdir()):
             meta['hashes'][f.name]=hashlib.sha256(f.read_bytes()).hexdigest()
         print(d, {k:v for k,v in meta.items() if k!='hashes'})
-    Path('douban_stats.json').write_text(json.dumps(stats,indent=2))
+
 if __name__=='__main__':
     main()

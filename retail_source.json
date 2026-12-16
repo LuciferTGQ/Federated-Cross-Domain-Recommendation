@@ -1,0 +1,29 @@
+{
+  "sha256": "cb9a926bfe9317ed07044aa185f44771795e0d00489907bdd036ca434cacc4a8",
+  "events": {
+    "view": 40779399,
+    "purchase": 742849,
+    "cart": 926516
+  },
+  "domains": {
+    "Electronics": {
+      "events": 16135623,
+      "edges": 7883305,
+      "users": 1683503,
+      "items": 14950
+    },
+    "Appliances": {
+      "events": 4967294,
+      "edges": 2518427,
+      "users": 544317,
+      "items": 12362
+    },
+    "Computers": {
+      "events": 2324217,
+      "edges": 1201810,
+      "users": 248614,
+      "items": 7930
+    }
+  },
+  "shared5": 3810
+}

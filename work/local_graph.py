@@ -190,7 +190,7 @@ class LocalGraph(object):
             M = H.multiply(m_power(D_v, -1)).multiply(P)\
                 .dot(H.transpose()).multiply(m_power(D_u, -1)).transpose()\
                 - tilde_D_u.multiply(m_power(D_u, -1)).transpose()
-            if (self.args.cuda and (M.shape[0] >= 4000 or self.args.domains == ["Book", "Movie", "Music"])
+            if (self.args.cuda and (M.shape[0] >= 4000 or self.args.domains in (["Book", "Movie", "Music"], ["Electronics", "Appliances", "Computers"]))
                     and os.environ.get("FEDHCDR_WALK", "gpu") == "gpu"):
                 from walk_features import walk_features
                 features = walk_features(M, n_rw, "cuda:" + self.args.gpu)
