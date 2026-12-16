@@ -1,0 +1,60 @@
+{
+  "url": "https://dl.dropboxusercontent.com/s/u2ejjezjk08lz1o/Douban.tar.gz",
+  "sha256": "8c2106750f457c8770d125718041f518ab088b6f8696c21c5e1764d85ff6a993",
+  "raw": {
+    "Book": {
+      "users": 46548,
+      "items": 212995,
+      "rows": 1908081,
+      "ratings": {
+        "-1": 554862,
+        "1": 9503,
+        "2": 34715,
+        "3": 302078,
+        "4": 550160,
+        "5": 456763
+      }
+    },
+    "Movie": {
+      "users": 94890,
+      "items": 81906,
+      "rows": 11742260,
+      "ratings": {
+        "-1": 2652182,
+        "1": 109887,
+        "2": 341726,
+        "3": 2140600,
+        "4": 3636287,
+        "5": 2861578
+      }
+    },
+    "Music": {
+      "users": 39742,
+      "items": 164223,
+      "rows": 1792501,
+      "ratings": {
+        "-1": 553449,
+        "1": 2850,
+        "2": 16620,
+        "3": 194753,
+        "4": 502516,
+        "5": 522313
+      }
+    }
+  },
+  "alignment": {
+    "Book-Movie": {
+      "same_day_users": 21585,
+      "shuffled": 4588
+    },
+    "Book-Music": {
+      "same_day_users": 16193,
+      "shuffled": 1561
+    },
+    "Movie-Music": {
+      "same_day_users": 19631,
+      "shuffled": 3632
+    }
+  },
+  "common_users": 26342
+}

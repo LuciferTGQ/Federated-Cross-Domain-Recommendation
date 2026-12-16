@@ -156,8 +156,10 @@ def main():
     train_datasets, valid_datasets, test_datasets = load_ratings_dataset(args)
 
     if args.method == "FedHCDR":
-        UU_adjs, VV_adjs, Ms, perturb_UU_adjs = load_graph_dataset(
-            args, train_datasets)
+        # BMM: do not let first-time CPU edge masking change model initialization.
+        with torch.random.fork_rng(devices=[], enabled=args.domains == ["Book", "Movie", "Music"]):
+            UU_adjs, VV_adjs, Ms, perturb_UU_adjs = load_graph_dataset(
+                args, train_datasets)
     elif ("HF" in args.method) or ("DHCF" in args.method):
         UU_adjs, VV_adjs = load_graph_dataset(args, train_datasets)
     elif ("GNN" in args.method) or ("PPDM" in args.method):
@@ -200,6 +202,10 @@ def main():
         server = Server(args)
 
     run_fl(clients, server, args)
+    if args.cuda:
+        logging.info("Peak allocated MiB %.2f, reserved MiB %.2f",
+                     torch.cuda.max_memory_allocated()/2**20,
+                     torch.cuda.max_memory_reserved()/2**20)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,79 @@
+{
+  "seed": 42,
+  "domains": {
+    "Book": {
+      "positive_rows": 630439,
+      "removed_duplicates": 0,
+      "items": 3909,
+      "positives": 42288,
+      "density": 0.00589864342918071,
+      "min_train_item": 1,
+      "min_train_user": 8,
+      "min_unobserved": 3456,
+      "hashes": {
+        "num_items.txt": "3074d1a757156890ec0149252d62ad4dad0657850e48cd7f287577b28bd4377f",
+        "num_users.txt": "08f04054f83b19044717770f278305fcaf693277fc4a7576fc5df6f07889ab5d",
+        "other.npy": "6bdaae670e08b1ff33fb29e7932eb25b5262ecd5749a0c795e3ec30da450ed5d",
+        "test_data.txt": "a74117a49d7a0a732662998485d8ef018c63897da23a37c753846c4b743aada0",
+        "test_neg.npy": "290808292f9dd387184d7f37cadf4fddf2a76c12bc34d7e082817ee2a7a60168",
+        "train_data.txt": "b1d631e2acd3ee3c36d09f577cd42754c90e24b8ee08df28702053e0c416a24a",
+        "train_neg.npy": "7a08d5811c75d914b5a835b0c26e84f0db45c38bde76ac34736193ee37711546",
+        "valid_data.txt": "d0836fd4672d8ad4dfb02f7676d4d2470e94c3d0a36f9e94312b40b1a242f544",
+        "valid_neg.npy": "8b532e22800e5a2adfdf3e67a0e81d332e0973cc9101dfbea3a6868b47e7f4c6"
+      },
+      "train": 38620,
+      "valid": 1834,
+      "test": 1834
+    },
+    "Movie": {
+      "positive_rows": 2330653,
+      "removed_duplicates": 14137,
+      "items": 4119,
+      "positives": 50562,
+      "density": 0.006693189498991693,
+      "min_train_item": 1,
+      "min_train_user": 8,
+      "min_unobserved": 2474,
+      "hashes": {
+        "num_items.txt": "d0c47e9ebb671d1d260285c447022200b1c0fb58be9bbbe3a7764c85ac6aaa87",
+        "num_users.txt": "08f04054f83b19044717770f278305fcaf693277fc4a7576fc5df6f07889ab5d",
+        "other.npy": "d3d71c13d1f8ad33246b83618033f35c8b0fdc59a0e59e564bc175aab4f46709",
+        "test_data.txt": "fd883afa48f15efbaa42f8083e7b8f1c7d776f0327494f285055d0c8ac33ac94",
+        "test_neg.npy": "1ac6545a46314b649aed399090b0de9acf77cf95311d27cdcb19b4edc329a9f5",
+        "train_data.txt": "e6a2529cd8c3caf89f71d209e1123b6a0dc89dcfc4b627c9341df269d8b78693",
+        "train_neg.npy": "e5a0af13f097221c607d9bfefe68dd5a217357c89505843ee38c2acde9fccd99",
+        "valid_data.txt": "53da91684b94757cff268496eac5678daa1d40e8f5f06d479bf3365cd897211d",
+        "valid_neg.npy": "bfcea8468fd365f1e766ecad584de2804e5b6a5fd53044f6a08b92e6214dff8e"
+      },
+      "train": 46894,
+      "valid": 1834,
+      "test": 1834
+    },
+    "Music": {
+      "positive_rows": 729261,
+      "removed_duplicates": 0,
+      "items": 3897,
+      "positives": 40722,
+      "density": 0.005697697163240241,
+      "min_train_item": 1,
+      "min_train_user": 8,
+      "min_unobserved": 3040,
+      "hashes": {
+        "num_items.txt": "7e2818865d1a190236264f01f543b09ddef5b33ffe6caad0e96888df0a22f975",
+        "num_users.txt": "08f04054f83b19044717770f278305fcaf693277fc4a7576fc5df6f07889ab5d",
+        "other.npy": "fdbdd0be2426ede306622cb997419a9cdfd34e2f535df04adf0e6a1a6390d369",
+        "test_data.txt": "7bde20f20b3531264a5312551c2fbb5be8ea8843829f6786a1812405cbf05120",
+        "test_neg.npy": "fb77e38d1f9415642a91e45b5b01eff0c097145fcd15bf580e6f912da4f6995f",
+        "train_data.txt": "e5ff4acfa46199936ba2844e2e150bdd088849c7218eefbb45613d6cc050d188",
+        "train_neg.npy": "429cef058769d558da2cf7dd430049dc0cb7432ad5124ef48986eba14f54ad0b",
+        "valid_data.txt": "b07e2e4c4bc856a4f973f5705886de21ee151578d7fc826fb030980d5301618c",
+        "valid_neg.npy": "76083e1fe013761962ec4995d9f32ef651d8caa9db648f76352858c87ebce898"
+      },
+      "train": 37054,
+      "valid": 1834,
+      "test": 1834
+    }
+  },
+  "eligible": 7208,
+  "users": 1834
+}

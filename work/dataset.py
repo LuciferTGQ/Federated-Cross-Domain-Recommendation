@@ -63,6 +63,12 @@ class RecDataset(Dataset):
         return user_ids, items, user_items, num_users, num_items
 
     def preprocess(self, interactions, dataset_dir, load_prep):
+        if self.args.domains == ["Book", "Movie", "Music"]:
+            neg = np.load(os.path.join(dataset_dir, self.mode + "_neg.npy"))
+            if self.model == "HL_HF" and self.mode == "train":
+                other = np.load(os.path.join(dataset_dir, "other.npy"))
+                return list(zip(interactions, neg, other.tolist(), strict=True))
+            return list(zip(interactions, neg, strict=True))
         prep_functions = {"HL_HF": self.preprocess_hl_hf,
                           "HF": self.preprocess_baselines,
                           "DHCF": self.preprocess_baselines,

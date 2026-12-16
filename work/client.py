@@ -84,6 +84,7 @@ class Client:
             global_params: Global model parameters used in `FedProx` method.
         """
         self.trainer.model.train()
+        self.trainer.discri.train()
         if "PPDM" in args.method:
             if (self.U_mu[0] is not None) and (self.U_sigma[0] is not None):
                 similarity_matrix = \
@@ -154,6 +155,7 @@ class Client:
             dataloader = self.test_dataloader
 
         self.trainer.model.eval()
+        self.trainer.discri.eval()
 
         if self.method == "FedHCDR":
             self.model.graph_convolution_hi(self.UU_adj, self.VV_adj)
@@ -168,6 +170,8 @@ class Client:
             predictions = self.trainer.test_batch(user_ids, interactions)
             pred = pred + predictions
 
+        if mode == "test":
+            np.save(os.path.join(self.args.log_dir, self.domain + "-ranks.npy"), pred)
         gc.collect()
         self.MRR, self.NDCG_5, self.NDCG_10, self.HR_1, self.HR_5, self.HR_10 \
             = self.cal_test_score(pred)
@@ -258,10 +262,10 @@ class Client:
             self.model.user_encoder.load_state_dict(global_params[0])
             self.model.item_encoder.load_state_dict(global_params[1])
         elif self.method == "FedMF":
-            self.model.user_mlp_emb = self.model.user_mlp_emb.from_pretrained(
-                global_params[0]["user_mlp_emb.weight"])
-            self.model.user_mf_emb = self.model.user_mf_emb.from_pretrained(
-                global_params[1]["user_mf_emb.weight"])
+            # Preserve optimizer references and trainability on every broadcast.
+            with torch.no_grad():
+                self.model.user_mlp_emb.weight.copy_(global_params[0]["user_mlp_emb.weight"])
+                self.model.user_mf_emb.weight.copy_(global_params[1]["user_mf_emb.weight"])
         elif self.method == "FedGNN":
             self.model.encoder.load_state_dict(global_params[0])
         else:
@@ -290,12 +294,8 @@ class Client:
         ensure_dir(method_ckpt_path, verbose=True)
         ckpt_filename = os.path.join(
             method_ckpt_path, "client%d.pt" % self.c_id)
-        params = self.trainer.model.state_dict()
-        try:
-            torch.save(params, ckpt_filename)
-            print("Model saved to {}".format(ckpt_filename))
-        except IOError:
-            print("[ Warning: Saving failed... continuing anyway. ]")
+        torch.save({"model": self.trainer.model.state_dict(),
+                    "scorer": self.trainer.discri.state_dict()}, ckpt_filename)
 
     def load_params(self):
         ckpt_filename = os.path.join(self.checkpoint_dir,
@@ -304,16 +304,6 @@ class Client:
                                               for domain in self.args.domains]),
                                      self.method + "_" + self.model_id,
                                      "client%d.pt" % self.c_id)
-        # Archive the scorer actually used by upstream's end-of-training test.
-        scorer = ckpt_filename + ".test-scorer"
-        if self.args.do_eval:
-            self.trainer.discri.load_state_dict(torch.load(scorer, weights_only=True))
-        else:
-            torch.save(self.trainer.discri.state_dict(), scorer)
-        try:
-            checkpoint = torch.load(ckpt_filename, weights_only=True)
-        except IOError:
-            print("[ Fail: Cannot load model from {}. ]".format(ckpt_filename))
-            exit(1)
-        if self.trainer.model is not None:
-            self.trainer.model.load_state_dict(checkpoint)
+        state = torch.load(ckpt_filename, weights_only=True)
+        self.trainer.model.load_state_dict(state["model"])
+        self.trainer.discri.load_state_dict(state["scorer"])

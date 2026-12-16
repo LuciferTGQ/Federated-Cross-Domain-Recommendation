@@ -39,14 +39,24 @@ def load_and_eval_model(n_clients, clients, args):
     eval_logs = {}
     for c_id in tqdm(range(n_clients), ascii=True):
         clients[c_id].load_params()
-        eval_log = clients[c_id].evaluation(mode="test")
+        # Smoke exercises checkpoint restore using validation only.
+        split = "valid" if os.getenv("BMM_SMOKE") == "1" else "test"
+        eval_log = clients[c_id].evaluation(mode=split)
         eval_logs[clients[c_id].domain] = eval_log
     weights = dict((client.domain, client.test_weight) for client in clients)
-    evaluation_logging(eval_logs, 0, weights, mode="test")
+    evaluation_logging(eval_logs, 0, weights, mode="valid" if split == "valid" else "test")
 
 
 def run_fl(clients, server, args):
     n_clients = len(clients)
+    # Matched local control: broadcast identical initial weights once, before
+    # any updates. Do not transfer data-derived parameters or representations.
+    local_control = os.getenv("BMM_LOCAL_CONTROL") == "1"
+    federated = "Fed" in args.method and not local_control
+    if local_control:
+        logging.info("LocalHCDR control: common initial low-pass weights only")
+        for client in clients:
+            client.set_global_params(server.get_global_params())
     if args.do_eval:
         load_and_eval_model(n_clients, clients, args)
     else:
@@ -65,7 +75,7 @@ def run_fl(clients, server, args):
 
             # Train with these clients
             for c_id in tqdm(random_cids, ascii=True):
-                if "Fed" in args.method:
+                if federated:
                     # Restore global parameters to client's model
                     clients[c_id].set_global_params(server.get_global_params())
                     if args.method in ["FedHCDR", "FedPriCDR", "FedP2FCDR",
@@ -76,7 +86,7 @@ def run_fl(clients, server, args):
                 clients[c_id].train_epoch(
                     round, args, global_params=server.global_params)
 
-            if "Fed" in args.method:
+            if federated:
                 server.aggregate_params(clients, random_cids)
                 if args.method in ["FedHCDR", "FedPriCDR", "FedP2FCDR",
                                    "FedPPDM"]:
@@ -85,7 +95,7 @@ def run_fl(clients, server, args):
             if round % args.eval_interval == 0:
                 eval_logs = {}
                 for c_id in tqdm(range(n_clients), ascii=True):
-                    if "Fed" in args.method:
+                    if federated:
                         clients[c_id].set_global_params(
                             server.get_global_params())
                     if c_id in random_cids:
@@ -101,6 +111,8 @@ def run_fl(clients, server, args):
 
                 # Early Stopping. Here only compare the current results with
                 # the best results
+                if early_stopping.best_score is None or early_stopping.is_increase(avg_eval_log):
+                    logging.info("Selected round %d, validation MRR %.10f", round, avg_eval_log["MRR"])
                 early_stopping(avg_eval_log, clients)
                 if early_stopping.early_stop:
                     logging.info("Early stopping")
