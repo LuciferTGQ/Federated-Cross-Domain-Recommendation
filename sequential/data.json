@@ -1,0 +1,108 @@
+{
+  "source_sha256": "8c2106750f457c8770d125718041f518ab088b6f8696c21c5e1764d85ff6a993",
+  "train_end_exclusive": "2014-01-01",
+  "valid_end_exclusive": "2015-01-01",
+  "test_end_exclusive": "2017-01-01",
+  "seed": 42,
+  "cap": 11100,
+  "domains": {
+    "Book": {
+      "raw": 1908081,
+      "positive_before_cut": 1247140,
+      "distinct": 1247140,
+      "eligible_train_events": 771093,
+      "daily_train_events": 289045,
+      "eligible_train_users": 7897,
+      "items": 5478,
+      "train_users": 7893,
+      "train_events": 102581,
+      "transitions": 94688,
+      "avg_items": 12.996,
+      "unsupported_next": {
+        "valid": 278,
+        "test": 284
+      },
+      "train": 7893,
+      "valid": 2495,
+      "test": 2572,
+      "sha256": {
+        "items.npy": "a0a5690ee0e79ad7ca3f35b06af73a7ade9ea0f48c8385edaa2c030042f36a93",
+        "num_items.txt": "0af06de35b30d18ccb4485e565103eaaf75cb31fb1102c8d8355acad3106d54e",
+        "test_data.txt": "9e1776263be9fa48b035898b3c6a094c84e46bc1aa83a0fd0599c3dab1f908b1",
+        "test_days.json": "917c23b544f14af89e89d1099914b04930ca93e2e00f40cd4a5158b3a1cf031e",
+        "test_neg.npy": "420dcfcdd77b9ed3f2bfa56aede5f9024d6cd7d62eafd70d95f49a8dfebc6b07",
+        "train_data.txt": "33448c25031f55a3517c871586d36d889eadda8d05f055fd9979d58502dca239",
+        "train_days.json": "f0410ca6c6f5787272ae6af01cefc68ded225a15e46db983d5fee838d7056b27",
+        "valid_data.txt": "e513cc9a4953d08a3190bde553dc28ebc145ec9622f0a389dc54f8cfdd09f3a8",
+        "valid_days.json": "5e31fa080340998348a8ed0797b08b2646069fa2bc3e1d1446eb13e85b59b114",
+        "valid_neg.npy": "029772cf47cff985efde309129955e45dc324ae6679dd65fa7b207cb9ef1eddf"
+      }
+    },
+    "Movie": {
+      "raw": 11742260,
+      "positive_before_cut": 8445681,
+      "distinct": 8389693,
+      "eligible_train_events": 5732438,
+      "daily_train_events": 2269761,
+      "eligible_train_users": 29052,
+      "items": 4714,
+      "train_users": 11100,
+      "train_events": 156440,
+      "transitions": 145340,
+      "avg_items": 14.094,
+      "unsupported_next": {
+        "valid": 582,
+        "test": 686
+      },
+      "train": 11100,
+      "valid": 4777,
+      "test": 4197,
+      "sha256": {
+        "items.npy": "29a46934168b537728d5daad9957fd862c611ac4bc7866fdc7359c32717b8003",
+        "num_items.txt": "2c2553debc0d20a53bfb5c46b5ac90c13bc6d4626d93903bbd9bf9695e51e659",
+        "test_data.txt": "67b1f2c6f61cbe924e32924e886ff1d61e45af0ca6a3c87ce7c214ef753d1d8b",
+        "test_days.json": "c42c31b0fea79ccece7207e5989bb202327c1352d66c73cd65035e4c70944e11",
+        "test_neg.npy": "d5f4d9d38e6008000480d3561b1b807a9106b24e65ab667874fff5e5b2b7f96f",
+        "train_data.txt": "120c68a5e9d592030d0e01bc235d58630b2b1a51cb11dc6d4b3f125ea0bc3c95",
+        "train_days.json": "2645e00d854b428e9e87eb016c181a0ee5a16c30200c5d32ae65be232e282a61",
+        "valid_data.txt": "4d7eb729dd95c1e04717ece5f1e7abcf6daa837779d2e07332878c0570725236",
+        "valid_days.json": "cfc6b6796be8dcc7303c82311ed5ef73cd14e2a1821391020ff3bb0c7399552f",
+        "valid_neg.npy": "398cf8e2fe4db3d6adcff68d01734ee3d1ae8425e9e26ccdd3398251cfb8d0d0"
+      }
+    },
+    "Music": {
+      "raw": 1792501,
+      "positive_before_cut": 1191219,
+      "distinct": 1191219,
+      "eligible_train_events": 857073,
+      "daily_train_events": 307980,
+      "eligible_train_users": 7095,
+      "items": 4958,
+      "train_users": 7081,
+      "train_events": 88335,
+      "transitions": 81254,
+      "avg_items": 12.475,
+      "unsupported_next": {
+        "valid": 291,
+        "test": 278
+      },
+      "train": 7081,
+      "valid": 1146,
+      "test": 835,
+      "sha256": {
+        "items.npy": "8defcec797795874c02badcbb2fa6190214c56308aa6b7f29d225192f92d96f9",
+        "num_items.txt": "997b195a369c902db3440deb346864bc1ec6a8f1669431cd862b3ab8eb09ed81",
+        "test_data.txt": "8a025902befa1b596817ff888b3f02882ddb4f3bf33de8fffd7b524ca8f822e8",
+        "test_days.json": "b48c425d80c40e7f50dd6f027b4597462bd365ffb46de74e39f32c72720274e1",
+        "test_neg.npy": "faa3e3d4570f20c162cd4b35f33c96f74b88a0869e0236916ced31a6d186b955",
+        "train_data.txt": "8a493d838e43f35a6a14fdf84262ac9f801dd24194bd3ec288b0da3a7bddd394",
+        "train_days.json": "131b45dad371dadc9b7f7afc573a0ec0ffe962f588436dfff9cc1654b466e09b",
+        "valid_data.txt": "7f6643ccb2e5cfba30e41c97e45ad321a52c5a49412309416585cda17d26ddbb",
+        "valid_days.json": "52ad4eca5ab81dfaf2e7955558b7ecdf881e7993255e0447569fa7b828ad0928",
+        "valid_neg.npy": "ff249802de711ea20e9a1f3817460eaa3e4ee3718d4cc8ed84fe5df85f63790d"
+      }
+    }
+  },
+  "shared_train_ids": 1141,
+  "unique_train_ids": 18701
+}

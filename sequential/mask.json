@@ -1,0 +1,73 @@
+{
+  "douban": {
+    "domains": {
+      "Book": {
+        "batches": 31,
+        "contributing_rows": 256,
+        "total_rows": 7893,
+        "first_epoch_final_retained": 0.4651994497936726,
+        "available_fraction_of_fresh_mask": 0.5917849141150112,
+        "mean_history": 11.996219758064516
+      },
+      "Movie": {
+        "batches": 44,
+        "contributing_rows": 256,
+        "total_rows": 11100,
+        "first_epoch_final_retained": 0.508665749656121,
+        "available_fraction_of_fresh_mask": 0.5984608567139732,
+        "mean_history": 13.093394886363637
+      },
+      "Music": {
+        "batches": 28,
+        "contributing_rows": 256,
+        "total_rows": 7081,
+        "first_epoch_final_retained": 0.4082530949105915,
+        "available_fraction_of_fresh_mask": 0.5492275851873752,
+        "mean_history": 11.470842633928571
+      }
+    },
+    "active_global_slots": 3635,
+    "same_id_slots_in_last_batch": {
+      "Book-Movie": 0,
+      "Book-Music": 0,
+      "Movie-Music": 0
+    }
+  },
+  "amazon": {
+    "domains": {
+      "Food": {
+        "batches": 20,
+        "contributing_rows": 256,
+        "total_rows": 4977,
+        "first_epoch_final_retained": 0.23559890277354464,
+        "available_fraction_of_fresh_mask": 0.4537980290111837,
+        "mean_history": 7.4908203125
+      },
+      "Kitchen": {
+        "batches": 44,
+        "contributing_rows": 256,
+        "total_rows": 11100,
+        "first_epoch_final_retained": 0.23407497714111553,
+        "available_fraction_of_fresh_mask": 0.4437742279020234,
+        "mean_history": 7.386363636363637
+      },
+      "Clothing": {
+        "batches": 23,
+        "contributing_rows": 256,
+        "total_rows": 5720,
+        "first_epoch_final_retained": 0.23773239865894544,
+        "available_fraction_of_fresh_mask": 0.4266948367248601,
+        "mean_history": 8.195652173913043
+      },
+      "Beauty": {
+        "batches": 19,
+        "contributing_rows": 256,
+        "total_rows": 4668,
+        "first_epoch_final_retained": 0.24230417555623285,
+        "available_fraction_of_fresh_mask": 0.4115072543206185,
+        "mean_history": 8.96032072368421
+      }
+    },
+    "active_global_slots": 3281
+  }
+}
