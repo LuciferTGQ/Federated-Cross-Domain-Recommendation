@@ -49,3 +49,5 @@ python confirmation_report.py
 以上使用本次运行 ID，重新训练时替换目录名。归档的核对输出见 [confirmation.json](findings/confirmation.json)。离线分支配对诊断的命令为 python paired.py 权重子目录 本地输出文件.json，输入 interaction fixed 的最佳权重与验证打分头。只在本地管理 private/。原实验的终端输出在相同运行目录的 console.log，最佳权重与同轮打分头在 weights/domain_FKCB/FedHCDR_seed42 下，验证曲线和去除本机路径后的配置见 [findings](findings/)。
 
 [豆瓣时序数据与运行](sequential/数据与运行.md) · [时序推荐实测](sequential/豆瓣逐域实测.md) · [FedHCDR 贡献调权](contribution/README.md)
+
+[商城时序实验与三个来源的选型对照](shop/README.md)

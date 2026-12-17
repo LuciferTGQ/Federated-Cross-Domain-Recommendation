@@ -2,9 +2,11 @@
 import numpy as np,json,re
 from pathlib import Path
 from collections import Counter
-D=['Book','Movie','Music']
-base=Path('private/daily')
-out=Path('sequential')
+import sys
+shop='--shop' in sys.argv[1:]
+D=['Electronics','Appliances','Computers'] if shop else ['Book','Movie','Music']
+base=Path('private/shop-runs' if shop else 'private/daily')
+out=Path('shop' if shop else 'sequential')
 def metrics(r):
     return 100*np.column_stack([1/r,r<=10,(r<=10)/np.log2(1+r)])
 def fmt(a):return ' / '.join('%.3f'%z for z in a)
@@ -16,8 +18,10 @@ users={}
 methods={}
 archive={}
 pop={}
+cos={}
+if shop:from seq_itemcos import rank
 for j,d in enumerate(D):
-    p=Path('private/douban-seq')/d
+    p=Path('private/shop-seq' if shop else 'private/douban-seq')/d
     u,i=np.array([(int(a[0]),int(a[-1])) for a in (l.split() for l in (p/'test_data.txt').read_text().splitlines())]).T
     users[d]=u
     freq=np.bincount([int(i) for l in (p/'train_data.txt').read_text().splitlines() for i in l.split()[1:]])
@@ -26,15 +30,19 @@ for j,d in enumerate(D):
     vals=freq+np.random.default_rng(420+j).random(len(freq))
     ranks=1+(vals[c]>vals[i,None]).sum(1)
     pop[d]=metrics(ranks)
+    if shop:cos[d]=metrics(rank(p,j))
 methods['Popularity']=pop
 archive['Popularity']=dict(test=summarize(pop))
+if shop:
+    methods['ItemCosine']=cos
+    archive['ItemCosine']=dict(test=summarize(cos))
 for name in ['LocalSASRec','FedSASRec','FedContrastVAE','LocalDCSR','ParamsOnly','FedDCSR','FairFRL']:
     folder=base/name
     if not (folder/'run.json').exists():continue
     r=json.loads((folder/'run.json').read_text())
     if r['exit']:continue
     history=[]
-    for line in next((folder/'src/log/domain_BMM').glob('*.log')).read_text(encoding='utf8').splitlines():
+    for line in next((folder/('src/log/domain_EAC' if shop else 'src/log/domain_BMM')).glob('*.log')).read_text(encoding='utf8').splitlines():
         if m:=re.search(r'Epoch\s*(\d+) Valid(?:ation)?:',line):
             history.append({'round':int(m[1])})
         elif 'Validation score increased.' in line:r['best']=history[-1]['round']
@@ -72,7 +80,7 @@ md=['# 豆瓣三域时序推荐实测','',
 '单次 seed 42。顺序为 MRR / HR@10 / NDCG@10，单位 %。各域等权。训练时间含验证测试，不用于比较算法理论复杂度。','',
 '|模型|最佳轮 / 总轮|分钟|图书|电影|音乐|平均|','|---|---:|---:|---:|---:|---:|---:|']
 for k,v in archive.items():
-    row='—|—' if k=='Popularity' else f"{v['best']} / {len(v['history'])}|{v['seconds']/60:.1f}"
+    row='—|—' if k in ('Popularity','ItemCosine') else f"{v['best']} / {len(v['history'])}|{v['seconds']/60:.1f}"
     md.append('|'+k+'|'+row+'|'+'|'.join(fmt(v['test'][d]) for d in D+['avg'])+'|')
 md+=['','## 补充汇总','','WA 按各域原始训练序列数加权。Jain 指数按三个域的 MRR 计算，越接近 1 表明域间越均衡，不能单独代表推荐效果。','',
 '|模型|加权 MRR / HR@10 / NDCG@10|Jain 指数|','|---|---:|---:|']
@@ -81,11 +89,14 @@ for name,z in archive.items():
 md+=['','## 配对差异','',
 '按原始用户 ID 联合抽样 2,000 次。每次重新计算各域均值再等权汇总。每格为前者减后者的百分点差值和 95% 百分位区间，仅描述本次模型与样本，不反映重训波动。','',
 '|比较|MRR|HR@10|NDCG@10|','|---|---:|---:|---:|']
-for a,b in [('FedDCSR','FedContrastVAE'),('FedDCSR','FedSASRec'),('FedDCSR','LocalDCSR'),('FedDCSR','ParamsOnly'),('ParamsOnly','LocalDCSR'),('FedSASRec','LocalSASRec'),('FairFRL','FedDCSR'),('FairFRL','FedContrastVAE'),('FairFRL','FedSASRec'),('FedDCSR','Popularity')]:
+for a,b in [('FedDCSR','FedContrastVAE'),('FedDCSR','FedSASRec'),('FedDCSR','LocalDCSR'),('FedDCSR','ParamsOnly'),('ParamsOnly','LocalDCSR'),('FedSASRec','LocalSASRec'),('FairFRL','FedDCSR'),('FairFRL','FedContrastVAE'),('FairFRL','FedSASRec'),('FedDCSR','Popularity'),('FedDCSR','ItemCosine'),('FedDCSR','LocalSASRec')]:
     if a not in methods or b not in methods:continue
     vals=bootstrap(methods[a],methods[b])
     data['paired'][a+' - '+b]=vals.tolist()
     md.append('|'+a+' − '+b+'|'+'|'.join(f'{v:+.3f} [{lo:+.3f}, {hi:+.3f}]' for v,lo,hi in vals)+'|')
 (out/'results.json').write_text(json.dumps(data,indent=2))
-(out/'豆瓣逐域实测.md').write_text('\n'.join(md)+'\n',encoding='utf8')
+if shop:
+    md[0]='# 商城三域时序推荐实测'
+    md[4]=md[4].replace('图书|电影|音乐','电子产品|家电|电脑')
+(out/('商城逐域实测.md' if shop else '豆瓣逐域实测.md')).write_text('\n'.join(md)+'\n',encoding='utf8')
 print('\n'.join(md))

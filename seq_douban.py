@@ -1,8 +1,9 @@
-"""Run the upstream SDM'24 implementation on the fixed daily Douban protocol."""
+"""Run the upstream SDM'24 implementation on fixed Douban or marketplace candidates."""
 from pathlib import Path
 import os,sys,subprocess,json,shutil,time,numpy as np
 from seq_compat import adapt,chunk_fair,adapt_contrast,chunk_contrast
-domains=['Book','Movie','Music']
+shop='--shop' in sys.argv[1:]
+domains=['Electronics','Appliances','Computers'] if shop else ['Book','Movie','Music']
 root=Path('private/FedDCSR')
 def patch(path,before,after):
     s=path.read_text(encoding='utf8')
@@ -13,12 +14,12 @@ def run(label):
     method={'LocalDCSR':'FedDCSR','ParamsOnly':'FedDCSR'}.get(name,name)
     repo=Path('private/FairFRL') if name=='FairFRL' else root
     if name=='FairFRL':method='FairFRL_Fed'
-    base=Path('private/daily')/label
+    base=Path('private/shop-runs' if shop else 'private/daily')/label
     base.mkdir(parents=True,exist_ok=False)
     code=base/'src'
     shutil.copytree(repo,code,ignore=shutil.ignore_patterns('data','checkpoint','log','pic','.git','__pycache__'))
     for d in domains:
-        source=Path('private/douban-seq')/d
+        source=Path('private/shop-seq' if shop else 'private/douban-seq')/d
         shutil.copytree(source,code/'data'/d,ignore=shutil.ignore_patterns('*.json','items.npy'))
         if name=='FairFRL':shutil.copyfile(source/'valid_data.txt',code/'data'/d/'tracin_data.txt')
     if name=='FairFRL':
@@ -63,4 +64,5 @@ def run(label):
     if rc!=0:raise SystemExit(rc)
     print(label,info['seconds'],flush=True)
 if __name__=='__main__':
-    for label in sys.argv[1:]:run(label)
+    for label in sys.argv[1:]:
+        if label!='--shop':run(label)

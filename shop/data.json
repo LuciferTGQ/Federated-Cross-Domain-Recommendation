@@ -1,0 +1,102 @@
+{
+  "source_sha256": "cb9a926bfe9317ed07044aa185f44771795e0d00489907bdd036ca434cacc4a8",
+  "train_end_exclusive": "2019-10-22",
+  "valid_end_exclusive": "2019-10-27",
+  "test_end_exclusive": "2019-11-01",
+  "seed": 42,
+  "cap": 8192,
+  "domains": {
+    "Electronics": {
+      "raw": 16135623,
+      "distinct": 7883305,
+      "distinct_seconds": 7883041,
+      "eligible_train_users": 189248,
+      "items": 2041,
+      "train_users": 8039,
+      "train_events": 93733,
+      "transitions": 85694,
+      "avg_items": 11.66,
+      "unsupported_next": {
+        "valid": 115,
+        "test": 125
+      },
+      "train": 8039,
+      "valid": 1917,
+      "test": 1528,
+      "sha256": {
+        "items.npy": "22ce059e76846906a77edf7976af894b5ac581c14ec5fb5e31f36de703bc4d78",
+        "num_items.txt": "812d2c671b8d18bc329f1acd3510c5ce56f625ffbee06c3cdb0831ae0994c8ca",
+        "test_data.txt": "1568af759bfac2d4f01b5ad6a50949952b2204216fc8b419a704f02d472a26e6",
+        "test_neg.npy": "f90fa82cf2bad308c0b00aae2e71c420d00ee2dbaa8574f86ca986ef4cb5d5f0",
+        "test_seconds.json": "4aaac65971b6ce03b759266eb57d0589a8e4f0603d3c1047b16af1c00468a531",
+        "train_data.txt": "fae723804c1ffb3f98b0b25506dd7134db849e541c34eb47c4fd74ac50af69be",
+        "train_seconds.json": "72b12056ec8d99070ce1c3b590603e111e52b1b65b9d53e5b9446553caabb27c",
+        "valid_data.txt": "ee72433dec56bcd9557211e72a8ea89ba73a7199712285a640a709315724724f",
+        "valid_neg.npy": "5c1121871df0f29569c636567e8972794753ac300421612f1d8db1947b973f9d",
+        "valid_seconds.json": "b5bfad4ec9ff8c7153e50391b49c7579e7644c5b570175423851ee8fef0b1f6f"
+      }
+    },
+    "Appliances": {
+      "raw": 4967294,
+      "distinct": 2518427,
+      "distinct_seconds": 2518357,
+      "eligible_train_users": 62442,
+      "items": 3750,
+      "train_users": 8122,
+      "train_events": 90746,
+      "transitions": 82624,
+      "avg_items": 11.173,
+      "unsupported_next": {
+        "valid": 122,
+        "test": 97
+      },
+      "train": 8122,
+      "valid": 1222,
+      "test": 855,
+      "sha256": {
+        "items.npy": "25f2a406930cc359371cfedda398515ddee65d619305d66dbebb7f6dc76c91cf",
+        "num_items.txt": "66d0c665be1200eb25acc38ff0f17cc04affed7145645bdd23aa8cbde813f79c",
+        "test_data.txt": "84bd6f4f004f838ada6c5075b18a5e7a6128e756ec6961175883d09eafdcf7d5",
+        "test_neg.npy": "fbaf35cb9de0a984e53ecd855b36801d07d023c70318ceeea89c3c9db753ecbc",
+        "test_seconds.json": "40dceb4b93dc3f46649aee2c9904e7d3e9777d87fc119a3d1f8ab7099c6a2a1a",
+        "train_data.txt": "c7c3d1999c67515cdf7a5c775a8d3024dc64c8bf7275608ead231f9354c7c50b",
+        "train_seconds.json": "5abc2ec07e57c47c0ab057d19a507852ed4965c673863e94a923599227683901",
+        "valid_data.txt": "1477652e4b6f6a667992d30f33377f3afd2779393faade15fd62257807b0aaea",
+        "valid_neg.npy": "f4e845e2dee9ee885003d312d1347b7964d44f7121d93163d28a10ccd107e97e",
+        "valid_seconds.json": "8275cd6c43119fe9ad46f75e81c1fe7040bd8aebafe43b6b398bd12d2c092764"
+      }
+    },
+    "Computers": {
+      "raw": 2324217,
+      "distinct": 1201810,
+      "distinct_seconds": 1201789,
+      "eligible_train_users": 26955,
+      "items": 3067,
+      "train_users": 8163,
+      "train_events": 96992,
+      "transitions": 88829,
+      "avg_items": 11.882,
+      "unsupported_next": {
+        "valid": 132,
+        "test": 166
+      },
+      "train": 8163,
+      "valid": 1380,
+      "test": 1071,
+      "sha256": {
+        "items.npy": "dd88eb37a7ee08122baa23ee24ce85166ddf2514ec3839d1ea9bf903785d014d",
+        "num_items.txt": "818b4fbda25e239ca1dbc232051a08eed2d5657871fe8097d7ad4b873fd1d831",
+        "test_data.txt": "69a048494b88c4c0e01590d7ede62ef084ac1d55d63262965e666bb08fe2c609",
+        "test_neg.npy": "3d4e4ea930f4e3ac254882c32a12503f37759c861092f86d8fd954dfb6e9a96e",
+        "test_seconds.json": "1146062fa8224fa0a502f7fe79cd5b76b4099d803e8a5d0e04d816120723d846",
+        "train_data.txt": "da62dc1a991a99a6a8bd52254953e5c5b1deb71920b71da21c436693df8582cd",
+        "train_seconds.json": "d4bd1778f252d54dd113df18d4e85c47bb9cec8542f2f00f53893934730b1413",
+        "valid_data.txt": "233860704eaa99ccd30ca2c12922bbbdae24c7d6420ac903d06ba0069ec243d4",
+        "valid_neg.npy": "579e098895e6267a955a6dfe0496725cbe6d917055ad455f99261bd8fcdd3187",
+        "valid_seconds.json": "0513d39044ed22372698922f07f5be475d7b6a6fd79bc8a34a3844eb9ec2a4e5"
+      }
+    }
+  },
+  "shared_train_ids": 35,
+  "unique_train_ids": 23438
+}
