@@ -4,9 +4,10 @@ from pathlib import Path
 from collections import Counter
 import sys
 shop='--shop' in sys.argv[1:]
-D=['Electronics','Appliances','Computers'] if shop else ['Book','Movie','Music']
-base=Path('private/shop-runs' if shop else 'private/daily')
-out=Path('shop' if shop else 'sequential')
+bank='--bank' in sys.argv[1:]
+D=['Loan','Account'] if bank else ['Electronics','Appliances','Computers'] if shop else ['Book','Movie','Music']
+base=Path('private/bank-runs' if bank else 'private/shop-runs' if shop else 'private/daily')
+out=Path('bank' if bank else 'shop' if shop else 'sequential')
 def metrics(r):
     return 100*np.column_stack([1/r,r<=10,(r<=10)/np.log2(1+r)])
 def fmt(a):return ' / '.join('%.3f'%z for z in a)
@@ -19,9 +20,9 @@ methods={}
 archive={}
 pop={}
 cos={}
-if shop:from seq_itemcos import rank
+if bank or shop:from seq_itemcos import rank
 for j,d in enumerate(D):
-    p=Path('private/shop-seq' if shop else 'private/douban-seq')/d
+    p=Path('private/bank-seq' if bank else 'private/shop-seq' if shop else 'private/douban-seq')/d
     u,i=np.array([(int(a[0]),int(a[-1])) for a in (l.split() for l in (p/'test_data.txt').read_text().splitlines())]).T
     users[d]=u
     freq=np.bincount([int(i) for l in (p/'train_data.txt').read_text().splitlines() for i in l.split()[1:]])
@@ -30,10 +31,10 @@ for j,d in enumerate(D):
     vals=freq+np.random.default_rng(420+j).random(len(freq))
     ranks=1+(vals[c]>vals[i,None]).sum(1)
     pop[d]=metrics(ranks)
-    if shop:cos[d]=metrics(rank(p,j))
+    if bank or shop:cos[d]=metrics(rank(p,j))
 methods['Popularity']=pop
 archive['Popularity']=dict(test=summarize(pop))
-if shop:
+if bank or shop:
     methods['ItemCosine']=cos
     archive['ItemCosine']=dict(test=summarize(cos))
 for name in ['LocalSASRec','FedSASRec','FedContrastVAE','LocalDCSR','ParamsOnly','FedDCSR','FairFRL']:
@@ -42,7 +43,7 @@ for name in ['LocalSASRec','FedSASRec','FedContrastVAE','LocalDCSR','ParamsOnly'
     r=json.loads((folder/'run.json').read_text())
     if r['exit']:continue
     history=[]
-    for line in next((folder/('src/log/domain_EAC' if shop else 'src/log/domain_BMM')).glob('*.log')).read_text(encoding='utf8').splitlines():
+    for line in next((folder/('src/log/domain_LA' if bank else 'src/log/domain_EAC' if shop else 'src/log/domain_BMM')).glob('*.log')).read_text(encoding='utf8').splitlines():
         if m:=re.search(r'Epoch\s*(\d+) Valid(?:ation)?:',line):
             history.append({'round':int(m[1])})
         elif 'Validation score increased.' in line:r['best']=history[-1]['round']
@@ -64,15 +65,15 @@ def bootstrap(a,b):
     # Sample unique accounts with replacement. The same multiplicity applies to every domain.
     allids=np.unique(np.concatenate(list(users.values())))
     idx=np.searchsorted(allids,np.concatenate(list(users.values())))
-    weights=np.eye(len(D))[np.repeat(np.arange(3),[len(users[d]) for d in D])]
+    weights=np.eye(len(D))[np.repeat(np.arange(len(D)),[len(users[d]) for d in D])]
     dif=np.concatenate([a[d]-b[d] for d in D])
-    acc=np.zeros((len(allids),12))
-    np.add.at(acc,idx,(weights[:,:,None]*np.column_stack([dif,np.ones(len(idx))])[:,None,:]).reshape(-1,12))
+    acc=np.zeros((len(allids),4*len(D)))
+    np.add.at(acc,idx,(weights[:,:,None]*np.column_stack([dif,np.ones(len(idx))])[:,None,:]).reshape(-1,4*len(D)))
     rng=np.random.default_rng(42)
     draws=[]
     for _ in range(40):
         x=rng.integers(len(allids),size=(50,len(allids)))
-        raw=acc[x].sum(1).reshape(-1,3,4)
+        raw=acc[x].sum(1).reshape(-1,len(D),4)
         draws.append((raw[:,:,:3]/raw[:,:,3:]).mean(1))
     return np.stack((aggregate(a)-aggregate(b),*np.quantile(np.vstack(draws),[.025,.975],axis=0))).T
 data=dict(columns=['MRR','HR10','NDCG10'],test_scale='percent',validation_scale='fraction',runs=archive,paired={})
@@ -82,7 +83,7 @@ md=['# 豆瓣三域时序推荐实测','',
 for k,v in archive.items():
     row='—|—' if k in ('Popularity','ItemCosine') else f"{v['best']} / {len(v['history'])}|{v['seconds']/60:.1f}"
     md.append('|'+k+'|'+row+'|'+'|'.join(fmt(v['test'][d]) for d in D+['avg'])+'|')
-md+=['','## 补充汇总','','WA 按各域原始训练序列数加权。Jain 指数按三个域的 MRR 计算，越接近 1 表明域间越均衡，不能单独代表推荐效果。','',
+md+=['','## 补充汇总','','WA 按各域原始训练序列数加权。Jain 指数按各域的 MRR 计算，越接近 1 表明域间越均衡，不能单独代表推荐效果。','',
 '|模型|加权 MRR / HR@10 / NDCG@10|Jain 指数|','|---|---:|---:|']
 for name,z in archive.items():
     md.append('|'+name+'|'+fmt(z['test']['WA'])+'|%.4f|'%z['test']['jain_mrr'])
@@ -98,5 +99,9 @@ for a,b in [('FedDCSR','FedContrastVAE'),('FedDCSR','FedSASRec'),('FedDCSR','Loc
 if shop:
     md[0]='# 商城三域时序推荐实测'
     md[4]=md[4].replace('图书|电影|音乐','电子产品|家电|电脑')
-(out/('商城逐域实测.md' if shop else '豆瓣逐域实测.md')).write_text('\n'.join(md)+'\n',encoding='utf8')
+if bank:
+    md[0]='# MYbank 贷款与账户时序推荐实测'
+    md[4]=md[4].replace('图书|电影|音乐','贷款|账户')
+    md[5]='|---|---:|---:|---:|---:|---:|'
+(out/('双域实测.md' if bank else '商城逐域实测.md'  if shop else '豆瓣逐域实测.md')).write_text('\n'.join(md)+'\n',encoding='utf8')
 print('\n'.join(md))

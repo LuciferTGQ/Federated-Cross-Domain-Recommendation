@@ -1,0 +1,45 @@
+{
+  "categories": {
+    "Electronics": {
+      "items": 14950,
+      "events": 16135623,
+      "top": {
+        "electronics.smartphone": 11507231,
+        "electronics.clocks": 1311033,
+        "electronics.video.tv": 1113750,
+        "electronics.audio.headphone": 1100188,
+        "electronics.tablet": 316735,
+        "electronics.audio.subwoofer": 313664
+      }
+    },
+    "Appliances": {
+      "items": 12362,
+      "events": 4967294,
+      "top": {
+        "appliances.kitchen.refrigerators": 887755,
+        "appliances.kitchen.washer": 869404,
+        "appliances.environment.vacuum": 801670,
+        "appliances.kitchen.blender": 200969,
+        "appliances.kitchen.oven": 195037,
+        "appliances.kitchen.kettle": 184795
+      }
+    },
+    "Computers": {
+      "items": 7930,
+      "events": 2324217,
+      "top": {
+        "computers.notebook": 1137623,
+        "computers.desktop": 424242,
+        "computers.peripherals.printer": 151792,
+        "computers.peripherals.monitor": 105906,
+        "computers.components.videocards": 81811,
+        "computers.peripherals.mouse": 72097
+      }
+    }
+  },
+  "pairs": {
+    "Electronics-Appliances": 0,
+    "Electronics-Computers": 0,
+    "Appliances-Computers": 0
+  }
+}

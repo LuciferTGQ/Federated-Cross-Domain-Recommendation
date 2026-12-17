@@ -1,0 +1,81 @@
+{
+  "revision": "086b9b335fef040f0188b1f75cf22b64ea247e84",
+  "seed": 42,
+  "input": {
+    "train100": {
+      "sha256": "e1c98f8d0571814e4f6adc25fdbcf1be4a99d73285c7a348254a2bb381074ac8",
+      "rows": 80000,
+      "unique_users": 79314,
+      "both": 9345
+    },
+    "test": {
+      "sha256": "fc1c4e0dd1212c2d89180947f07d1e74e69cf60ed98b0407156a89d9f43b2666",
+      "rows": 20000,
+      "unique_users": 19957,
+      "both": 2308
+    }
+  },
+  "domains": {
+    "Loan": {
+      "raw_train": 32389,
+      "raw_valid": 3658,
+      "raw_test": 9035,
+      "items": 2358,
+      "train_events": 103850,
+      "train": 20742,
+      "excluded_valid": {
+        "unsupported": 622,
+        "short": 35,
+        "repeated": 2
+      },
+      "valid": 2999,
+      "excluded_test": {
+        "unsupported": 1438,
+        "short": 88,
+        "repeated": 8
+      },
+      "test": 7501,
+      "sha256": {
+        "items.npy": "71c8ef4469206616781b458fa448150014a99d8099385051f3ba8230eadf347c",
+        "num_items.txt": "81d3cd42a65e54630d84ec9296b720e991f7983c75e160f17d29d503267bc8b4",
+        "test_data.txt": "4223a0ade8bca07e303b93f78ebe51825de72c679f0e1b4f6d8a5656698c23b6",
+        "test_neg.npy": "92c5e39a7d54b6edf9e483e8fb791e50d02dec920b059fa17a5067bde02de965",
+        "train_data.txt": "2f1734c5ca3aebac193a909e9812ba3ed36c4579a4a50debf55d4131b5d74512",
+        "valid_data.txt": "6b63aef888a009705557d201ff0e8560ca9f99bdfc56055a28667914c33248a8",
+        "valid_neg.npy": "a87e32bf782fd15d6713a313dcca9f4faeb39d9303cf8395977ea35ac73be7da"
+      }
+    },
+    "Account": {
+      "raw_train": 39295,
+      "raw_valid": 4315,
+      "raw_test": 10965,
+      "items": 2404,
+      "train_events": 164081,
+      "train": 29357,
+      "excluded_valid": {
+        "unsupported": 676,
+        "short": 26,
+        "repeated": 8
+      },
+      "valid": 3605,
+      "excluded_test": {
+        "unsupported": 1766,
+        "short": 51,
+        "repeated": 10
+      },
+      "test": 9138,
+      "sha256": {
+        "items.npy": "76eed16c61a042b7e4e722882fd4af2358ded789843f5fe9da31d5441d56dc30",
+        "num_items.txt": "cec22e28ccbe2ea8ec505cbb671eb5d7b7fe1aa1b9f94b8302c12a183dcb8425",
+        "test_data.txt": "9a1ab82d46436e32b1d8ab6cdc3006cbd59409184794e1f44f0d7b07c78ab116",
+        "test_neg.npy": "1b18d9fa4aee7e4b0978e351ebbd93e7b89ef247af4488d2eee29926aac41e8d",
+        "train_data.txt": "5aa18fdedaabe999e8343cb20947c2e382a4d4d5852a460fcea273b931c14183",
+        "valid_data.txt": "2c82614334ba7cbbd22c3466bb99d051e533f3660a4cf802feb9937d46de9e03",
+        "valid_neg.npy": "39e574c07fd5e54bd32cc64b952f7c2ad997ee228f9355ba5fddbe583355814a"
+      }
+    }
+  },
+  "excluded_train_accounts": 343,
+  "shared_target_train_users": 335,
+  "same_numeric_item_codes": 1918
+}
