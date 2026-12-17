@@ -1,0 +1,40 @@
+{
+  "commit": "bdfc9fa4c60312734efba2cbdf3695e6c38b0a49",
+  "domains": {
+    "book": {
+      "files": {
+        "trainingset": "bf47f6672406816bb2e16c32aa61645e14b9ac4d809533a742782cedd2babf56",
+        "testset": "2261cec3ec8126a3f22b24764cc2d6200f330d24cbc00e42d6d847fbafe431d6"
+      },
+      "rows": 18978,
+      "users": 1398,
+      "items": 2933,
+      "values": 1
+    },
+    "movies": {
+      "files": {
+        "trainingset": "0e3b9c32123f40d5f06a2ea391b4e9f44cf3d513ed145e606907c4a8a95d012f",
+        "testset": "939d0bde24adef1f2f6bbf1bbbb61584de50caac38fdbe2ada75073a9bbb66a3"
+      },
+      "rows": 689561,
+      "users": 32143,
+      "items": 3901,
+      "values": 1
+    },
+    "music": {
+      "files": {
+        "trainingset": "12fce0df88292c5c4bec209fc4b91bf054e0a27a2b8c82f83ddb2e8285053dba",
+        "testset": "b43c9f369d627dc74ed92f18a254bf2403f11ce59a236d85af490ec9c430151c"
+      },
+      "rows": 1374994,
+      "users": 52068,
+      "items": 5749,
+      "values": 1
+    }
+  },
+  "nominal_intersection": {
+    "1": 1398,
+    "5": 1397,
+    "10": 1331
+  }
+}

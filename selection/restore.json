@@ -1,0 +1,50 @@
+{
+  "Book": {
+    "original": 38620,
+    "restored": 48997,
+    "total": 87617,
+    "files": {
+      "num_items.txt": "3074d1a757156890ec0149252d62ad4dad0657850e48cd7f287577b28bd4377f",
+      "num_users.txt": "08f04054f83b19044717770f278305fcaf693277fc4a7576fc5df6f07889ab5d",
+      "other.npy": "2f3106532b75439980b4425f2bff568bc12626929e67069ffabdc1bed01b115f",
+      "test_data.txt": "a74117a49d7a0a732662998485d8ef018c63897da23a37c753846c4b743aada0",
+      "test_neg.npy": "290808292f9dd387184d7f37cadf4fddf2a76c12bc34d7e082817ee2a7a60168",
+      "train_data.txt": "c1d9ebfdcc173d435cffd95a645c8f3e40c39d61b14b2052beabf5684d6e5a45",
+      "train_neg.npy": "ecf4a6b4bd35b3307f35d3955e20f0e96f9d851097c5e08d3ceb49c6c143f4d1",
+      "valid_data.txt": "d0836fd4672d8ad4dfb02f7676d4d2470e94c3d0a36f9e94312b40b1a242f544",
+      "valid_neg.npy": "8b532e22800e5a2adfdf3e67a0e81d332e0973cc9101dfbea3a6868b47e7f4c6"
+    }
+  },
+  "Movie": {
+    "original": 46894,
+    "restored": 403624,
+    "total": 450518,
+    "files": {
+      "num_items.txt": "d0c47e9ebb671d1d260285c447022200b1c0fb58be9bbbe3a7764c85ac6aaa87",
+      "num_users.txt": "08f04054f83b19044717770f278305fcaf693277fc4a7576fc5df6f07889ab5d",
+      "other.npy": "4a57dafbddb224bea94c6ffdb172a6aab85927e2f9e492dd16dc6f66c7ca8005",
+      "test_data.txt": "fd883afa48f15efbaa42f8083e7b8f1c7d776f0327494f285055d0c8ac33ac94",
+      "test_neg.npy": "1ac6545a46314b649aed399090b0de9acf77cf95311d27cdcb19b4edc329a9f5",
+      "train_data.txt": "8a4b90db3cbd06a38a1fc3a172e123cd7e5ff18b802738325c494932d4901d0f",
+      "train_neg.npy": "5767f94ba58b1b998d9f343f4bb64fe42ff8b19a60a4ca940d8c33b0aee2baeb",
+      "valid_data.txt": "53da91684b94757cff268496eac5678daa1d40e8f5f06d479bf3365cd897211d",
+      "valid_neg.npy": "bfcea8468fd365f1e766ecad584de2804e5b6a5fd53044f6a08b92e6214dff8e"
+    }
+  },
+  "Music": {
+    "original": 37054,
+    "restored": 72184,
+    "total": 109238,
+    "files": {
+      "num_items.txt": "7e2818865d1a190236264f01f543b09ddef5b33ffe6caad0e96888df0a22f975",
+      "num_users.txt": "08f04054f83b19044717770f278305fcaf693277fc4a7576fc5df6f07889ab5d",
+      "other.npy": "55cd798c84811758ffe1d61c263f91809a35b2a8bd37067ead8cf8274a1646cb",
+      "test_data.txt": "7bde20f20b3531264a5312551c2fbb5be8ea8843829f6786a1812405cbf05120",
+      "test_neg.npy": "fb77e38d1f9415642a91e45b5b01eff0c097145fcd15bf580e6f912da4f6995f",
+      "train_data.txt": "a63040f3de0c09183e0b15804d25a7edb53e8fc845e1194b25856b082fbd6b6b",
+      "train_neg.npy": "7d497d99b1d6e3f98e08f4e74628f27525717b6f6f53de12f368aa3a2acc07e6",
+      "valid_data.txt": "b07e2e4c4bc856a4f973f5705886de21ee151578d7fc826fb030980d5301618c",
+      "valid_neg.npy": "76083e1fe013761962ec4995d9f32ef651d8caa9db648f76352858c87ebce898"
+    }
+  }
+}

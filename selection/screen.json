@@ -1,0 +1,67 @@
+{
+  "config": {
+    "original": [
+      2,
+      2,
+      0.001,
+      0
+    ],
+    "weakKT": [
+      0.5,
+      2,
+      0.001,
+      0
+    ],
+    "weakCL": [
+      2,
+      0.5,
+      0.001,
+      0
+    ],
+    "lowerLR": [
+      2,
+      2,
+      0.0005,
+      0
+    ],
+    "delay": [
+      2,
+      2,
+      0.001,
+      3
+    ]
+  },
+  "selection": {
+    "original": {
+      "best": 6,
+      "valid": 6.342853129999999,
+      "rounds": 11
+    },
+    "weakKT": {
+      "best": 11,
+      "valid": 6.41956695,
+      "rounds": 16
+    },
+    "weakCL": {
+      "best": 7,
+      "valid": 6.3612220299999995,
+      "rounds": 12
+    },
+    "lowerLR": {
+      "best": 12,
+      "valid": 6.4130087200000006,
+      "rounds": 17
+    },
+    "delay": {
+      "best": 6,
+      "valid": 6.36374017,
+      "rounds": 11
+    }
+  },
+  "chosen": "weakKT",
+  "seeds": [
+    42,
+    2026,
+    2027
+  ]
+}

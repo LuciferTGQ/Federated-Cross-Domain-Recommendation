@@ -1,12 +1,14 @@
 """Fresh isolated copy per method. Train with upstream defaults and its own validation protocol."""
 from pathlib import Path
 import json,os,shutil,subprocess,sys,time
-domains=['Food','Kitchen','Clothing','Beauty']
+mbg='--mbg' in sys.argv[1:]
+domains=['Movies','Books','Games'] if mbg else ['Food','Kitchen','Clothing','Beauty']
 for name in sys.argv[1:]:
+    if name=='--mbg':continue
     m=name.split('-')[0]
     repo={'FairFRL_Fed':'FairFRL','VeriFRL_Fed':'VeriFRL'}.get(m,'FedDCSR')
     src=Path('private')/repo
-    dst=Path('private/sequence')/name
+    dst=Path('private/mbg' if mbg else 'private/sequence')/name
     dst.mkdir(parents=True,exist_ok=False)
     code=dst/'src'
     shutil.copytree(src,code,ignore=shutil.ignore_patterns('.git','__pycache__','data','checkpoint','log','pic'))
@@ -17,7 +19,7 @@ for name in sys.argv[1:]:
     if m in ('FedDCSR','FairFRL_Fed','VeriFRL_Fed'):
         from seq_compat import adapt
         adapt(code)
-        if name=='FairFRL_Fed-chunk':
+        if name=='FairFRL_Fed-chunk' or (mbg and m=='FedDCSR'):
             from seq_compat import chunk_fair
             chunk_fair(code)
     if m=='FedContrastVAE':
@@ -26,6 +28,9 @@ for name in sys.argv[1:]:
         if name.endswith('-chunk'):
             from seq_compat import chunk_contrast
             chunk_contrast(code)
+    if mbg:
+        from mbg_tools import adapt_mbg
+        adapt_mbg(code,m)
     main=code/'main.py'
     main.write_text(main.read_text(encoding='utf8').replace('torch.autograd.set_detect_anomaly(True)','torch.autograd.set_detect_anomaly(False)'),encoding='utf8')
     args=['-X','utf8','-u','main.py','--method',m,'--seed','42']
