@@ -1,0 +1,106 @@
+{
+  "Food": {
+    "train_data.txt": [
+      "db6fb6dcea528b20e4650052eab1d3d5fb75d1a5d9d2cf8b5597b19cc65a8ef4",
+      "db6fb6dcea528b20e4650052eab1d3d5fb75d1a5d9d2cf8b5597b19cc65a8ef4"
+    ],
+    "prep_data/HL_HF_train_data.pkl": [
+      "03253951d613f8bc3e716fccac4b37b842d08626c85a5d5dd6d29f5ac1bd9aaa",
+      "03253951d613f8bc3e716fccac4b37b842d08626c85a5d5dd6d29f5ac1bd9aaa"
+    ],
+    "valid_data.txt": [
+      "3aa73155971d5d7e785bb7d54381f67442f047e1270370161a95f4a208214bc5",
+      "3aa73155971d5d7e785bb7d54381f67442f047e1270370161a95f4a208214bc5"
+    ],
+    "prep_data/HL_HF_valid_data.pkl": [
+      "d2f4739c57fa5aba80618c76fa8f048abe31d7c132e2f635c112bdce6fec5da3",
+      "d2f4739c57fa5aba80618c76fa8f048abe31d7c132e2f635c112bdce6fec5da3"
+    ],
+    "test_data.txt": [
+      "d207ec29af1adfd6798856d0cc68cbf6e6a391fffec4a8400f12198cb87154d4",
+      "d207ec29af1adfd6798856d0cc68cbf6e6a391fffec4a8400f12198cb87154d4"
+    ],
+    "prep_data/HL_HF_test_data.pkl": [
+      "41cbff40089911d836f93f95213a8cfcaee0a4ea3b22082c5ae861bff7234eb8",
+      "41cbff40089911d836f93f95213a8cfcaee0a4ea3b22082c5ae861bff7234eb8"
+    ]
+  },
+  "Kitchen": {
+    "train_data.txt": [
+      "1b04c9244247a8152a0a28522f2b21881ee0e82dfac2bb8343fd9b550b376e65",
+      "1b04c9244247a8152a0a28522f2b21881ee0e82dfac2bb8343fd9b550b376e65"
+    ],
+    "prep_data/HL_HF_train_data.pkl": [
+      "eb55abd8e45f932a10b8cfa2db84dedb2a10671a61ae61a1eb080a18d457d2c3",
+      "eb55abd8e45f932a10b8cfa2db84dedb2a10671a61ae61a1eb080a18d457d2c3"
+    ],
+    "valid_data.txt": [
+      "53af8b35e3e1fd3540a13694d57dfc61bea02dbca4220aa677b6fe9311b3a241",
+      "53af8b35e3e1fd3540a13694d57dfc61bea02dbca4220aa677b6fe9311b3a241"
+    ],
+    "prep_data/HL_HF_valid_data.pkl": [
+      "a59b9e298d27572fffc8424e7d1aa802ebb7652829b5c3c0e1a47b33a0e6bc22",
+      "a59b9e298d27572fffc8424e7d1aa802ebb7652829b5c3c0e1a47b33a0e6bc22"
+    ],
+    "test_data.txt": [
+      "3bd1d59364e715a8338f478c928c9f9e8ad7173756663b0229f4ae80a2b7b344",
+      "3bd1d59364e715a8338f478c928c9f9e8ad7173756663b0229f4ae80a2b7b344"
+    ],
+    "prep_data/HL_HF_test_data.pkl": [
+      "d7895d01c3023e6af9e711d1610478a80b5a056bc0249b70eaa7873417c5784b",
+      "d7895d01c3023e6af9e711d1610478a80b5a056bc0249b70eaa7873417c5784b"
+    ]
+  },
+  "Clothing": {
+    "train_data.txt": [
+      "3755a0f53fa568b9cba8f5f9b7edc5f0754bb00e90c07469ac06146aa0980e5f",
+      "3755a0f53fa568b9cba8f5f9b7edc5f0754bb00e90c07469ac06146aa0980e5f"
+    ],
+    "prep_data/HL_HF_train_data.pkl": [
+      "de478902dc8fa8d1eb6d3fb4f11a668c8b630e2cea44cbd71c4d54a7b68003ff",
+      "de478902dc8fa8d1eb6d3fb4f11a668c8b630e2cea44cbd71c4d54a7b68003ff"
+    ],
+    "valid_data.txt": [
+      "20aba46d56fa4268d41d32f078616b01dba64215f01993666e7f299957252b57",
+      "20aba46d56fa4268d41d32f078616b01dba64215f01993666e7f299957252b57"
+    ],
+    "prep_data/HL_HF_valid_data.pkl": [
+      "b53c400dc78375e2f18e1d85cf46686bac968b713d9088b14c029c4d402d78ad",
+      "b53c400dc78375e2f18e1d85cf46686bac968b713d9088b14c029c4d402d78ad"
+    ],
+    "test_data.txt": [
+      "1b4b444c5521bace2d614a963d178b941a6ce7f6d8a9fcf733a73b247c8322ad",
+      "1b4b444c5521bace2d614a963d178b941a6ce7f6d8a9fcf733a73b247c8322ad"
+    ],
+    "prep_data/HL_HF_test_data.pkl": [
+      "963ea20b07b2ce7e4b9694bfca74a9f1ee18f17d8d2cbcdc0bb8e4ac5d51d73f",
+      "963ea20b07b2ce7e4b9694bfca74a9f1ee18f17d8d2cbcdc0bb8e4ac5d51d73f"
+    ]
+  },
+  "Beauty": {
+    "train_data.txt": [
+      "add461d9f55a1c68431a38d4aa7635ec5881eb49e15ada885c86149f6d088dee",
+      "add461d9f55a1c68431a38d4aa7635ec5881eb49e15ada885c86149f6d088dee"
+    ],
+    "prep_data/HL_HF_train_data.pkl": [
+      "a0c0797feb86dca2ebd1e94d55bcad9f5c2264881ff3690715fbdd31819718fa",
+      "a0c0797feb86dca2ebd1e94d55bcad9f5c2264881ff3690715fbdd31819718fa"
+    ],
+    "valid_data.txt": [
+      "1fe070b8b1255abc3f91be3e2f78339349a0ab4fffd9ee33659820c9740962c1",
+      "1fe070b8b1255abc3f91be3e2f78339349a0ab4fffd9ee33659820c9740962c1"
+    ],
+    "prep_data/HL_HF_valid_data.pkl": [
+      "9444c6da547a54f8e94df413f7121fcb334e22c8ff2ddcb37340161c5309500c",
+      "9444c6da547a54f8e94df413f7121fcb334e22c8ff2ddcb37340161c5309500c"
+    ],
+    "test_data.txt": [
+      "54c0769f2b302d9279bf20710c618c8cbdb1708ef4f2e19c80282689a334f7b1",
+      "54c0769f2b302d9279bf20710c618c8cbdb1708ef4f2e19c80282689a334f7b1"
+    ],
+    "prep_data/HL_HF_test_data.pkl": [
+      "6fdf8c7294bc0c3c28c8edda330ce52ae40fe8e3b679a34b1b7c1d8dd6b3eb51",
+      "6fdf8c7294bc0c3c28c8edda330ce52ae40fe8e3b679a34b1b7c1d8dd6b3eb51"
+    ]
+  }
+}

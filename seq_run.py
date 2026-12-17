@@ -1,0 +1,40 @@
+"""Fresh isolated copy per method. Train with upstream defaults and its own validation protocol."""
+from pathlib import Path
+import json,os,shutil,subprocess,sys,time
+domains=['Food','Kitchen','Clothing','Beauty']
+for name in sys.argv[1:]:
+    m=name.split('-')[0]
+    repo={'FairFRL_Fed':'FairFRL','VeriFRL_Fed':'VeriFRL'}.get(m,'FedDCSR')
+    src=Path('private')/repo
+    dst=Path('private/sequence')/name
+    dst.mkdir(parents=True,exist_ok=False)
+    code=dst/'src'
+    shutil.copytree(src,code,ignore=shutil.ignore_patterns('.git','__pycache__','data','checkpoint','log','pic'))
+    for d in domains:
+        p=code/'data'/d
+        shutil.copytree(Path('private/seq')/d,p)
+        if repo!='FedDCSR':shutil.copyfile(p/'valid_data.txt',p/'tracin_data.txt')
+    if m in ('FedDCSR','FairFRL_Fed','VeriFRL_Fed'):
+        from seq_compat import adapt
+        adapt(code)
+        if name=='FairFRL_Fed-chunk':
+            from seq_compat import chunk_fair
+            chunk_fair(code)
+    if m=='FedContrastVAE':
+        from seq_compat import adapt_contrast
+        adapt_contrast(code)
+        if name.endswith('-chunk'):
+            from seq_compat import chunk_contrast
+            chunk_contrast(code)
+    main=code/'main.py'
+    main.write_text(main.read_text(encoding='utf8').replace('torch.autograd.set_detect_anomaly(True)','torch.autograd.set_detect_anomaly(False)'),encoding='utf8')
+    args=['-X','utf8','-u','main.py','--method',m,'--seed','42']
+    if repo!='FedDCSR':args+=['--disable_influence','--ckpt_interval','0']
+    args+=domains
+    info=dict(args=args,repo=repo,revision=subprocess.check_output(['git','-C',src,'rev-parse','HEAD'],text=True).strip(),start=time.time())
+    print('start',name,flush=True)
+    with (dst/'console.log').open('wb') as f:
+        rc=subprocess.call([sys.executable,*args],cwd=code,stdout=f,stderr=subprocess.STDOUT,env=dict(os.environ,PYTHONHASHSEED='42',OMP_NUM_THREADS='4',MKL_NUM_THREADS='4'))
+    info.update(seconds=time.time()-info['start'],exit=rc)
+    (dst/'run.json').write_text(json.dumps(info,indent=2))
+    print(name,rc,info['seconds'],flush=True)

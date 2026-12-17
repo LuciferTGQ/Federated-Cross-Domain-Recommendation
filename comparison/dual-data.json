@@ -1,0 +1,30 @@
+{
+  "seed": 42,
+  "filter": "global item rows >=10, each user >=10 distinct items/domain, no post-selection core",
+  "CDs_and_Vinyl": {
+    "raw": 4543369,
+    "sha256": "daedcfb79310479728f11cc1e66d49ec6dccdec124222391bf6f4f69ca5092db",
+    "items10": 78356,
+    "items": 34577,
+    "interactions": 74854,
+    "train": 69854,
+    "max_history": 895,
+    "timestamp_ties": 764,
+    "cold_test": 791,
+    "split_sha256": "8ddd9816e65e3b1d36f49b5b535aa8e81a964954f0bc5c5b5caf284a4000bd06"
+  },
+  "Books": {
+    "raw": 51311621,
+    "sha256": "2ff13d9763d38118851d8f8a4ab530f958e08ad48aa764c2d9bbe16ec227a3b8",
+    "items10": 699927,
+    "items": 96232,
+    "interactions": 145950,
+    "train": 140950,
+    "max_history": 4805,
+    "timestamp_ties": 666,
+    "cold_test": 1452,
+    "split_sha256": "0f48832679fdc2b1d669a5d86eaf24c2a83649be2a7e73c735a716795c939c32"
+  },
+  "eligible_before_dedup": 10447,
+  "users": 2500
+}
