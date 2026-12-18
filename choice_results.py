@@ -13,7 +13,7 @@ def mbg():
     domains=['Movies','Books','Games']
     paper={'FedDCSR':[11.38,19.20,12.49],'FedContrastVAE':[7.94,12.87,8.45],'FedSASRec':[7.49,11.71,7.87]}
     runs={}
-    for p in sorted(Path('private/mbg').glob('*/run.json')):
+    for p in sorted(Path('private/mbg-paper').glob('*/run.json')):
         cfg=read(p)
         if cfg['exit']:continue
         txt=(p.parent/'console.log').read_text(encoding='utf8',errors='replace')
@@ -23,7 +23,7 @@ def mbg():
         assert [len(x) for x in xs]==[11654,12149,1444]
         val=re.findall(r'Epoch(\d+) Valid:\s+[^\n]*?\| MRR: ([.\d]+)',txt)
         best=[int(x) for x,s in re.findall(r'Epoch(\d+) Valid:([\s\S]*?)(?=Epoch\d+ Valid:|\| Test:|\Z)',txt) if 'Validation score increased.' in s][-1]
-        runs[name]=dict(version=cfg['revision'],seconds=cfg['seconds'],args=cfg['args'],panels=panel,best=best,validation=val,test=summary(xs,domains))
+        runs[name]=dict(version=cfg['revision'],beta=cfg.get('beta'),seconds=cfg['seconds'],args=cfg['args'],panels=panel[-6:],best=best,validation=val,test=summary(xs,domains))
     if runs:
         assert all(len(r['panels'])==6 and r['panels']==next(iter(runs.values()))['panels'] for r in runs.values())
         write('mbg.json',dict(paper=paper,runs=runs))
@@ -33,11 +33,22 @@ def paired(samples):
     x=np.mean(samples,axis=(0,1))
     draws=np.random.default_rng(42).integers(len(x),size=(2000,len(x)))
     return np.column_stack([x.mean(0),np.quantile(x[draws].mean(1),[.025,.975],axis=0).T]).tolist()
+def popularity(root,d):
+    f=root/'data'/(d+'_BMM')
+    counts=np.bincount(np.loadtxt(f/'train_data.txt',dtype=int)[:,1])
+    u,i=np.loadtxt(f/'test_data.txt',dtype=int).T
+    assert np.array_equal(u,np.arange(len(u)))
+    neg=counts[np.load(f/'test_neg.npy')]
+    lo=(neg>counts[i,None]).sum(1)
+    hi=(neg>=counts[i,None]).sum(1)+1
+    c=np.vstack([np.zeros(3),metrics(np.arange(1,1001)).cumsum(0)])
+    return (c[hi]-c[lo])/(hi-lo)[:,None]
 def static(history=False):
     config=read(out/'screen.json')
     best='original' if history else config['chosen']
     seeds=[42] if history else config['seeds']
     arms=['FedHCDR','LocalHCDR','FedGNN','LocalGNN']
+    if history:arms.extend(["FedMF","LocalMF"])
     if not history:
         arms.extend(['Params','Shuffle'])
         if best!='original':arms+=['DefaultFedHCDR','DefaultLocalHCDR']
@@ -62,6 +73,17 @@ def static(history=False):
         scores[label]=np.array(scores[label])
         results[label]=dict(runs=runs,mean=summary(scores[label].mean(0),exp.dom))
         print('history' if history else 'base',label,np.round(results[label]['mean']['avg'],4),'MRRs',np.round([x['test']['avg'][0] for x in runs],4))
+    if history:
+        root=Path("private/bmm-history/src")
+        scores['MostPop']=np.stack([popularity(root,d) for d in exp.dom])[None]
+        results['MostPop']=dict(mean=summary(scores['MostPop'][0],exp.dom))
+        changed={}
+        for arm,value in scores.items():
+            if arm=='MostPop':ref=np.stack([popularity(exp.old/'work',d) for d in exp.dom])
+            else:ref=np.stack([metrics(np.load(exp.oldpath(arm)/'log'/(d+'-ranks.npy')).ravel()) for d in exp.dom])
+            changed[arm]=dict(initial=summary(ref,exp.dom),paired=paired(value-ref),restored=results[arm]['mean'])
+        write('history-change.json',changed)
+        arms.append('MostPop')
     gaps={}
     for a,b in [('FedHCDR',label) for label in arms[1:]]+[('Params','LocalHCDR'),('DefaultFedHCDR','DefaultLocalHCDR'),('FedGNN','LocalGNN')]:
         if a not in scores or b not in scores:continue

@@ -80,7 +80,9 @@ def prepare():
 if __name__=='__main__':
     import sys
     if sys.argv[1]=='prepare':prepare()
-    elif sys.argv[1]=='run':
-        for arm in ['FedHCDR','LocalHCDR','FedGNN','LocalGNN']:
+    elif sys.argv[1] in ('run','mf'):
+        arms=['FedMF','LocalMF']
+        if sys.argv[1]=='run':arms=['FedHCDR','LocalHCDR','FedGNN','LocalGNN']+arms
+        for arm in arms:
             exp.one(arm,'original',42)
 

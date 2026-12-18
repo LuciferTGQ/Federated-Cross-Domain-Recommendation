@@ -29,3 +29,22 @@ def adapt_mbg(code,method):
     s=p.read_text(encoding='utf8').replace('torch.autograd.set_detect_anomaly(True)','torch.autograd.set_detect_anomaly(False)').replace('split(192)','split(640)')
     p.write_text(s,encoding='utf8')
 
+    import shutil
+    shutil.copyfile('mbg_state.py',code/'mbg_state.py')
+    p=code/'fl.py'
+    s=p.read_text(encoding='utf8')
+    s=s.replace('        for round in range(1, args.epochs + 1):','''        import mbg_state
+        start=mbg_state.restore(clients,server,early_stopping,lr_decay)
+        for round in range(start, args.epochs + 1):''').replace('                lr_decay(round, avg_eval_log, clients)','''                lr_decay(round, avg_eval_log, clients)
+                mbg_state.save(round,clients,server,early_stopping,lr_decay)''')
+    p.write_text(s,encoding='utf8')
+    if method=='FedDCSR':
+        # Reuse the constant sparse adjacency and its transpose, without sorting on each backward.
+        p=code/'models/vgsan/gnn.py'
+        s=p.read_text(encoding='utf8').replace('ctx.save_for_backward(adj)','''if not hasattr(adj,"cached_at"):
+            adj.cached_at=adj.transpose(0,1).coalesce()
+        ctx.save_for_backward(adj.cached_at)''').replace('torch.sparse.mm(a.transpose(0,1),g)','torch.sparse.mm(a,g)')
+        p.write_text(s,encoding='utf8')
+
+    from round_cooling import enable
+    enable(code)
