@@ -52,7 +52,10 @@ for name in sys.argv[1:]:
     info=dict(args=args,repo=repo,revision=subprocess.check_output(['git','-C',src,'rev-parse','HEAD'],text=True).strip(),start=time.time())
     if resume:
         prior=(dst/'console.log').stat()
-        info['previous_active_seconds_estimate']=prior.st_mtime-prior.st_ctime
+        # Sum completed attempts, excluding time off between resumptions.
+        record=dst/'run.json'
+        info['previous_active_seconds_estimate']=(json.loads(record.read_text())['seconds']
+            if record.is_file() else prior.st_mtime-prior.st_ctime)
         info['resumed']=True
     if mbg:info.update(beta=(2.0 if legacy else 0.5) if m=='FedDCSR' else None)
     print('start',name,flush=True)

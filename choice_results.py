@@ -23,7 +23,15 @@ def mbg():
         assert [len(x) for x in xs]==[11654,12149,1444]
         val=re.findall(r'Epoch(\d+) Valid:\s+[^\n]*?\| MRR: ([.\d]+)',txt)
         best=[int(x) for x,s in re.findall(r'Epoch(\d+) Valid:([\s\S]*?)(?=Epoch\d+ Valid:|\| Test:|\Z)',txt) if 'Validation score increased.' in s][-1]
-        runs[name]=dict(version=cfg['revision'],beta=cfg.get('beta'),seconds=cfg['seconds'],args=cfg['args'],panels=panel[-6:],best=best,validation=val,test=summary(xs,domains))
+        # The legacy timer counted two idle intervals before the last resume.
+        timing=dict(seconds=cfg['seconds'])
+        pause=p.parent/'paused-round9.json'
+        if pause.exists() and cfg.get('resumed'):
+            prior=read(pause)
+            timing['wall_span_seconds']=cfg['seconds']
+            timing['seconds']=cfg['seconds']-cfg['previous_active_seconds_estimate']+prior['seconds']
+            timing['seconds_estimated']=True
+        runs[name]=dict(version=cfg['revision'],beta=cfg.get('beta'),**timing,args=cfg['args'],panels=panel[-6:],best=best,validation=val,test=summary(xs,domains))
     if runs:
         assert all(len(r['panels'])==6 and r['panels']==next(iter(runs.values()))['panels'] for r in runs.values())
         write('mbg.json',dict(paper=paper,runs=runs))
