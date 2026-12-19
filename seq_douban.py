@@ -58,6 +58,9 @@ def run(label):
     main.write_text(main.read_text(encoding='utf8').replace('torch.autograd.set_detect_anomaly(True)','torch.autograd.set_detect_anomaly(False)'),encoding='utf8')
     args=['-X','utf8','-u','main.py','--method',method,'--seed',seed or '42','--epochs','40','--local_epoch','3','--lr','0.001','--batch_size','256',*domains]
     if name=='FairFRL':args+=['--disable_influence','--ckpt_interval','0']
+    if os.environ.get("DCSR_COOL")=="1":
+        from round_cooling import enable
+        enable(code)
     info=dict(label=label,command=args,revision=subprocess.check_output(['git','-C',repo,'rev-parse','HEAD'],text=True).strip())
     print(label,time.ctime(),flush=True)
     t=time.time()
