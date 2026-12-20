@@ -33,7 +33,7 @@ for scene in scenes:
         doc+=['### 固定校准后替换主干和外域消息','','|主干|无额外商品画像|有额外商品画像|','|---|---|---|']
         for title,a,b in [('只共同初始化','local','messages'),('原联邦通信','backbone','both')]:
             doc.append('|'+title+'|'+fmt(scores['scores'][a]['avg'])+'|'+fmt(scores['scores'][b]['avg'])+'|')
-        doc+=['','不更换验证所得的神经系数。豆瓣的系数为零，表中两种主干相同是公式决定的。','']
+        doc+=['','沿用 D 的验证系数。'+('豆瓣的神经系数为零，两种主干相同是公式决定的。' if scene=='BMM' else 'FKCB 三种子神经系数为 2、1、1，均对两个主干相同。'),'']
         for k in ['both minus messages','both minus backbone','interaction','D42 minus N42_cos','N42_cos minus N42']:
             a=scores['gaps'][k]
             doc.append(f"- {k}，{len(a['seed_delta'])} 个种子，差值 {fmt(a['delta'])} 个百分点。")
