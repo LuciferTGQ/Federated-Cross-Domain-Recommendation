@@ -1,0 +1,12 @@
+{
+ "BMM": {
+  "valid_change_top1": 0.05452562704471105,
+  "lower_bound": -0.29731444160089243,
+  "protect": true
+ },
+ "FKCB": {
+  "valid_change_top1": 0.31612223393045313,
+  "lower_bound": 0.06409263954119743,
+  "protect": false
+ }
+}
