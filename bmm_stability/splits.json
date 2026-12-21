@@ -1,0 +1,107 @@
+{
+ "2026": {
+  "Book": {
+   "train": 38620,
+   "users": 1834,
+   "items": 3909,
+   "min_support": 1,
+   "hashes": {
+    "train": "8c447f42ca260cae7d74ba4e8ae8bb1d57d6e9c643f94b4dce1f289e66298f02",
+    "valid": "81104ae86a59c7ca00c18470c89a002f36db05d0f4a57fccaa2cd3feac51c5ff",
+    "test": "66f52853c8411e5c55cd573afaea1da64e86b3cda90797229147b0df95a96a39"
+   }
+  },
+  "Movie": {
+   "train": 46894,
+   "users": 1834,
+   "items": 4119,
+   "min_support": 1,
+   "hashes": {
+    "train": "eebd62618f2d1205e188dd2ea6cb364dc252d7c8d261a309724c12ea02818f9d",
+    "valid": "779d363c94aab421e14364ac82e6f1a960e8b5bd9a26a047adb92181cbaa6e3d",
+    "test": "7467108552fb33963cebb3f80cd0d78ac1b18d79173351c2a37857400c5e740c"
+   }
+  },
+  "Music": {
+   "train": 37054,
+   "users": 1834,
+   "items": 3897,
+   "min_support": 1,
+   "hashes": {
+    "train": "e4f1301cd0e28894927a481b5f7738bd1a011e233360863de0e5235fdf523068",
+    "valid": "742f4ab5d88cda24c933aaaa66c27319a6a57d7b5af861de69f1965cc55f2e97",
+    "test": "cf0416195878294b99ef86ceb125e12c3b3047a96185a682d3a02b84efda1cd4"
+   }
+  }
+ },
+ "2027": {
+  "Book": {
+   "train": 38620,
+   "users": 1834,
+   "items": 3909,
+   "min_support": 1,
+   "hashes": {
+    "train": "a43ebb55222b4abfe0bc29900f3e2a4d1e55029b78f0cbf4b423b804d7ef4de4",
+    "valid": "cd367f19b03cb04b6ff8b7c7553b832858d7ad18d45f667c5b36b36032b818f0",
+    "test": "5c2a7c5b810cfb5a75657df31c5dbd10279001dad379d54adfb7706124e7bde6"
+   }
+  },
+  "Movie": {
+   "train": 46894,
+   "users": 1834,
+   "items": 4119,
+   "min_support": 1,
+   "hashes": {
+    "train": "7b538933134ed02b9b1e82df60bb66c37db4c26bdee7bb3a695d9b48241600d5",
+    "valid": "27ba4fd918bfc9bbab50ea0a5b8d01089c70cfa724340499cdc99e0d374658b7",
+    "test": "56e7936ea5c83813576b1a97258d25784492b6c81c4241b973efa7d92a8df756"
+   }
+  },
+  "Music": {
+   "train": 37054,
+   "users": 1834,
+   "items": 3897,
+   "min_support": 1,
+   "hashes": {
+    "train": "92ced079fdb4768547738316170cd3203da17edec71616d9289812499043796b",
+    "valid": "fa4913070437c330ed98454d313885441ccecc37f1c1251bf166bed876731c77",
+    "test": "7e56a7046e4e45de96233d5c74bfa78dcf8f71a85cb929b93f6450973be77015"
+   }
+  }
+ },
+ "2028": {
+  "Book": {
+   "train": 38620,
+   "users": 1834,
+   "items": 3909,
+   "min_support": 1,
+   "hashes": {
+    "train": "4dd544884e38fa1137546b863e4b552cf22257ee0f881cc4f7e62ff652863f27",
+    "valid": "f93b726279b2aca90d12287fc4382a3f33715ff3d8080893e966f186829a2c48",
+    "test": "c5d363e30da8f079a2ffc3caab4cdd974a0681dda5ef4b79a57cd1b7fc914f94"
+   }
+  },
+  "Movie": {
+   "train": 46894,
+   "users": 1834,
+   "items": 4119,
+   "min_support": 1,
+   "hashes": {
+    "train": "12620a82566885cdb034d51af930a196f0bb19aeb3c16dde0c06e96d99433207",
+    "valid": "79363d07d5c66c83153baa0b37c13acc0566619b5e96f446da9fa2e2d091de5a",
+    "test": "6c644bb1638321a2e639d60ad2b4924c8b7253fd63ed3e6d53e75257af120e1e"
+   }
+  },
+  "Music": {
+   "train": 37054,
+   "users": 1834,
+   "items": 3897,
+   "min_support": 1,
+   "hashes": {
+    "train": "6b858ffb00ea919c40768cb113b19d7b3ba3160e6a1ff8cb349119b557af32be",
+    "valid": "feea759cec4dfef7e9ce9b42da130f7da692adb7585a880b0153ee049c2328c5",
+    "test": "5938d8408b479d22a4b05ec4456cb3b35140f80ac6e6bbbf31a7f19eee0a629c"
+   }
+  }
+ }
+}

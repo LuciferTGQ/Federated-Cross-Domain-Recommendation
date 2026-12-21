@@ -1,0 +1,38 @@
+{
+ "42": {
+  "base": true,
+  "mean-17": true,
+  "shrink-17": true,
+  "mean-71": true,
+  "shrink-71": true,
+  "mean-137": true,
+  "shrink-137": true
+ },
+ "2026": {
+  "base": true,
+  "mean-17": true,
+  "shrink-17": true,
+  "mean-71": true,
+  "shrink-71": true,
+  "mean-137": false,
+  "shrink-137": true
+ },
+ "2027": {
+  "base": true,
+  "mean-17": true,
+  "shrink-17": true,
+  "mean-71": true,
+  "shrink-71": true,
+  "mean-137": true,
+  "shrink-137": true
+ },
+ "2028": {
+  "base": true,
+  "mean-17": true,
+  "shrink-17": true,
+  "mean-71": true,
+  "shrink-71": true,
+  "mean-137": true,
+  "shrink-137": true
+ }
+}
