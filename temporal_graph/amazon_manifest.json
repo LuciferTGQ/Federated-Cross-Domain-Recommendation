@@ -1,0 +1,52 @@
+{
+  "train_end": "2016-01-01",
+  "valid_end": "2017-01-01",
+  "sampled": 8192,
+  "domains": {
+    "CDs_and_Vinyl": {
+      "items": 9781,
+      "source_sha256": "daedcfb79310479728f11cc1e66d49ec6dccdec124222391bf6f4f69ca5092db",
+      "train": 6255,
+      "train_cold": 0,
+      "valid": 493,
+      "valid_cold": 1460,
+      "test": 375,
+      "test_cold": 1141,
+      "sha256": {
+        "catalog": "326a54b30d1ef833ffb63b5f8963ebbab5e471f4f2d0a19966acaf1cc2a9d0a4",
+        "num_items.txt": "4dd6251d5060ed98ceadac750f619b3f7b2c97ff66cffd95fa9d9e8e9ac5b138",
+        "test_data.txt": "0e22de032d7c9996fd40b7fe0fa6ba72359ce3c5ab487f41159996c7ac074cc1",
+        "test_days.json": "52d737bb28836a9b8594fb78eb55cd1a9a6d4a7cd2e07b619b9ce573cdc64063",
+        "test_neg.npy": "c27c94873f3b6f14be3775bf9c7c92e5516e07056d14b7858a393ad4671febb4",
+        "train_data.txt": "631b6814cbb75badfc8efaeab277f708ab32d2f0d8da4c16b18099859beaa6ca",
+        "train_days.json": "92b0b687de24ce867674dca2ca603a1636f3a738b74bca3a5341a2bfc768fb5a",
+        "valid_data.txt": "af83b4873b34458e6369c6f2f209c1c0a34b883cfcc5dfe1d0ab2fee2a8e3524",
+        "valid_days.json": "41a0eef2605b16d67692e4efb296a9110404861e812fa1ab42a5c8e82b442d1d",
+        "valid_neg.npy": "4e2bc56fd881b0ce940bbaa5bf83b80a62f9fef5f7ce07a8e8ece155b5f2e1ea"
+      }
+    },
+    "Books": {
+      "items": 9141,
+      "source_sha256": "2ff13d9763d38118851d8f8a4ab530f958e08ad48aa764c2d9bbe16ec227a3b8",
+      "train": 5485,
+      "train_cold": 0,
+      "valid": 407,
+      "valid_cold": 2461,
+      "test": 303,
+      "test_cold": 2505,
+      "sha256": {
+        "catalog": "40c760f5033334d6a21325191efb2449f446639235077bed7ef5ec3f00169162",
+        "num_items.txt": "7843013a79f1f88c96e112847eb6d76a9eac8fc4fa5e6aef54a26687dbf92dd0",
+        "test_data.txt": "ae0436ca8f4a742e47c3839f9c051dd4985dd2d7317029f52e67f895122c88f3",
+        "test_days.json": "88b344d4c8501be308948e675e034c9f747a1f30b41362996e5df4c37c58f113",
+        "test_neg.npy": "7c4eaae9deb52aecf4729da9243569cc6df6812c4013e7b6520c638eea26bb2c",
+        "train_data.txt": "bb07af6f5910327a26e89c8f602c8f4bf416da69f93a0b1c51be830c42d4636e",
+        "train_days.json": "66247e27889c864332ad6dd334140be00765b1a785caf470ef2440d4301fc223",
+        "valid_data.txt": "b59aada1f9b5a496e58c08fe69d78ba94e0dfedba13939cefc015b315387c8a1",
+        "valid_days.json": "c84a37f21ef0ab0f33b4a8939386f450a259f82e02334637e33e0667b6306ef3",
+        "valid_neg.npy": "7feb38cfc261614c1dc312a5504665a13475f1fc66f520d9f0eb12c7300cedf8"
+      }
+    }
+  },
+  "shared_train_ids": 4578
+}
