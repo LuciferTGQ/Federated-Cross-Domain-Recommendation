@@ -1,0 +1,134 @@
+{
+ "seed": 42,
+ "startValid": 16801,
+ "startTest": 17167,
+ "removedPilot": 8192,
+ "domains": {
+  "CDs_and_Vinyl": {
+   "original": 4543369,
+   "sha256": {
+    "catalog": "8e0c558faeab8547d3ce98a855563cffd49702132e8e3203d6ca006f87fb8633",
+    "num_items.txt": "b427771113061a4606a6ea6a10bd349304779744c22495ce13f014ed98aec0fc",
+    "train_data.txt": "ce45f2a0e127b62ae3e48b0bdd11873448320ad2733e612c81d7b2197f02c6a6",
+    "train_days.json": "12f1213c34c65e40f79cfa1ab97e9561be5805cc1777184497b0ac4173a3e91f",
+    "valid_neg.npy": "72afeb8c80a54e60137dd602f52d56d0f385a99c961a9693e35b4a818b6d9e62",
+    "valid_data.txt": "5773c5bc0ffc2bf75beedb1875812971cc54855842e91efbd1661b9988240f63",
+    "valid_days.json": "9f5bcec924e50efe1e5aca3d35cf4bdbd261dd7d145b9a509592a82cd0150d07",
+    "test_neg.npy": "fc9e0dd8d9dbc620f6d05732f116f9523a28629b637fad27bcf4a851ecfa208f",
+    "test_data.txt": "048953ba2832bcf7d1ca54a68c4ebef4e9b5ce20d955c05b619959fa8682a48a",
+    "test_days.json": "d6a2674ec0c5b85d24fcf1cb00a6efdfa368d099562d9c0d421123270252f853",
+    "validKnown_neg.npy": "528f89119df0f0b8733e28b4772a27a165d941795c9d47f4a6e6f376fb23e28c",
+    "validKnown_data.txt": "3a7009b7911f0df12036bc441d043abeb3063b71b0a8c044cbe150c9761e28ee",
+    "validKnown_days.json": "62dca01dfabd64f1ecc7d5e5d4e7c8dfc9363391bf55b141af77e1d82e30f8ff",
+    "testKnown_neg.npy": "89a6cf013d396090ef9311f9cf108fcd9b65b2daa31854987e7bc8febe754394",
+    "testKnown_data.txt": "b80703faa49fe91b6968f6f4d36585c9262c7d6b6e64419e42dc607bd28617df",
+    "testKnown_days.json": "089c9a0f7cbf5395352f723eaf0c87610acd23248f66308b57e4bf1760324a0c"
+   },
+   "eligible": 58429,
+   "selected": 58429,
+   "train": 49844,
+   "items": 41714,
+   "events": 354116,
+   "valid": 4110,
+   "test": 3427,
+   "validKnown": 5303,
+   "testKnown": 4319,
+   "excluded": {
+    "valid": 5579,
+    "test": 3869
+   },
+   "aligned": {
+    "valid": 1522,
+    "test": 1246,
+    "validKnown": 1958,
+    "testKnown": 1580
+   },
+   "source_sha256": "daedcfb79310479728f11cc1e66d49ec6dccdec124222391bf6f4f69ca5092db"
+  },
+  "Books": {
+   "original": 51311621,
+   "sha256": {
+    "catalog": "1341f0c6553d56ddb0ecbb0f144a7362123c71f93209b34e442ee7033e7ceaba",
+    "num_items.txt": "aa6e96c98a870d43adc2a120a3564382c867ff8ce995f52a5220b3933b3cd8de",
+    "train_data.txt": "4e06c13ea72f03fa16c72257b5e2cc6672bbf235092a31ad12c479128ff30831",
+    "train_days.json": "43e24ef4a1362a45f30651d791319a54adfc8d9f1f30e9172711185072d6ecff",
+    "valid_neg.npy": "5b520dbd78951daed85623fff3360e680d6a811ddcaaec08f0a7ab068a43c976",
+    "valid_data.txt": "a12c58e9db128e361772471d6c48ff99471ef0fb3b9dac5fcbf53a204ac7b2dd",
+    "valid_days.json": "f7348c492ab84142606c9b76abbd02658b64c5f0fb0aee2b9058789b5627e05b",
+    "test_neg.npy": "d127812fcebcc257f70e3c26a4105706692b6c1ca78f50b0bc374412ad4f0fe6",
+    "test_data.txt": "5de78f0cff2fb4123e609cdac318278d2ab9d4d38b7e53fdac4cf65083d35668",
+    "test_days.json": "484706a5e58a836393cef0d90bf23be8d3a04d1b317e602647021b996d5065c9",
+    "validKnown_neg.npy": "9a2111dd051219e866f0331642cc89e5a4c70e9f75394ff02530a6321d9c3cca",
+    "validKnown_data.txt": "91b489f996a938951dea0926334fe851fcae14ba4207503717df88c1972f9dd7",
+    "validKnown_days.json": "7f7b74c09697a42170301a5871401b13c78a84f2da2ccea1c197ff5d46605eae",
+    "testKnown_neg.npy": "df1907e9be6e27fa9de818ec0d679bc9394aace7b8855d8b2b1925186acebea1",
+    "testKnown_data.txt": "817aff83dcdc3b514ece0b57d110648cc6a8c18c43ad9cf6cd7036a87785db8a",
+    "testKnown_days.json": "1a9a2c64621f493d1cb10f0fafc636f4a0bf0eea47c4888b698df32ca0678f53"
+   },
+   "eligible": 883256,
+   "selected": 60000,
+   "train": 46690,
+   "items": 55285,
+   "events": 379402,
+   "valid": 9540,
+   "test": 5819,
+   "validKnown": 15372,
+   "testKnown": 11698,
+   "excluded": {
+    "valid": 16609,
+    "test": 19251
+   },
+   "aligned": {
+    "valid": 6872,
+    "test": 4372,
+    "validKnown": 11383,
+    "testKnown": 8958
+   },
+   "source_sha256": "2ff13d9763d38118851d8f8a4ab530f958e08ad48aa764c2d9bbe16ec227a3b8"
+  },
+  "Movies_and_TV": {
+   "original": 8765568,
+   "sha256": {
+    "catalog": "166e914c8a266cd19b10b0174366ba495154c9c263ea10e58efa08dd2eb805aa",
+    "num_items.txt": "3ecd480f232fff7983bbdcf02422f1909d11a3a582ca28228a33d4391b43ecff",
+    "train_data.txt": "39f1c4063f8ed99474288cf58bc0c82f21c643aa90c6fbf2782d152fe5e6403d",
+    "train_days.json": "f1e7b4e36613fc9f66cdb330c707126c0d356fe91eec3b80bd53be3980de9175",
+    "valid_neg.npy": "49c61382c4ba4ddca7b6d67e4a5385bc78fa358471ab52f46c12d2d92e91a181",
+    "valid_data.txt": "2a111d262b2694d2653f1b6ade081b844e95387a3037bd701ac3802eb7afed77",
+    "valid_days.json": "ebc7bba58e77db2dc4f531f2cbbdfba408d834648e001f36c9fdfb7f4f1ac8e3",
+    "test_neg.npy": "089e15594567c24f4e7a54165a5283c7629e8fed11bfd522634d6f7dbe6a715b",
+    "test_data.txt": "a5f26be1a183bb3cbbb6a27605bf262680e1e89e5241fbc40c2a8766e41715b6",
+    "test_days.json": "4ea9c5099d846fba690b13f53386e3014d29aad3a306465f5a534dcf0f1fd8c3",
+    "validKnown_neg.npy": "c4a1bcdc24442bdea2b99ab005ec0dbf89aed744ca1a68491b1a881c4429d2fb",
+    "validKnown_data.txt": "449281bafdc1206cdf0fc2fe9a8ae81c8cd6dc397f7c579ed3b1750e5b7c5ad1",
+    "validKnown_days.json": "b66704d7fa1cb8b9ea06fa810ab05da0f9ba6413f7675a74cc53b1d2af0096fa",
+    "testKnown_neg.npy": "d8766c6685dfefd7e0ad7e1a8d0c5b568693db0f600c7400d6ad37d6f4bae31a",
+    "testKnown_data.txt": "8118d512f353b19d759decb124faaa93c6dba61b5d728a87a31736d681de96a2",
+    "testKnown_days.json": "3f8a68bd578a4e7bc59ca8f99df0473bc07eb13fb78399a9a9d68f96547013de"
+   },
+   "eligible": 95785,
+   "selected": 60000,
+   "train": 58970,
+   "items": 31642,
+   "events": 491035,
+   "valid": 17231,
+   "test": 9312,
+   "validKnown": 19488,
+   "testKnown": 11029,
+   "excluded": {
+    "test": 5025,
+    "valid": 6417
+   },
+   "aligned": {
+    "valid": 9943,
+    "test": 5817,
+    "validKnown": 11318,
+    "testKnown": 6922
+   },
+   "source_sha256": "c7a6ca7769a34fd0d335e1cd25e359c18a8fcd474515f8b62986297e35b5fc4f"
+  }
+ },
+ "shared3": 2816,
+ "trainUnion": 113140,
+ "testUnion": 17080
+}
