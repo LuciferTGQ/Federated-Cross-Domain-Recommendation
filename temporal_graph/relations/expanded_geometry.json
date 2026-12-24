@@ -1,0 +1,116 @@
+{
+ "recent_42": {
+  "Books->CDs_and_Vinyl": {
+   "source_fit": -0.003870756067998993,
+   "target_fit": -0.003186186157206223,
+   "target_wrong": -0.003990289233148462,
+   "direct": 0.00783960631175013
+  },
+  "Movies_and_TV->CDs_and_Vinyl": {
+   "source_fit": -0.0023320332852667367,
+   "target_fit": -0.0005449444227554794,
+   "target_wrong": -0.0004602779248807483,
+   "direct": 0.013508595722125346
+  },
+  "CDs_and_Vinyl->Books": {
+   "source_fit": -0.0014093599947307218,
+   "target_fit": -0.0015916564788576201,
+   "target_wrong": -0.0016812716043580094,
+   "direct": 0.00783960631175013
+  },
+  "Movies_and_TV->Books": {
+   "source_fit": -0.007246714276834117,
+   "target_fit": -0.002965508571651749,
+   "target_wrong": -0.0037450423213009373,
+   "direct": 0.009214788990369099
+  },
+  "CDs_and_Vinyl->Movies_and_TV": {
+   "source_fit": -0.002278929341878696,
+   "target_fit": -0.0033408158853943885,
+   "target_wrong": -0.002969945186997556,
+   "direct": 0.013508595722125344
+  },
+  "Books->Movies_and_TV": {
+   "source_fit": 0.0007560394225664617,
+   "target_fit": 0.00018087841291445332,
+   "target_wrong": -0.00169972185124001,
+   "direct": 0.009214788990369097
+  }
+ },
+ "recent_silent_42": {
+  "Books->CDs_and_Vinyl": {
+   "source_fit": -0.0038114394262596506,
+   "target_fit": -0.0035980348727965915,
+   "target_wrong": -0.003953906564088642,
+   "direct": 0.00783960631175013
+  },
+  "Movies_and_TV->CDs_and_Vinyl": {
+   "source_fit": -0.0020615446914685706,
+   "target_fit": -0.0005107984081218782,
+   "target_wrong": -0.0004224517758749231,
+   "direct": 0.013508595722125346
+  },
+  "CDs_and_Vinyl->Books": {
+   "source_fit": -0.0016225004745875295,
+   "target_fit": -0.001791284083241737,
+   "target_wrong": -0.0017008083948651725,
+   "direct": 0.00783960631175013
+  },
+  "Movies_and_TV->Books": {
+   "source_fit": -0.006813508191059787,
+   "target_fit": -0.0028792544008961318,
+   "target_wrong": -0.003753155678918505,
+   "direct": 0.009214788990369099
+  },
+  "CDs_and_Vinyl->Movies_and_TV": {
+   "source_fit": -0.0023757132234203896,
+   "target_fit": -0.0035255851400635115,
+   "target_wrong": -0.002844745218814457,
+   "direct": 0.013508595722125344
+  },
+  "Books->Movies_and_TV": {
+   "source_fit": 0.0007300767391689594,
+   "target_fit": 0.00012930759071425857,
+   "target_wrong": -0.001690947070317415,
+   "direct": 0.009214788990369097
+  }
+ },
+ "own_silent_42": {
+  "Books->CDs_and_Vinyl": {
+   "source_fit": 0.07229396213401683,
+   "target_fit": 0.0007399961234987088,
+   "target_wrong": -0.0028004333997496012,
+   "direct": 0.00783960631175013
+  },
+  "Movies_and_TV->CDs_and_Vinyl": {
+   "source_fit": 0.11446634615968022,
+   "target_fit": 0.013265232515597573,
+   "target_wrong": 0.0008617827385182342,
+   "direct": 0.013508595722125346
+  },
+  "CDs_and_Vinyl->Books": {
+   "source_fit": 0.07731716852716168,
+   "target_fit": 0.005045956331046202,
+   "target_wrong": -0.0006190184824247781,
+   "direct": 0.00783960631175013
+  },
+  "Movies_and_TV->Books": {
+   "source_fit": 0.139731092032261,
+   "target_fit": 0.009605966684171184,
+   "target_wrong": 0.0006722945633546401,
+   "direct": 0.009214788990369099
+  },
+  "CDs_and_Vinyl->Movies_and_TV": {
+   "source_fit": 0.08326835960000983,
+   "target_fit": 0.010593988438058423,
+   "target_wrong": -0.0026066497164557224,
+   "direct": 0.013508595722125344
+  },
+  "Books->Movies_and_TV": {
+   "source_fit": 0.07738286842934233,
+   "target_fit": 0.002383284507136007,
+   "target_wrong": 0.0036638457927461714,
+   "direct": 0.009214788990369097
+  }
+ }
+}
