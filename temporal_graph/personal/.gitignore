@@ -1,0 +1,3 @@
+# Keep all machine-readable experiment outputs on the local machine.
+*.json
+*.csv
