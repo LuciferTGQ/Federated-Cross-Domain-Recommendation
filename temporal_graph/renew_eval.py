@@ -8,9 +8,9 @@ from sparse_summary import metrics
 import json,torch
 torch.set_num_threads(2)
 dest=root/'rank'
-def arrays(year,d):
+def arrays(year,d,seed=42):
     z=load(year,d);n=int(z['n'])
-    home=root/'history'/str(year)/d;src=root/'train'/'42'/str(year)/d
+    home=root/'history'/str(year)/d;src=root/'train'/str(seed)/str(year)/d
     p=dict(np.load(home/'prior.npz'));q=p['q'];uid=z['row'][q]
     m=dict(np.load(src/'query.npz'));assert np.array_equal(m['q'],q)
     h=sp.csr_matrix((np.ones(len(z['item']),'f'),z['item'].copy(),z['offset']),shape=(len(z['uid']),n))
@@ -49,7 +49,7 @@ def calibrate(v,path):
     path.write_text(json.dumps(cfg,indent=1))
     print(path.name,cfg,flush=True)
     return cfg
-def evaluate(year,d,v,cfg,home):
+def evaluate(year,d,v,cfg,home,seed=42):
     reports={};pred=[];tops=[]
     F=device(v.F);mu=device(v.mu)
     W={k:device(np.array(a['params'],'f')) for k,a in cfg.items()}
@@ -77,7 +77,7 @@ def evaluate(year,d,v,cfg,home):
                 pred.append(vals.cpu().numpy());tops.append(select.cpu().numpy().astype('i'))
     a=np.vstack(pred);col=np.vstack(tops)
     ranks={k:np.hstack(x) for k,x in reports.items()}
-    assert np.array_equal(ranks['native'][0],np.load(root/'train'/'42'/str(year)/d/'raw.npy'))
+    assert np.array_equal(ranks['native'][0],np.load(root/'train'/str(seed)/str(year)/d/'raw.npy'))
     valid=col==v.y[:,None]
     label=np.where(valid.any(1),valid.argmax(1),-1)
     assert np.array_equal(label>=0,ranks['local'][0]<=128)
