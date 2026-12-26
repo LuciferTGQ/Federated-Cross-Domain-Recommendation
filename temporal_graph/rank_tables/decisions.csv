@@ -1,0 +1,16 @@
+data,period,arm,rows3,possible_head,accepted_head,possible_ten,accepted_ten,touched,both_boundaries
+douban,base,guard,6378,332,28,1986,396,2587,32
+douban,base,soft,6378,332,74,1986,1046,3039,32
+douban,base,minimal,6378,332,49,1986,482,2826,32
+douban,late,guard,8553,568,38,2972,564,3590,42
+douban,late,soft,8553,568,133,2972,1415,4124,42
+douban,late,minimal,8553,568,74,2972,716,3933,42
+amazon,base,guard,10356,350,28,2142,447,7111,7
+amazon,base,soft,10356,350,53,2142,934,7316,7
+amazon,base,minimal,10356,350,29,2142,602,7401,7
+amazon,late,guard,5946,225,18,1376,287,3935,7
+amazon,late,soft,5946,225,39,1376,589,4062,7
+amazon,late,minimal,5946,225,16,1376,366,4102,7
+amazon,early,guard,23997,1149,61,6311,1013,15729,28
+amazon,early,soft,23997,1149,149,6311,2317,16537,28
+amazon,early,minimal,23997,1149,63,6311,1301,16448,28

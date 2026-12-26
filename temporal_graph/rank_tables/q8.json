@@ -1,0 +1,50 @@
+[
+  {
+    "data": "douban",
+    "domain": "Book",
+    "period": 8,
+    "date": "2016-09-27",
+    "cut": 17071,
+    "end_exclusive": "2016-12-26",
+    "last_observed": "2016-12-31",
+    "days_to_last_event": 90,
+    "users": 7893,
+    "items": 5478,
+    "prefix_events": 475254,
+    "queries": 744,
+    "covered": 665,
+    "coverage": 0.8938172043010753
+  },
+  {
+    "data": "douban",
+    "domain": "Movie",
+    "period": 8,
+    "date": "2016-09-27",
+    "cut": 17071,
+    "end_exclusive": "2016-12-26",
+    "last_observed": "2016-12-31",
+    "days_to_last_event": 90,
+    "users": 11100,
+    "items": 4714,
+    "prefix_events": 1875579,
+    "queries": 2015,
+    "covered": 1676,
+    "coverage": 0.8317617866004963
+  },
+  {
+    "data": "douban",
+    "domain": "Music",
+    "period": 8,
+    "date": "2016-09-27",
+    "cut": 17071,
+    "end_exclusive": "2016-12-26",
+    "last_observed": "2016-12-31",
+    "days_to_last_event": 90,
+    "users": 7081,
+    "items": 4958,
+    "prefix_events": 537729,
+    "queries": 195,
+    "covered": 121,
+    "coverage": 0.6205128205128205
+  }
+]
