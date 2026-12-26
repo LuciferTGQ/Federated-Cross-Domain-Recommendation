@@ -1,14 +1,16 @@
 """Local statistical paths from dated prefixes. One user-item pair contributes at most once to incidence."""
 from pathlib import Path
+import os
 import numpy as np, scipy.sparse as sp, time, sys
 root=Path('private/renew')
 domains=['CDs_and_Vinyl','Movies_and_TV','Books']
 def load(year,d):
     with np.load(root/'frames'/str(year)/d/'data.npz') as f:return dict(f)
-def build(year,d):
+def build(year,d,*,dense=None,check=False):
     home=root/'history'/str(year)/d
     home.mkdir(exist_ok=True,parents=True)
-    if (home/'prior.npz').exists():return
+    if dense is None:dense=os.environ.get('FEDCDR_STORE_DENSE')=='1'
+    if (home/'prior.npz').exists() and not (dense or check):return
     t0=time.time()
     z=load(year,d);n=int(z['n']);U=len(z['uid'])
     h=sp.csr_matrix((np.ones(len(z['item']),'f'),z['item'].copy(),z['offset']),shape=(U,n));h.sort_indices()
@@ -39,18 +41,24 @@ def build(year,d):
         path+=sp.csr_matrix((values.astype('f'),(prev,now)),shape=(n,n))
     # Aggregate repeated queries; keep sparsity up to a small block.
     Z=h.multiply(norm).tocsr();tr=Z.T.tocsr()
-    for name in ('knn','forward'):
+    for name in (('knn','forward') if dense or check else ()):
         dest=home/(name+'.npy')
-        if dest.exists():continue
-        f=np.lib.format.open_memmap(home/'part.npy',mode='w+',shape=(len(uid),n),dtype='f')
+        if check:f=np.load(dest,mmap_mode='r')
+        else:
+            if dest.exists():continue
+            tmp=home/'export.part.npy'
+            if tmp.exists():raise FileExistsError(tmp)
+            f=np.lib.format.open_memmap(tmp,mode='w+',shape=(len(uid),n),dtype='f')
         for start in range(0,len(uid),128):
             sl=slice(start,start+128)
             Y=query[sl]
             v=(((Y@tr)@Z) if name=='knn' else Y@path).toarray()
             np.log1p(v*100.,out=v)
-            f[sl]=v
+            if check:assert np.array_equal(f[sl],v)
+            else:f[sl]=v
         del f
-        (home/'part.npy').replace(dest)
+        if not check:tmp.rename(dest)
+    if (home/'prior.npz').exists():return
     np.savez(home/'prior.npz',q=Q,share=share.astype('f'),days=np.add.reduceat((days<=365).astype('i'),z['offset'][:-1]),
              item=np.stack([popularity,trend,fast,np.log1p(age)],axis=1).astype('f'))
     print(year,d,len(Q),n,int(time.time()-t0),flush=True)

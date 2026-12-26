@@ -11,6 +11,8 @@ dest=root/'rank'
 def arrays(year,d,seed=42):
     z=load(year,d);n=int(z['n'])
     home=root/'history'/str(year)/d;src=root/'train'/str(seed)/str(year)/d
+    if not all(f.exists() for f in (home/'knn.npy',home/'forward.npy',src/'logits.npy')):
+        raise FileNotFoundError(f'Optional matrices absent. Run python temporal_graph/renew_restore.py {year} {d} {seed}')
     p=dict(np.load(home/'prior.npz'));q=p['q'];uid=z['row'][q]
     m=dict(np.load(src/'query.npz'));assert np.array_equal(m['q'],q)
     h=sp.csr_matrix((np.ones(len(z['item']),'f'),z['item'].copy(),z['offset']),shape=(len(z['uid']),n))
@@ -77,7 +79,9 @@ def evaluate(year,d,v,cfg,home,seed=42):
                 pred.append(vals.cpu().numpy());tops.append(select.cpu().numpy().astype('i'))
     a=np.vstack(pred);col=np.vstack(tops)
     ranks={k:np.hstack(x) for k,x in reports.items()}
-    assert np.array_equal(ranks['native'][0],np.load(root/'train'/str(seed)/str(year)/d/'raw.npy'))
+    source=root/'train'/str(seed)/str(year)/d
+    stored=source/'raw_replayed.npy'
+    assert np.array_equal(ranks['native'][0],np.load(stored if stored.exists() else source/'raw.npy'))
     valid=col==v.y[:,None]
     label=np.where(valid.any(1),valid.argmax(1),-1)
     assert np.array_equal(label>=0,ranks['local'][0]<=128)

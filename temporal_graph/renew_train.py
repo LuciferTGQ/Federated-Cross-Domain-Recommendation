@@ -33,7 +33,7 @@ def build(z,d,path):
     assert sum(int((v>=0).sum()) for _,v in b.groups)==int((y>=0).sum())
     b.x=x
     return b
-def infer(z,d,path,m,b):
+def infer(z,d,path,m,b,*,dense=False,replay=False,check=False):
     m.eval()
     with torch.no_grad():
         h=matrix(z,int(z['cut']),b.n)
@@ -51,9 +51,20 @@ def infer(z,d,path,m,b):
         ix=np.random.default_rng(17).permutation(len(X))[:2048]
         center=sum(logit(a).sum(0) for a in np.array_split(ix,16))/len(ix)
         q=np.flatnonzero(z['y']>=0)
-        np.savez(path/'query.npz',q=q,center=center.cpu().numpy())
+        if replay:
+            with np.load(path/'query.npz') as old:
+                assert np.array_equal(q,old['q'])
+                print('center drift',np.percentile(np.abs(center.cpu().numpy()-old['center']),[50,99,100]))
+                assert np.allclose(center.cpu().numpy(),old['center'],atol=5e-5,rtol=2e-5)
+        else:
+            np.savez(path/'query.npz',q=q,center=center.cpu().numpy())
         dest=path/'logits.npy'
-        logits=np.lib.format.open_memmap(path/'part.npy',mode='w+',shape=(len(q),b.n),dtype='f')
+        if dense and dest.exists():raise FileExistsError(dest)
+        if dense:
+            tmp=path/'export.part.npy'
+            if tmp.exists():raise FileExistsError(tmp)
+            logits=np.lib.format.open_memmap(tmp,mode='w+',shape=(len(q),b.n),dtype='f')
+        if check:previous=np.load(dest,mmap_mode='r')
         rr=[];items=torch.arange(b.n,device='cuda')
         for i in range(0,len(q),128):
             sl=slice(i,i+128);u=z['row'][q[sl]]
@@ -62,10 +73,26 @@ def infer(z,d,path,m,b):
             ref=gpu(z['y'][q[sl]]).long()
             v=t.gather(1,ref[:,None]);assert torch.isfinite(v).all()
             rank=1+((t>v)|((t==v)&(items<ref[:,None]))).sum(1)
-            rr.append(rank.cpu().numpy());logits[sl]=t.cpu().numpy()
-        del logits
-        (path/'part.npy').replace(dest)
-        ranks=np.concatenate(rr);np.save(path/'raw.npy',ranks)
+            rr.append(rank.cpu().numpy())
+            if dense:logits[sl]=t.cpu().numpy()
+            if check:
+                copy=t.cpu().numpy()
+                assert np.array_equal(np.isfinite(copy),np.isfinite(previous[sl]))
+                finite=np.isfinite(copy)
+                err=np.abs(copy[finite]-previous[sl][finite])
+                if i==0:print('first block |error|',np.percentile(err,[50,99,100]))
+                assert err.max()<5e-5
+        ranks=np.concatenate(rr)
+        if replay:
+            original=np.load(path/'raw.npy')
+            changed=(original!=ranks)
+            print('replayed',len(q),'rank drift',int(changed.sum()),'top10 flips',int(((original<=10)!=(ranks<=10)).sum()))
+            if np.any(changed & ((original<=10)|(ranks<=10))):raise ValueError('Historical top-10 drift')
+            if dense:np.save(path/'raw_replayed.npy',ranks)
+        else:np.save(path/'raw.npy',ranks)
+        if dense:
+            del logits
+            tmp.rename(dest)
         return metrics(ranks).mean(0)
 def fit(year,d,seed):
     home=root/'train'/str(seed)/str(year)/d
@@ -106,7 +133,7 @@ def fit(year,d,seed):
             (home/'temp.pt').replace(home/'last.pt')
         print(year,d,rnd,round(value,4),int(prior+time.time()-t),int(torch.cuda.max_memory_allocated()/1e6),flush=True)
     del opt
-    result=infer(z,d,home,m,b)
+    result=infer(z,d,home,m,b,dense=os.environ.get('FEDCDR_STORE_DENSE')=='1')
     info=dict(year=year,d=d,seed=seed,losses=losses,epochs=epochs,covered=result.tolist(),
           seconds=prior+time.time()-t,peakMB=torch.cuda.max_memory_allocated()/1e6)
     (home/'done.json').write_text(json.dumps(info,indent=1))

@@ -1,0 +1,6 @@
+Before opening 21,22 and 9,10,11. Amazon reuses 41-43, Douban uses 5-8. No selection on future labels.
+Primary: safe vs local, cal, base. State-only split, select score-only, fixed clock, swapped/reshuffled. Secondary protected locks local Top10. Compare full-catalog MRR HR10 NDCG10 on eligible targets and active users.
+Account paired intervals, fixed seeds 42,2026,2027.
+074779B66B9F9CD271EFFB8937D8373B89DD28F434362A660C7D3C242C5AAF59 rel_model.py
+59EC7F61CDA143C86A1D83DE36B3E03E1A1A00513ABDA71C02FA17C449178C54 rel_inject.py
+FA584A195CEB617CF7C176E7183918F40F9981C582D91BE5C85D4B284C575DBE rel_cache.py

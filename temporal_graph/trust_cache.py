@@ -55,6 +55,8 @@ def build(t,d,s,j):
         train=Path('private/renew/train')/str(s)/str(yr)/d
         c=np.load(train/'query.npz')
         assert np.array_equal(c['q'],q)
+        if not (train/'logits.npy').exists():
+            raise FileNotFoundError(f'Run python temporal_graph/renew_restore.py {yr} {d} {s} --logits-only')
         neural=gather(train/'logits.npy',v.col,c['center'])
     else:
         v=cd.panel(t,d,s,j)
