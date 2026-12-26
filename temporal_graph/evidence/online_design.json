@@ -1,0 +1,10 @@
+{
+  "utc": "2026-12-26T19:36:42.443533+00:00",
+  "primary": "Online transfer minus blend in both corpora, MRR. Monitor HR10 and NDCG10 tradeoffs. Secondary: online vs same dose shuffle, full, wrong graph, local2, twin. Fixed architecture and no tuning.",
+  "old": "Second 45d of blocks 42,43,6,7(Douban),8,9 with forecast at midpoint and first-half activity. 2018 January skipped: no opening panel.",
+  "new": "Given days 0..20 active, predict first days 21..41 of those blocks from pre-21 history. In Amazon use April 2018 block 6; not incomplete block 7. Distinct targets, shared histories. Three seeds. No claim of new users or a later independent year.",
+  "sha256": {
+    "ev_online.py": "93b8318c149ec19a20a10d46f9169b7b3b3b71de540f8122d44f05144dc8a79e",
+    "ev_short.py": "c4196ad4e338e93e855ef55a3b3ba0bd2593f6f566a07d3bd635aeca89c9007a"
+  }
+}
